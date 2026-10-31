@@ -422,7 +422,7 @@ struct TeamOverview: View {
         }
         let cells = Array((player.map(runCells) ?? []).dropFirst(gwOffset).prefix(6))
         if let run = FixtureRunColumn.spoken(cells) { spoken.append(run) }
-        return PitchTileModel(playerId: pick.playerId, name: player?.webName ?? "Player", colors: club?.colors,
+        return PitchTileModel(playerId: pick.playerId, name: player?.webName ?? "Player", colors: club?.colors, clubId: club?.id,
                               isGoalkeeper: player?.position == .gk, photo: player?.photo, role: role, status: status,
                               metric: metricModel,
                               run: cells.map { .init(gw: $0.gw, bands: $0.blank ? [] : $0.fixtures.map(\.band)) },

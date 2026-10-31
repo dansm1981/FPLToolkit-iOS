@@ -41,7 +41,7 @@ private struct LeagueRow: View {
                 VStack(alignment: .leading, spacing: 2) {
                     HStack(alignment: player == nil ? .firstTextBaseline : .center, spacing: ToolkitSpace.sm) {
                         if let player {
-                            PlayerPhoto(path: player.photo, clubLogo: appModel.club(player.clubId)?.logo, size: 28)
+                            PlayerPhoto(path: player.photo, clubId: player.clubId, size: 28)
                         }
                         titleLine
                         Spacer(minLength: ToolkitSpace.sm)
@@ -56,7 +56,7 @@ private struct LeagueRow: View {
             } else {
                 HStack(alignment: player == nil ? .firstTextBaseline : .center, spacing: ToolkitSpace.sm) {
                     if let player {
-                        PlayerPhoto(path: player.photo, clubLogo: appModel.club(player.clubId)?.logo, size: 28)
+                        PlayerPhoto(path: player.photo, clubId: player.clubId, size: 28)
                     }
                     VStack(alignment: .leading, spacing: 2) {
                         titleLine

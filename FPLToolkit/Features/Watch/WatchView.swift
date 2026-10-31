@@ -185,7 +185,7 @@ private struct SearchResultRow: View {
                 appModel.router.openPlayer(player.id)
             } label: {
                 HStack(spacing: ToolkitSpace.md) {
-                    PlayerPhoto(path: player.photo, clubLogo: appModel.club(player.clubId)?.logo)
+                    PlayerPhoto(path: player.photo, clubId: player.clubId)
                     VStack(alignment: .leading, spacing: 2) {
                         HStack(spacing: ToolkitSpace.sm) {
                             Text(player.webName)
@@ -441,7 +441,7 @@ private struct WatchRow: View {
 
     var body: some View {
         HStack(spacing: ToolkitSpace.md) {
-            PlayerPhoto(path: player?.photo, clubLogo: appModel.club(player?.clubId)?.logo)
+            PlayerPhoto(path: player?.photo, clubId: player?.clubId)
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: ToolkitSpace.sm) {
                     Text(player?.webName ?? "Player \(item.playerId)")

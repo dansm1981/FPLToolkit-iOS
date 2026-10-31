@@ -785,7 +785,7 @@ enum DraftTile {
         case .doubt: .doubtful
         default: .available
         }
-        return PitchTileModel(playerId: pick.playerId, name: player?.webName ?? "Player", colors: appModel.club(player?.clubId)?.colors,
+        return PitchTileModel(playerId: pick.playerId, name: player?.webName ?? "Player", colors: appModel.club(player?.clubId)?.colors, clubId: player?.clubId,
                               isGoalkeeper: player?.position == .gk, photo: player?.photo,
                               role: pick.isCaptain ? "C" : pick.isVice ? "V" : nil, status: status, metric: metric,
                               run: strip.map { week in
@@ -858,15 +858,15 @@ struct PlannerTile: View {
         .accessibilityAddTraits(highlighted ? [.isButton, .isSelected] : .isButton)
     }
 
-    /// The player's photo in a circle, or the club's short name when there isn't one; ringed
-    /// when doubtful or out, with the C / V badge.
+    /// The player's club shirt in a circle, or a dash for an empty slot; ringed when doubtful or
+    /// out, with the C / V badge.
     private func marker(_ player: PlayerSummary?) -> some View {
         ZStack(alignment: .topTrailing) {
             Group {
-                if let photo = player?.photo {
-                    PlayerPhoto(path: photo, size: circle, scalesWithText: false)
+                if let player {
+                    PlayerPhoto(path: player.photo, clubId: player.clubId, size: circle, scalesWithText: false)
                 } else {
-                    Text(club(player?.clubId) ?? "–")
+                    Text("–")
                         .font(.caption.weight(.bold))
                         .foregroundStyle(ToolkitColor.primaryText)
                         .frame(width: circle, height: circle)

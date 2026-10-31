@@ -16,7 +16,7 @@ struct TeamListRow: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: 10) {
-            PlayerPhoto(path: player.photo, clubLogo: appModel.club(player.clubId)?.logo, size: 38)
+            PlayerPhoto(path: player.photo, clubId: player.clubId, size: 38)
             VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: 5) {
                     Text(player.webName)

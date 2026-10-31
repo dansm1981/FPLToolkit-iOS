@@ -1,46 +1,72 @@
 import SwiftUI
 
-/// The website's /team-news (happy-backend-pal#95): what the press conferences said, club by club,
-/// beside FPL's own flags, and what each claim did to the projections. Every word is the server's.
+/// The website's /team-news as data (happy-backend-pal#97, its docs/mobile-team-news-api.md): what
+/// the press conferences said, club by club, beside FPL's own flags, and what each claim did to the
+/// projections. Every word is the server's. (#95's first shape used the website's snake_case keys;
+/// #97 renamed them on 14 Oct and the app kept decoding the old ones, so the screen failed with
+/// "We couldn't read the response" until 31 Oct.)
 struct TeamNewsPage: Decodable, Sendable {
     struct Claim: Decodable, Sendable, Hashable, Identifiable {
         let id: String
+        /// out, doubt, fit, training, rested, suspended or departed.
         let claim: String
+        /// stated (the report said it) or implied (the reader inferred it; the rules act gently).
+        let basis: String?
         let label: String
         /// bad, warn, good or default.
         let tone: String
         let quote: String?
-        let source_name: String?
-        let source_url: String?
-        let observed_at: String
+        let sourceName: String?
+        let sourceUrl: String?
+        let observedAt: String
         let effect: String
     }
     struct Player: Decodable, Sendable, Hashable, Identifiable {
-        let id: Int
-        let web_name: String
-        let fpl_status: String?
-        let fpl_chance: Int?
-        let fpl_news: String?
-        let fpl_effect: String
+        let playerId: Int
+        let webName: String
+        /// 1 to 4: GK, DEF, MID, FWD.
+        let position: Int?
+        /// Tenths of £m, as FPL stores it.
+        let nowCost: Int?
+        /// Overall ownership, %.
+        let ownedPct: Double?
+        /// FPL's own flag: a, d, i, s or u.
+        let fplStatus: String?
+        let fplChance: Int?
+        let fplNews: String?
+        let fplEffect: String
+        /// Newest first; empty for a player FPL flags that no report mentioned.
         let claims: [Claim]
+        var id: Int { playerId }
     }
     struct Club: Decodable, Sendable, Hashable, Identifiable {
-        let id: Int
+        let clubId: Int
         let name: String
-        let short_name: String
+        let shortName: String
+        /// Players a report mentioned this week, and players FPL flags that no report did.
+        let reported: Int
+        let flagged: Int
         let players: [Player]
+        var id: Int { clubId }
     }
     struct Counts: Decodable, Sendable, Hashable {
         let claims: Int
-        let players: Int
+        let reported: Int
         let flagged: Int
         let clubs: Int
     }
+    struct Source: Decodable, Sendable, Hashable {
+        let name: String
+        let articles: Int
+        let claims: Int
+    }
     let gameweek: Int?
     let deadline: String?
-    let read_at: String?
-    let clubs: [Club]
+    /// When the reader last read an article; null when nothing was read this week.
+    let readAt: String?
     let counts: Counts
+    let sources: [Source]
+    let clubs: [Club]
 }
 
 struct TeamNewsView: View {
@@ -103,13 +129,25 @@ struct TeamNewsView: View {
             .padding(.horizontal, 15)
             .background(ToolkitColor.surface, in: RoundedRectangle(cornerRadius: ToolkitRadius.card))
         }
+        if let sources = TeamNewsText.sources(p) {
+            Text(sources)
+                .font(.footnote)
+                .foregroundStyle(ToolkitColor.secondaryText)
+                .fixedSize(horizontal: false, vertical: true)
+        }
     }
 
     private func playerRow(_ player: TeamNewsPage.Player) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(player.web_name)
+            Text(player.webName)
                 .font(.headline)
                 .foregroundStyle(ToolkitColor.primaryText)
+            let line = TeamNewsText.playerLine(player)
+            if !line.isEmpty {
+                Text(line)
+                    .font(.footnote)
+                    .foregroundStyle(ToolkitColor.secondaryText)
+            }
             ForEach(player.claims) { claim in
                 VStack(alignment: .leading, spacing: 3) {
                     Tag(text: claim.label, foreground: TeamNewsText.colour(claim.tone), fill: TeamNewsText.fill(claim.tone))
@@ -119,7 +157,7 @@ struct TeamNewsView: View {
                             .foregroundStyle(ToolkitColor.primaryText)
                             .fixedSize(horizontal: false, vertical: true)
                     }
-                    Text([claim.source_name, TeamNewsText.when(claim.observed_at)]
+                    Text([claim.sourceName, TeamNewsText.when(claim.observedAt), claim.basis == "implied" ? "implied by the report" : nil]
                         .compactMap { $0 }.joined(separator: " · "))
                         .font(.footnote)
                         .foregroundStyle(ToolkitColor.secondaryText)
@@ -127,7 +165,7 @@ struct TeamNewsView: View {
                         .font(.footnote.weight(.semibold))
                         .foregroundStyle(ToolkitColor.primaryText)
                         .fixedSize(horizontal: false, vertical: true)
-                    if let url = claim.source_url.flatMap(URL.init(string:)) {
+                    if let url = claim.sourceUrl.flatMap(URL.init(string:)) {
                         Button("Read the report") { openURL(url) }
                             .font(.footnote.weight(.semibold))
                             .foregroundStyle(ToolkitColor.link)
@@ -135,14 +173,14 @@ struct TeamNewsView: View {
                     }
                 }
             }
-            if let news = player.fpl_news, !news.isEmpty {
+            if let news = player.fplNews, !news.isEmpty {
                 Text("FPL: \(news)")
                     .font(.footnote)
                     .foregroundStyle(ToolkitColor.secondaryText)
                     .fixedSize(horizontal: false, vertical: true)
             }
             if player.claims.isEmpty {
-                Text(player.fpl_effect)
+                Text(player.fplEffect)
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(ToolkitColor.primaryText)
                     .fixedSize(horizontal: false, vertical: true)
@@ -169,9 +207,26 @@ enum TeamNewsText {
         var parts: [String] = []
         if let gw = p.gameweek { parts.append("GW\(gw)") }
         let c = p.counts
-        parts.append("\(c.claims) \(c.claims == 1 ? "claim" : "claims") about \(c.players) \(c.players == 1 ? "player" : "players")")
+        parts.append("\(c.claims) \(c.claims == 1 ? "claim" : "claims") about \(c.reported) \(c.reported == 1 ? "player" : "players")")
         parts.append("\(c.flagged) flagged by FPL")
         return parts.joined(separator: " · ")
+    }
+
+    /// "MID · £9.5m · 7.1% owned" under a player's name; the price is exact (tenths of £m).
+    static func playerLine(_ p: TeamNewsPage.Player) -> String {
+        var parts: [String] = []
+        if let pos = p.position, (1...4).contains(pos) { parts.append(["GK", "DEF", "MID", "FWD"][pos - 1]) }
+        if let cost = p.nowCost { parts.append(String(format: "£%.1fm", Double(cost) / 10)) }
+        if let owned = p.ownedPct { parts.append(String(format: "%.1f%% owned", owned)) }
+        return parts.joined(separator: " · ")
+    }
+
+    /// "Read from theguardian.com, skysports.com and bbc.co.uk."; nil with no sources.
+    static func sources(_ p: TeamNewsPage) -> String? {
+        let names = p.sources.map(\.name)
+        guard !names.isEmpty else { return nil }
+        let list = names.count == 1 ? names[0] : names.dropLast().joined(separator: ", ") + " and " + names[names.count - 1]
+        return "Read from \(list)."
     }
 
     static func colour(_ tone: String) -> Color {

@@ -395,7 +395,7 @@ struct RivalSideBySide: View {
             Button { appModel.router.openPlayer(cell.row.playerId) } label: {
                 HStack(spacing: 6) {
                     if !large {
-                        PlayerPhoto(path: summary.photo, clubLogo: appModel.club(summary.clubId)?.logo, size: 26)
+                        PlayerPhoto(path: summary.photo, clubId: summary.clubId, size: 26)
                     }
                     VStack(alignment: .leading, spacing: 1) {
                         HStack(alignment: .firstTextBaseline, spacing: 4) {

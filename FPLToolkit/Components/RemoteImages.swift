@@ -112,30 +112,57 @@ private struct RemoteImage: View {
 }
 
 /// App Store Guideline 4.1(a) (Apple, Oct 2026): we hold no licence for player photographs or
-/// club crests, so the app shows neither. A player is a neutral silhouette in a circle; a club is
-/// the three-letter code already shown beside it. `path` and `clubLogo` are kept so call sites
-/// don't change, and a licence can bring images back here in one place.
+/// club crests, so the app shows neither. A player is his club's shirt (Dan, 31 Oct): an original,
+/// logo-free illustration from `TeamKits.xcassets` (the shirt pack of 29 Sep 2026: no crests,
+/// sponsors or supplier marks), chosen by the club's FPL code. A club the pack doesn't know gets
+/// the colour-drawn `KitShirt`; an unknown club gets the grey shirt. The club's three-letter code
+/// is always shown beside it. `path` is kept so a licence can bring photographs back here in one
+/// place.
 struct PlayerPhoto: View {
     let path: String?
-    var clubLogo: String? = nil
+    var clubId: Int? = nil
     var size: CGFloat = 32
-    /// Off when `size` already follows the text size (e.g. the pitch tiles' scaled circle).
+    /// Off when `size` already follows the text size (e.g. the pitch tiles).
     var scalesWithText = true
+    /// Optional: a share image rendered outside the app's environment still draws a shirt.
+    @Environment(AppModel.self) private var appModel: AppModel?
     @ScaledMetric(relativeTo: .body) private var unit: CGFloat = 1
 
     var body: some View {
         let side = scalesWithText ? (size * min(unit, 1.5)).rounded() : size
-        ZStack {
-            Circle().fill(ToolkitColor.raised)
-            Image(systemName: "person.fill")
-                .resizable()
-                .scaledToFit()
-                .frame(width: side * 0.5, height: side * 0.5)
-                .foregroundStyle(ToolkitColor.secondaryText)
+        let club = appModel?.club(clubId)
+        Group {
+            if let asset = KitAsset.name(for: club, micro: side <= 28) {
+                Image(asset).renderingMode(.original).resizable().scaledToFit()
+            } else if let colors = club?.colors {
+                KitShirt(colors: colors, size: side * 0.87)
+            } else {
+                Image(KitAsset.unknown).renderingMode(.original).resizable().scaledToFit()
+            }
         }
         .frame(width: side, height: side)
-        .overlay(Circle().strokeBorder(ToolkitColor.border, lineWidth: 0.5))
         .accessibilityHidden(true)
+    }
+}
+
+/// The shirt pack's image sets (`TeamKits.xcassets`), keyed by FPL's club code
+/// (`Bootstrap.Club.shortName`). `micro` is the variant without fine trim, for 28 pt and under.
+enum KitAsset {
+    static let unknown = "kit_unknown"
+
+    /// 2026/27. A promoted club without a row falls back to `KitShirt` in its colours; add the
+    /// club here once its shirt is in the pack.
+    static let keys: [String: String] = [
+        "ARS": "arsenal", "AVL": "aston_villa", "BOU": "bournemouth", "BRE": "brentford",
+        "BHA": "brighton", "CHE": "chelsea", "COV": "coventry", "CRY": "crystal_palace",
+        "EVE": "everton", "FUL": "fulham", "HUL": "hull", "IPS": "ipswich", "LEE": "leeds",
+        "LIV": "liverpool", "MCI": "manchester_city", "MUN": "manchester_united",
+        "NEW": "newcastle", "NFO": "nottingham_forest", "SUN": "sunderland", "TOT": "tottenham",
+    ]
+
+    static func name(for club: Bootstrap.Club?, micro: Bool) -> String? {
+        guard let club, let key = keys[club.shortName.uppercased()] else { return nil }
+        return "kit_\(key)_\(micro ? "micro" : "home")"
     }
 }
 

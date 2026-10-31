@@ -899,7 +899,7 @@ struct PointsBreakdownSheet: View {
                                 .frame(maxWidth: .infinity, alignment: .leading)
                                 .layoutPriority(1)
                                 if let summary {
-                                    PlayerPhoto(path: summary.photo, clubLogo: appModel.club(summary.clubId)?.logo, size: 56, scalesWithText: false)
+                                    PlayerPhoto(path: summary.photo, clubId: summary.clubId, size: 56, scalesWithText: false)
                                 }
                             }
                             if player.provisionalBonus > 0 {

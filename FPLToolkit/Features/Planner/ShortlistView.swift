@@ -163,7 +163,7 @@ struct ShortlistView: View {
                     appModel.router.openPlayer(item.playerId)
                 } label: {
                     HStack(spacing: ToolkitSpace.md) {
-                        PlayerPhoto(path: player?.photo, clubLogo: appModel.club(player?.clubId)?.logo)
+                        PlayerPhoto(path: player?.photo, clubId: player?.clubId)
                         VStack(alignment: .leading, spacing: 3) {
                             HStack(spacing: ToolkitSpace.sm) {
                                 Text(name)

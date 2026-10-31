@@ -1,0 +1,26 @@
+{
+  "images": [
+    {
+      "filename": "manchester-united-micro.png",
+      "idiom": "universal",
+      "scale": "1x"
+    },
+    {
+      "filename": "manchester-united-micro@2x.png",
+      "idiom": "universal",
+      "scale": "2x"
+    },
+    {
+      "filename": "manchester-united-micro@3x.png",
+      "idiom": "universal",
+      "scale": "3x"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  },
+  "properties": {
+    "template-rendering-intent": "original"
+  }
+}

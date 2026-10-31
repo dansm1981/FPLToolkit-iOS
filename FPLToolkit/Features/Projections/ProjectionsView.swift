@@ -337,7 +337,7 @@ struct ProjectionRow: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: ToolkitSpace.md) {
-            PlayerPhoto(path: player.photo, clubLogo: appModel.club(player.clubId)?.logo, size: 44)
+            PlayerPhoto(path: player.photo, clubId: player.clubId, size: 44)
             VStack(alignment: .leading, spacing: 6) {
                 HStack(alignment: .firstTextBaseline, spacing: ToolkitSpace.sm) {
                     VStack(alignment: .leading, spacing: 2) {

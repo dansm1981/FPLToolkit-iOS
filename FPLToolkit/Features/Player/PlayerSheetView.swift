@@ -180,7 +180,7 @@ struct PlayerDetailContent: View {
 
     private var header: some View {
         HStack(alignment: .center, spacing: ToolkitSpace.md) {
-            PlayerPhoto(path: player.photo, clubLogo: appModel.club(player.clubId)?.logo, size: 64, scalesWithText: false)
+            PlayerPhoto(path: player.photo, clubId: player.clubId, size: 64, scalesWithText: false)
             VStack(alignment: .leading, spacing: 5) {
                 Text(fullName)
                     .font(.title3.weight(.bold))

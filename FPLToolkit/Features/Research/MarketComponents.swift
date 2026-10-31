@@ -166,7 +166,7 @@ struct MarketPlayerRow: View {
     }
 
     private var photo: some View {
-        PlayerPhoto(path: player?.photo, clubLogo: appModel.club(player?.clubId)?.logo, size: 32)
+        PlayerPhoto(path: player?.photo, clubId: player?.clubId, size: 32)
     }
 
     private var nameLine: some View {

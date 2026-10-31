@@ -796,8 +796,10 @@ private struct NextMoveTile: View {
     }
 }
 
-/// A real problem in the squad, with one Review action (S06).
+/// A real problem in the squad, with one Review action (S06): who it's about first (Dan, 31 Oct:
+/// the card said "Availability" and the injury but never the player), then the note.
 private struct AttentionRow: View {
+    @Environment(AppModel.self) private var appModel
     let insight: TeamInsight
     let player: PlayerSummary?
     let gw: Int?
@@ -807,16 +809,30 @@ private struct AttentionRow: View {
         Button(action: onReview) {
             AttentionCard {
                 VStack(alignment: .leading, spacing: 10) {
-                    HStack(alignment: .top, spacing: ToolkitSpace.md) {
-                        Image(systemName: "exclamationmark.triangle")
-                            .font(.body.weight(.semibold))
-                            .foregroundStyle(ToolkitColor.warning)
-                            .frame(width: 35, height: 35)
-                            .background(ToolkitColor.raised, in: RoundedRectangle(cornerRadius: 10))
+                    HStack(spacing: ToolkitSpace.md) {
+                        PlayerPhoto(path: player?.photo, clubId: player?.clubId, size: 40)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(player?.webName ?? "Player \(insight.playerId)")
+                                .font(.headline)
+                                .foregroundStyle(ToolkitColor.primaryText)
+                                .fixedSize(horizontal: false, vertical: true)
+                            if let player {
+                                ClubLabel(clubId: player.clubId, text: TodayText.playerLine(player, club: appModel.club(player.clubId)))
+                                    .font(.subheadline)
+                                    .foregroundStyle(ToolkitColor.secondaryText)
+                            }
+                        }
+                    }
+                    // The note's wording and tone come from the API; an icon as well as colour.
+                    HStack(alignment: .top, spacing: ToolkitSpace.sm) {
+                        Image(systemName: insight.symbol)
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(insight.tone.foreground)
+                            .frame(minWidth: 20)
                             .accessibilityHidden(true)
                         VStack(alignment: .leading, spacing: 3) {
                             Text(insight.title)
-                                .font(.headline)
+                                .font(.subheadline.weight(.semibold))
                                 .foregroundStyle(ToolkitColor.primaryText)
                                 .fixedSize(horizontal: false, vertical: true)
                             Text(insight.summary)
@@ -849,6 +865,14 @@ private struct AttentionRow: View {
 }
 
 enum TodayText {
+    /// "MID · ARS" under the name on an attention card.
+    nonisolated static func playerLine(_ player: PlayerSummary, club: Bootstrap.Club?) -> String {
+        var parts: [String] = []
+        if player.position != .unknown { parts.append(player.position.rawValue) }
+        if let club { parts.append(club.shortName) }
+        return parts.joined(separator: " · ")
+    }
+
     /// With no starred rival: what Today suggests instead.
     nonisolated static func rivalPrompt(hasRivals: Bool) -> (title: String, detail: String) {
         hasRivals

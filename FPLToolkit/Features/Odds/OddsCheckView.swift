@@ -83,7 +83,7 @@ struct OddsCheckView: View {
                                     // explanation takes the full width under them.
                                     VStack(alignment: .leading, spacing: 2) {
                                         HStack(spacing: ToolkitSpace.md) {
-                                            PlayerPhoto(path: row.player.photo, clubLogo: appModel.club(row.player.clubId)?.logo)
+                                            PlayerPhoto(path: row.player.photo, clubId: row.player.clubId)
                                             Text(row.player.webName)
                                                 .font(.headline)
                                                 .foregroundStyle(ToolkitColor.primaryText)
@@ -97,7 +97,7 @@ struct OddsCheckView: View {
                                     }
                                 } else {
                                     HStack(spacing: ToolkitSpace.md) {
-                                        PlayerPhoto(path: row.player.photo, clubLogo: appModel.club(row.player.clubId)?.logo)
+                                        PlayerPhoto(path: row.player.photo, clubId: row.player.clubId)
                                         VStack(alignment: .leading, spacing: 2) {
                                             Text(row.player.webName)
                                                 .font(.headline)

@@ -155,7 +155,7 @@ struct ProjectionPlayerView: View {
     private func header(_ data: ProjectionPlayer) -> some View {
         let p = data.player
         return HStack(alignment: .center, spacing: ToolkitSpace.md) {
-            PlayerPhoto(path: p.photo, clubLogo: appModel.club(p.clubId)?.logo, size: 56)
+            PlayerPhoto(path: p.photo, clubId: p.clubId, size: 56)
             VStack(alignment: .leading, spacing: 3) {
                 Text(p.webName)
                     .font(.title2.weight(.bold))

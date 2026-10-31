@@ -240,7 +240,7 @@ struct PlayerFinder: View {
                     appModel.router.openPlayer(row.playerId)
                 } label: {
                     HStack(spacing: ToolkitSpace.sm) {
-                        PlayerPhoto(path: player?.photo, clubLogo: appModel.club(player?.clubId)?.logo)
+                        PlayerPhoto(path: player?.photo, clubId: player?.clubId)
                         VStack(alignment: .leading, spacing: 2) {
                             HStack(spacing: ToolkitSpace.sm) {
                                 Text(player?.webName ?? "Player \(row.playerId)")

@@ -132,7 +132,7 @@ struct SquadMinutesCard: View {
                 // The large sizes: the minutes stay beside the name; the last match takes the width.
                 VStack(alignment: .leading, spacing: 2) {
                     HStack(spacing: ToolkitSpace.md) {
-                        PlayerPhoto(path: player.photo, clubLogo: appModel.club(player.clubId)?.logo)
+                        PlayerPhoto(path: player.photo, clubId: player.clubId)
                         Text(player.webName)
                             .font(.headline)
                             .foregroundStyle(ToolkitColor.primaryText)
@@ -148,7 +148,7 @@ struct SquadMinutesCard: View {
                 }
             } else {
                 HStack(spacing: ToolkitSpace.md) {
-                    PlayerPhoto(path: player.photo, clubLogo: appModel.club(player.clubId)?.logo)
+                    PlayerPhoto(path: player.photo, clubId: player.clubId)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(player.webName)
                             .font(.headline)

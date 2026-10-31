@@ -49,7 +49,7 @@ struct InsightCard: View {
 
             if let player {
                 HStack(spacing: ToolkitSpace.sm) {
-                    PlayerPhoto(path: player.photo, size: 40)
+                    PlayerPhoto(path: player.photo, clubId: player.clubId, size: 40)
                     Text(player.webName)
                         .font(.title3.weight(.bold))
                         .foregroundStyle(ToolkitColor.primaryText)

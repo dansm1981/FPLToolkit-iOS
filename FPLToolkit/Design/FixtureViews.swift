@@ -144,7 +144,7 @@ struct FixtureRunGrid: View {
                     Button { onSelectRow?(row) } label: {
                         HStack(spacing: 6) {
                             if row.photo != nil || row.clubId != nil {
-                                PlayerPhoto(path: row.photo, size: 24, scalesWithText: false)
+                                PlayerPhoto(path: row.photo, clubId: row.clubId, size: 24, scalesWithText: false)
                             }
                             VStack(alignment: .leading, spacing: 1) {
                                 Text(row.title)

@@ -106,8 +106,10 @@ struct PitchTileModel: Identifiable, Hashable {
     let playerId: Int
     let name: String
     let colors: Bootstrap.Club.Colors?
+    /// Picks the club's shirt from the pack; `colors` draws one when the pack has no row.
+    var clubId: Int? = nil
     let isGoalkeeper: Bool
-    /// The player's photo; without one the tile shows the club-colour shirt alone.
+    /// Kept for a licensed photo later; the tile shows the club's shirt.
     var photo: String?
     /// "C" or "V".
     var role: String?
@@ -190,18 +192,9 @@ struct PitchTile: View {
         .accessibilityLabel(model.accessibilityLabel)
     }
 
-    /// The photo with a small club-colour shirt at its shoulder ("face and strip"), or the shirt
-    /// alone when there's no photo.
-    @ViewBuilder private var face: some View {
-        if let photo = model.photo {
-            PlayerPhoto(path: photo, size: 36, scalesWithText: false)
-                .overlay(alignment: .bottomTrailing) {
-                    KitShirt(colors: model.colors, goalkeeper: model.isGoalkeeper, size: 17)
-                        .offset(x: 8, y: 3)
-                }
-        } else {
-            KitShirt(colors: model.colors, goalkeeper: model.isGoalkeeper, size: 30)
-        }
+    /// The club's shirt from the pack (PlayerPhoto), as every player row shows it.
+    private var face: some View {
+        PlayerPhoto(path: model.photo, clubId: model.clubId, size: 36, scalesWithText: false)
     }
 
     @ViewBuilder private var metric: some View {

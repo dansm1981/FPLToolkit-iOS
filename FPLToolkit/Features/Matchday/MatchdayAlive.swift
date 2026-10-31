@@ -150,7 +150,7 @@ struct AroundTheGameSection: View {
                     if index > 0 { Divider().overlay(ToolkitColor.border) }
                     Button { onMoment(item.id) } label: {
                         HStack(alignment: .top, spacing: 12) {
-                            PlayerPhoto(path: item.playerId.flatMap { live.player($0)?.photo }, size: 36)
+                            PlayerPhoto(path: item.playerId.flatMap { live.player($0)?.photo }, clubId: item.playerId.flatMap { live.player($0)?.clubId }, size: 36)
                             VStack(alignment: .leading, spacing: 3) {
                                 Text(item.text)
                                     .font(.subheadline.weight(.semibold))

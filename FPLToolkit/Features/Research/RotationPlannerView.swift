@@ -103,7 +103,7 @@ struct RotationPlannerView: View {
             ForEach(picks) { pick in
                 let player = (table.current?.loaded ?? table.previous)?.value.player(pick.id)
                 HStack(spacing: ToolkitSpace.md) {
-                    PlayerPhoto(path: player?.photo, clubLogo: appModel.club(player?.clubId)?.logo, size: 34)
+                    PlayerPhoto(path: player?.photo, clubId: player?.clubId, size: 34)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(pick.name)
                             .font(.headline)
@@ -488,7 +488,7 @@ struct AddPlayerSheet: View {
             dismiss()
         } label: {
             HStack(spacing: ToolkitSpace.md) {
-                PlayerPhoto(path: player.photo, clubLogo: appModel.club(player.clubId)?.logo)
+                PlayerPhoto(path: player.photo, clubId: player.clubId)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(player.webName)
                         .font(.headline)

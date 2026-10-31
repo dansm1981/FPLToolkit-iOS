@@ -91,7 +91,7 @@ struct MatchdayPulse: View {
                 ForEach(Array(pulse.whatMattersNow.enumerated()), id: \.element.id) { index, item in
                     if index > 0 { Divider().overlay(ToolkitColor.border) }
                     Button { onPlayer(item.playerId) } label: {
-                        PulseItemRow(item: item, photo: live.player(item.playerId)?.photo)
+                        PulseItemRow(item: item, photo: live.player(item.playerId)?.photo, clubId: live.player(item.playerId)?.clubId)
                     }
                     .buttonStyle(.plain)
                 }
@@ -164,6 +164,7 @@ struct MatchdayPulse: View {
                     if index > 0 { Divider().overlay(ToolkitColor.border) }
                     Button { onMoment(moment.id) } label: {
                         PulseMomentRow(moment: moment, photo: moment.playerId.flatMap { live.player($0)?.photo },
+                                       clubId: moment.playerId.flatMap { live.player($0)?.clubId },
                                        rival: rivalEffect(moment.id))
                     }
                     .buttonStyle(.plain)
@@ -282,10 +283,11 @@ struct MatchdayPulse: View {
 struct PulseItemRow: View {
     let item: LiveTeam.Pulse.Item
     let photo: String?
+    var clubId: Int? = nil
 
     var body: some View {
         HStack(alignment: .center, spacing: 12) {
-            PlayerPhoto(path: photo, size: 36)
+            PlayerPhoto(path: photo, clubId: clubId, size: 36)
             VStack(alignment: .leading, spacing: 3) {
                 Text(item.title)
                     .font(.subheadline.weight(.semibold))
@@ -321,7 +323,7 @@ struct LiveNowChip: View {
 
     var body: some View {
         VStack(spacing: 4) {
-            PlayerPhoto(path: summary?.photo, size: 44)
+            PlayerPhoto(path: summary?.photo, clubId: summary?.clubId, size: 44)
             Text(summary?.webName ?? "Player")
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(ToolkitColor.primaryText)
@@ -349,11 +351,12 @@ struct LiveNowChip: View {
 struct PulseMomentRow: View {
     let moment: LiveTeam.Pulse.Moment
     let photo: String?
+    var clubId: Int? = nil
     let rival: String?
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
-            PlayerPhoto(path: photo, size: 36)
+            PlayerPhoto(path: photo, clubId: clubId, size: 36)
             VStack(alignment: .leading, spacing: 3) {
                 Text(moment.text)
                     .font(.subheadline.weight(.semibold))
@@ -452,7 +455,7 @@ struct MatchdayNextPoints: View {
                             ForEach(Array(pulse.nextPoints.enumerated()), id: \.element.id) { index, item in
                                 if index > 0 { Divider().overlay(ToolkitColor.border) }
                                 Button { onPlayer(item.playerId) } label: {
-                                    PulseItemRow(item: item, photo: live.player(item.playerId)?.photo)
+                                    PulseItemRow(item: item, photo: live.player(item.playerId)?.photo, clubId: live.player(item.playerId)?.clubId)
                                 }
                                 .buttonStyle(.plain)
                             }
@@ -682,7 +685,7 @@ struct MatchdayMomentView: View {
 
     @ViewBuilder private func header(_ item: LiveTeam.FeedItem, live: LiveTeam) -> some View {
         HStack(alignment: .center, spacing: 14) {
-            PlayerPhoto(path: item.playerId.flatMap { live.player($0)?.photo }, size: 64)
+            PlayerPhoto(path: item.playerId.flatMap { live.player($0)?.photo }, clubId: item.playerId.flatMap { live.player($0)?.clubId }, size: 64)
             VStack(alignment: .leading, spacing: 4) {
                 Text(item.text)
                     .font(.title3.weight(.bold))
@@ -1078,7 +1081,7 @@ struct MatchdayPitch: View {
         // One element per player, as on the Planner's pitch (not a button with readable children).
         VStack(spacing: 3) {
                 ZStack(alignment: .topTrailing) {
-                    PlayerPhoto(path: live.player(p.playerId)?.photo, size: 40)
+                    PlayerPhoto(path: live.player(p.playerId)?.photo, clubId: live.player(p.playerId)?.clubId, size: 40)
                     if let role = MatchdayText.role(p, live: live) {
                         Text(role)
                             .font(.caption2.weight(.bold))

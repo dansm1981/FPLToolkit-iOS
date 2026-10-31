@@ -107,7 +107,7 @@ struct ReviewMoveView: View {
 
     private func playerLine(_ player: PlayerSummary, price: Double, priceNote: String?) -> some View {
         HStack(spacing: ToolkitSpace.md) {
-            PlayerPhoto(path: player.photo, clubLogo: appModel.club(player.clubId)?.logo, size: 36)
+            PlayerPhoto(path: player.photo, clubId: player.clubId, size: 36)
             VStack(alignment: .leading, spacing: 2) {
                 Text(player.webName)
                     .font(.body.weight(.semibold))

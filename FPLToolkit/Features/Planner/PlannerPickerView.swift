@@ -357,7 +357,7 @@ private struct CandidateRow: View {
         HStack(spacing: 6) {
             Button(action: pick) {
                 HStack(spacing: 10) {
-                    PlayerPhoto(path: player.photo, clubLogo: appModel.club(player.clubId)?.logo, size: 30)
+                    PlayerPhoto(path: player.photo, clubId: player.clubId, size: 30)
                         .opacity(candidate.reason == nil ? 1 : 0.6)
                     VStack(alignment: .leading, spacing: 1) {
                         HStack(spacing: 4) {

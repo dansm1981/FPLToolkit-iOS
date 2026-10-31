@@ -1,0 +1,347 @@
+{
+  "data": {
+    "gameweek": 9,
+    "deadline": "2026-10-31T11:00:00+00:00",
+    "readAt": "2026-10-30T18:15:51.274338+00:00",
+    "since": "2026-10-24T08:59:20.973Z",
+    "counts": {
+      "claims": 165,
+      "reported": 127,
+      "flagged": 11,
+      "clubs": 20
+    },
+    "sources": [
+      {
+        "name": "theguardian.com",
+        "articles": 2,
+        "claims": 94
+      },
+      {
+        "name": "skysports.com",
+        "articles": 21,
+        "claims": 66
+      },
+      {
+        "name": "bbc.co.uk",
+        "articles": 1,
+        "claims": 5
+      }
+    ],
+    "clubs": [
+      {
+        "clubId": 1,
+        "name": "Arsenal",
+        "shortName": "ARS",
+        "reported": 6,
+        "flagged": 1,
+        "players": [
+          {
+            "playerId": 12,
+            "webName": "Saka",
+            "position": 3,
+            "nowCost": 95,
+            "ownedPct": 7.1,
+            "fplStatus": "i",
+            "fplChance": 0,
+            "fplNews": "Thigh injury - Unknown return date",
+            "fplNewsAdded": "2026-10-21T20:30:09.540957+00:00",
+            "fplEffect": "Unavailable from FPL's flag",
+            "claims": [
+              {
+                "id": "5b5acafb-49ec-4fb8-b377-8f56b3c0e6b0",
+                "claim": "out",
+                "basis": "stated",
+                "label": "Out",
+                "tone": "bad",
+                "quote": "Saka (thigh, unknown)",
+                "sourceName": "theguardian.com",
+                "sourceUrl": "https://www.theguardian.com/football/2026/oct/30/premier-league-team-news-predicted-lineups-for-the-weekend-action",
+                "observedAt": "2026-10-30T16:19:26+00:00",
+                "effect": "Unavailable until 3 Nov"
+              },
+              {
+                "id": "e007e4e6-2b7f-4c5e-8687-4ddc730dbe25",
+                "claim": "doubt",
+                "basis": "stated",
+                "label": "Doubt",
+                "tone": "warn",
+                "quote": "On Friday, he insisted more scans were needed but reiterated that the signs were not encouraging.",
+                "sourceName": "skysports.com",
+                "sourceUrl": "https://www.skysports.com/football/news/11661/13602180/how-will-arsenal-cope-without-injured-bukayo-saka-noni-madueke-and-max-dowman-in-frame-for-more-minutes",
+                "observedAt": "2026-10-24T13:51:22.268+00:00",
+                "effect": "Expired 28 Oct: no adjustment now"
+              },
+              {
+                "id": "7ccd464e-f654-47b2-98c0-7189d16f39ea",
+                "claim": "out",
+                "basis": "stated",
+                "label": "Out",
+                "tone": "bad",
+                "quote": "the Gunners boss called for patience as the club try to establish how long he will be out, although it is understood to be weeks.",
+                "sourceName": "skysports.com",
+                "sourceUrl": "https://www.skysports.com/football/live-blog/11661/13025486/arsenal-transfer-news-rumours-and-gossip-live-updates-and-latest-on-deals-signings-loans-and-contracts",
+                "observedAt": "2026-10-24T13:51:22.268+00:00",
+                "effect": "Expired 28 Oct: no adjustment now"
+              }
+            ]
+          },
+          {
+            "playerId": 557,
+            "webName": "Tzolis",
+            "position": 3,
+            "nowCost": 61,
+            "ownedPct": 3.9,
+            "fplStatus": "d",
+            "fplChance": 75,
+            "fplNews": "Hamstring injury - 75% chance of playing",
+            "fplNewsAdded": "2026-10-02T15:00:11.091226+00:00",
+            "fplEffect": "75% available from FPL's flag",
+            "claims": [
+              {
+                "id": "c5cd241e-2863-4d40-aad2-1a98163061ff",
+                "claim": "out",
+                "basis": "stated",
+                "label": "Out",
+                "tone": "bad",
+                "quote": "Injured Tzolis (hamstring, 7 Nov)",
+                "sourceName": "theguardian.com",
+                "sourceUrl": "https://www.theguardian.com/football/2026/oct/30/premier-league-team-news-predicted-lineups-for-the-weekend-action",
+                "observedAt": "2026-10-30T16:19:26+00:00",
+                "effect": "Unavailable until 3 Nov"
+              },
+              {
+                "id": "bcfdf637-04dd-4d5b-af97-38fa1ee25304",
+                "claim": "out",
+                "basis": "stated",
+                "label": "Out",
+                "tone": "bad",
+                "quote": "Arteta's attack already depleted by the absence of summer signing Christos Tzolis, who was said to be \"weeks\" away from returning from a thigh issue last week.",
+                "sourceName": "skysports.com",
+                "sourceUrl": "https://www.skysports.com/football/news/11661/13602180/how-will-arsenal-cope-without-injured-bukayo-saka-noni-madueke-and-max-dowman-in-frame-for-more-minutes",
+                "observedAt": "2026-10-24T13:51:22.268+00:00",
+                "effect": "Expired 28 Oct: no adjustment now"
+              }
+            ]
+          },
+          {
+            "playerId": 6,
+            "webName": "Saliba",
+            "position": 2,
+            "nowCost": 59,
+            "ownedPct": 0.2,
+            "fplStatus": "i",
+            "fplChance": 0,
+            "fplNews": "Back injury - Unknown return date",
+            "fplNewsAdded": "2026-07-23T12:01:23.289376+00:00",
+            "fplEffect": "Unavailable from FPL's flag",
+            "claims": [
+              {
+                "id": "3cf59bf2-7e39-40ac-acf4-59358ad440b0",
+                "claim": "out",
+                "basis": "stated",
+                "label": "Out",
+                "tone": "bad",
+                "quote": "Saliba (back, unknown)",
+                "sourceName": "theguardian.com",
+                "sourceUrl": "https://www.theguardian.com/football/2026/oct/30/premier-league-team-news-predicted-lineups-for-the-weekend-action",
+                "observedAt": "2026-10-30T16:19:26+00:00",
+                "effect": "Unavailable until 3 Nov"
+              }
+            ]
+          },
+          {
+            "playerId": 20,
+            "webName": "Dowman",
+            "position": 3,
+            "nowCost": 53,
+            "ownedPct": 0.1,
+            "fplStatus": "s",
+            "fplChance": 0,
+            "fplNews": "Suspended until 29 Nov",
+            "fplNewsAdded": "2026-10-27T22:30:09.534466+00:00",
+            "fplEffect": "Unavailable from FPL's flag",
+            "claims": [
+              {
+                "id": "9036a2d0-ac28-47da-af76-15e9042e99f6",
+                "claim": "suspended",
+                "basis": "stated",
+                "label": "Suspended",
+                "tone": "bad",
+                "quote": "Suspended Dowman (first of three)",
+                "sourceName": "theguardian.com",
+                "sourceUrl": "https://www.theguardian.com/football/2026/oct/30/premier-league-team-news-predicted-lineups-for-the-weekend-action",
+                "observedAt": "2026-10-30T16:19:26+00:00",
+                "effect": "Unavailable until 3 Nov"
+              }
+            ]
+          },
+          {
+            "playerId": 16,
+            "webName": "Madueke",
+            "position": 3,
+            "nowCost": 62,
+            "ownedPct": 0.4,
+            "fplStatus": "d",
+            "fplChance": 50,
+            "fplNews": "Ankle injury - 50% chance of playing",
+            "fplNewsAdded": "2026-10-28T00:00:08.492716+00:00",
+            "fplEffect": "50% available from FPL's flag",
+            "claims": [
+              {
+                "id": "a0a17947-2cc9-4541-a6cc-cc585ca9b11b",
+                "claim": "doubt",
+                "basis": "stated",
+                "label": "Doubt",
+                "tone": "warn",
+                "quote": "Doubtful Madueke (ankle)",
+                "sourceName": "theguardian.com",
+                "sourceUrl": "https://www.theguardian.com/football/2026/oct/30/premier-league-team-news-predicted-lineups-for-the-weekend-action",
+                "observedAt": "2026-10-30T16:19:26+00:00",
+                "effect": "50% available for the next fixture"
+              }
+            ]
+          },
+          {
+            "playerId": 8,
+            "webName": "Calafiori",
+            "position": 2,
+            "nowCost": 59,
+            "ownedPct": 47.8,
+            "fplStatus": "d",
+            "fplChance": 75,
+            "fplNews": "Hip injury - 75% chance of playing",
+            "fplNewsAdded": "2026-10-24T18:30:08.735545+00:00",
+            "fplEffect": "75% available from FPL's flag",
+            "claims": [
+              {
+                "id": "e3118ab7-379c-4463-bfab-2c873856113b",
+                "claim": "fit",
+                "basis": "stated",
+                "label": "Fit",
+                "tone": "good",
+                "quote": "Richy [Riccardo Calafiori] is in a different place because he had a full pre-season as well and has been available for every match.",
+                "sourceName": "skysports.com",
+                "sourceUrl": "https://www.skysports.com/football/live-blog/11661/13025486/arsenal-transfer-news-rumours-and-gossip-live-updates-and-latest-on-deals-signings-loans-and-contracts",
+                "observedAt": "2026-10-24T13:51:22.268+00:00",
+                "effect": "Expired 28 Oct: no adjustment now"
+              }
+            ]
+          },
+          {
+            "playerId": 13,
+            "webName": "Rice",
+            "position": 3,
+            "nowCost": 74,
+            "ownedPct": 12,
+            "fplStatus": "d",
+            "fplChance": 75,
+            "fplNews": "Unspecified injury - 75% chance of playing",
+            "fplNewsAdded": "2026-10-28T00:00:08.477333+00:00",
+            "fplEffect": "75% available from FPL's flag",
+            "claims": []
+          }
+        ]
+      },
+      {
+        "clubId": 2,
+        "name": "Aston Villa",
+        "shortName": "AVL",
+        "reported": 3,
+        "flagged": 0,
+        "players": [
+          {
+            "playerId": 611,
+            "webName": "Wan-Bissaka",
+            "position": 2,
+            "nowCost": 45,
+            "ownedPct": 0.2,
+            "fplStatus": "i",
+            "fplChance": 0,
+            "fplNews": "Hamstring injury - Expected back 21 Nov",
+            "fplNewsAdded": "2026-10-17T19:30:10.12099+00:00",
+            "fplEffect": "Unavailable from FPL's flag",
+            "claims": [
+              {
+                "id": "784cfd9d-08cf-4525-9828-349a4e13c457",
+                "claim": "out",
+                "basis": "stated",
+                "label": "Out",
+                "tone": "bad",
+                "quote": "Injured Wan-Bissaka (hamstring, 21 Nov)",
+                "sourceName": "theguardian.com",
+                "sourceUrl": "https://www.theguardian.com/football/2026/oct/30/premier-league-team-news-predicted-lineups-for-the-weekend-action",
+                "observedAt": "2026-10-30T16:19:26+00:00",
+                "effect": "Unavailable until 3 Nov"
+              }
+            ]
+          },
+          {
+            "playerId": 596,
+            "webName": "Ruggeri",
+            "position": 2,
+            "nowCost": 44,
+            "ownedPct": 0.1,
+            "fplStatus": "i",
+            "fplChance": 0,
+            "fplNews": "Hamstring injury - Expected back 2 Jan",
+            "fplNewsAdded": "2026-10-10T18:00:10.750593+00:00",
+            "fplEffect": "Unavailable from FPL's flag",
+            "claims": [
+              {
+                "id": "d59ba2bc-9ee1-4e96-b4b7-a903b16bcf4f",
+                "claim": "out",
+                "basis": "stated",
+                "label": "Out",
+                "tone": "bad",
+                "quote": "Ruggeri (hamstring, Jan)",
+                "sourceName": "theguardian.com",
+                "sourceUrl": "https://www.theguardian.com/football/2026/oct/30/premier-league-team-news-predicted-lineups-for-the-weekend-action",
+                "observedAt": "2026-10-30T16:19:26+00:00",
+                "effect": "Unavailable until 3 Nov"
+              }
+            ]
+          },
+          {
+            "playerId": 48,
+            "webName": "Onana",
+            "position": 3,
+            "nowCost": 49,
+            "ownedPct": 0,
+            "fplStatus": "i",
+            "fplChance": 0,
+            "fplNews": "Knee injury - Unknown return date",
+            "fplNewsAdded": "2026-07-23T12:01:23.352497+00:00",
+            "fplEffect": "Unavailable from FPL's flag",
+            "claims": [
+              {
+                "id": "0ccd84a5-a317-4ef0-b291-1ac49dcf1182",
+                "claim": "out",
+                "basis": "stated",
+                "label": "Out",
+                "tone": "bad",
+                "quote": "Onana (knee, unknown)",
+                "sourceName": "theguardian.com",
+                "sourceUrl": "https://www.theguardian.com/football/2026/oct/30/premier-league-team-news-predicted-lineups-for-the-weekend-action",
+                "observedAt": "2026-10-30T16:19:26+00:00",
+                "effect": "Unavailable until 3 Nov"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "meta": {
+    "apiVersion": "1",
+    "generatedAt": "2026-10-31T08:59:20.973Z",
+    "freshness": [
+      {
+        "source": "team_news",
+        "asOf": "2026-10-30T18:15:51.274Z",
+        "expectedMaxAgeSeconds": null,
+        "state": "fresh",
+        "label": "Press reader (every three hours)"
+      }
+    ]
+  }
+}
