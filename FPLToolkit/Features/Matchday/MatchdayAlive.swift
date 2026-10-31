@@ -41,9 +41,6 @@ struct LiveTicker: View {
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     if let impact = item.impact { ConsequenceLine(impact: impact) }
-                    Text("\(index % items.count + 1) of \(items.count)")
-                        .font(.caption2.monospacedDigit())
-                        .foregroundStyle(ToolkitColor.secondaryText)
                 }
                 .id(item.id)
                 .transition(.opacity)
@@ -73,6 +70,7 @@ struct LiveTicker: View {
             .accessibilityAdjustableAction { direction in
                 step(direction == .increment ? 1 : -1)
             }
+            .accessibilityValue("\(index % items.count + 1) of \(items.count)")
             .accessibilityHint("Swipe up or down for the next line")
             .task(id: autoAdvance) {
                 guard autoAdvance else { return }

@@ -111,8 +111,10 @@ private struct RemoteImage: View {
     }
 }
 
-/// A player's photo in a circle. Without one, the circle shows their club's logo, so a missing
-/// photo never looks broken. Decorative: the player's name is always shown and read out beside it.
+/// App Store Guideline 4.1(a) (Apple, Oct 2026): we hold no licence for player photographs or
+/// club crests, so the app shows neither. A player is a neutral silhouette in a circle; a club is
+/// the three-letter code already shown beside it. `path` and `clubLogo` are kept so call sites
+/// don't change, and a licence can bring images back here in one place.
 struct PlayerPhoto: View {
     let path: String?
     var clubLogo: String? = nil
@@ -125,33 +127,25 @@ struct PlayerPhoto: View {
         let side = scalesWithText ? (size * min(unit, 1.5)).rounded() : size
         ZStack {
             Circle().fill(ToolkitColor.raised)
-            if path != nil {
-                RemoteImage(path: path, side: side, contentMode: .fill)
-                    .background(Color.white)
-            } else if clubLogo != nil {
-                RemoteImage(path: clubLogo, side: side * 0.62, contentMode: .fit)
-            }
+            Image(systemName: "person.fill")
+                .resizable()
+                .scaledToFit()
+                .frame(width: side * 0.5, height: side * 0.5)
+                .foregroundStyle(ToolkitColor.secondaryText)
         }
         .frame(width: side, height: side)
-        .clipShape(Circle())
         .overlay(Circle().strokeBorder(ToolkitColor.border, lineWidth: 0.5))
         .accessibilityHidden(true)
     }
 }
 
-/// A club's logo at text size. Decorative: the club's name is always shown or read out beside it.
+/// Club crests aren't shown (Guideline 4.1(a); see PlayerPhoto). Nothing is drawn: the club's
+/// code or name is always beside it.
 struct ClubLogo: View {
-    @Environment(AppModel.self) private var appModel
     let clubId: Int?
     var size: CGFloat = 16
-    @ScaledMetric(relativeTo: .subheadline) private var unit: CGFloat = 1
 
-    var body: some View {
-        if let path = appModel.club(clubId)?.logo {
-            RemoteImage(path: path, side: (size * min(unit, 1.5)).rounded(), contentMode: .fit)
-                .accessibilityHidden(true)
-        }
-    }
+    var body: some View { EmptyView() }
 }
 
 /// The logo beside a line of text that starts with the club's short name
