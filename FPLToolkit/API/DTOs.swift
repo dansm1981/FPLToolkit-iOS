@@ -44,6 +44,12 @@ enum APIErrorCode: String, FallbackDecodable {
     case shortlistFull = "shortlist_full"
     case leagueNotFound = "league_not_found"
     case tooManyLeagues = "too_many_leagues"
+    /// Needs an FPL Toolkit account. Not `unauthorized`, which is about the device.
+    case signInRequired = "sign_in_required"
+    /// Blackjack: a rule refused it; the message says why.
+    case gameRefused = "game_refused"
+    /// Blackjack: the hand was changed somewhere else.
+    case handConflict = "hand_conflict"
     case `internal`
     case unknown
     static let fallback = Self.unknown
@@ -106,6 +112,8 @@ struct Bootstrap: Decodable, Sendable {
             var matchdayAlerts: Bool?
             /// The Deadline reveal push (happy-backend-pal#92).
             var deadlineReveal: Bool?
+            /// Football Blackjack is open to everyone (happy-backend-pal#126).
+            var blackjack: Bool?
         }
         let minSupportedAppVersion: String
         let webBaseUrl: String

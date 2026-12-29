@@ -1,0 +1,29 @@
+{
+  "data": {
+    "invite": "bTsVQvJCeuiD_rP1.P5c7F2jD1mlbECk_xtIaQ3TaTouhmwbrEpNqMZE1kD28q3R1MoL09DNqYcDADzRY4EYt8y8eQqUDQB2JuK02X8ozbQjXKCXr1NU6ulVLGRwycFQ7",
+    "name": "Friday Club",
+    "accent": "green",
+    "subtitle": "Run by Alex · Football Blackjack 2027/28, free to play",
+    "leagueId": null,
+    "open": true,
+    "deadline": "Entries close Fri 13 Aug, 20:00 BST.",
+    "rules": "1 hand each · Any club mix · Joint winners on equal totals",
+    "sentences": [
+      "Pick four different Premier League players. Their league goals add up across the whole season.",
+      "All four must score. The highest total up to 21 wins, and 22 or more is bust.",
+      "One hand each.",
+      "Hands on the same total share the win.",
+      "Picks are fixed at the deadline. Nobody can be swapped after it, whatever happens to them."
+    ],
+    "assisted": null,
+    "description": null,
+    "prizeNote": null,
+    "prizeDisclaimer": "FPL Toolkit is free. We don’t collect money, verify prizes or pay winners. The organiser is responsible for any prize arrangements.",
+    "suggestedAlias": null
+  },
+  "meta": {
+    "apiVersion": "1",
+    "generatedAt": "2026-12-29T13:53:57.528Z",
+    "freshness": []
+  }
+}

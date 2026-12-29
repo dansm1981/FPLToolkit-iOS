@@ -1,0 +1,199 @@
+{
+  "data": {
+    "alias": null,
+    "closed": null,
+    "seasons": [
+      {
+        "id": "2027-28",
+        "name": "2027/28",
+        "note": null,
+        "deadlines": [
+          {
+            "cutoffAt": null,
+            "label": "Fri 13 Aug, 20:00 BST (first kick-off)"
+          },
+          {
+            "cutoffAt": "2027-08-12T19:00:00.000Z",
+            "label": "Thu 12 Aug, 20:00 BST"
+          },
+          {
+            "cutoffAt": "2027-08-11T19:00:00.000Z",
+            "label": "Wed 11 Aug, 20:00 BST"
+          },
+          {
+            "cutoffAt": "2027-08-10T19:00:00.000Z",
+            "label": "Tue 10 Aug, 20:00 BST"
+          },
+          {
+            "cutoffAt": "2027-08-06T19:00:00.000Z",
+            "label": "Fri 6 Aug, 20:00 BST"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "id": "handLimit",
+        "title": "Hands per person",
+        "standard": "1",
+        "choices": [
+          {
+            "id": "1",
+            "label": "1",
+            "help": "A limit, not a target. Each hand has its own score."
+          },
+          {
+            "id": "2",
+            "label": "2",
+            "help": "A limit, not a target. Each hand has its own score."
+          },
+          {
+            "id": "3",
+            "label": "3",
+            "help": "A limit, not a target. Each hand has its own score."
+          },
+          {
+            "id": "4",
+            "label": "4",
+            "help": "A limit, not a target. Each hand has its own score."
+          },
+          {
+            "id": "5",
+            "label": "5",
+            "help": "A limit, not a target. Each hand has its own score."
+          },
+          {
+            "id": "6",
+            "label": "6",
+            "help": "A limit, not a target. Each hand has its own score."
+          },
+          {
+            "id": "7",
+            "label": "7",
+            "help": "A limit, not a target. Each hand has its own score."
+          },
+          {
+            "id": "8",
+            "label": "8",
+            "help": "A limit, not a target. Each hand has its own score."
+          },
+          {
+            "id": "9",
+            "label": "9",
+            "help": "A limit, not a target. Each hand has its own score."
+          },
+          {
+            "id": "10",
+            "label": "10",
+            "help": "A limit, not a target. Each hand has its own score."
+          }
+        ]
+      },
+      {
+        "id": "winnerRule",
+        "title": "What gets ranked",
+        "standard": "hand",
+        "choices": [
+          {
+            "id": "hand",
+            "label": "Every hand",
+            "help": "One person can win with more than one hand."
+          },
+          {
+            "id": "person",
+            "label": "Best per person",
+            "help": "Everyone’s other hands still show, but only their best one is ranked."
+          }
+        ]
+      },
+      {
+        "id": "clubCap",
+        "title": "Players from one club",
+        "standard": "any",
+        "choices": [
+          {
+            "id": "any",
+            "label": "Any",
+            "help": "Checked when a hand is submitted. A later transfer doesn’t affect it."
+          },
+          {
+            "id": "1",
+            "label": "1 max",
+            "help": "Checked when a hand is submitted. A later transfer doesn’t affect it."
+          },
+          {
+            "id": "2",
+            "label": "2 max",
+            "help": "Checked when a hand is submitted. A later transfer doesn’t affect it."
+          },
+          {
+            "id": "3",
+            "label": "3 max",
+            "help": "Checked when a hand is submitted. A later transfer doesn’t affect it."
+          }
+        ]
+      },
+      {
+        "id": "tieRule",
+        "title": "Equal totals",
+        "standard": "joint",
+        "choices": [
+          {
+            "id": "joint",
+            "label": "Joint winners",
+            "help": "Hands on the same total share the win."
+          },
+          {
+            "id": "high_min",
+            "label": "Highest minimum",
+            "help": "The hand whose lowest scorer has more goals wins: 7, 6, 4 and 4 beats 9, 6, 5 and 1. Still level means a shared win."
+          }
+        ]
+      },
+      {
+        "id": "allowGk",
+        "title": "Goalkeepers",
+        "standard": "yes",
+        "choices": [
+          {
+            "id": "yes",
+            "label": "Allowed",
+            "help": null
+          },
+          {
+            "id": "no",
+            "label": "Not allowed",
+            "help": null
+          }
+        ]
+      },
+      {
+        "id": "maxDef",
+        "title": "Defenders in a hand",
+        "standard": "any",
+        "choices": [
+          {
+            "id": "any",
+            "label": "Any",
+            "help": null
+          },
+          {
+            "id": "1",
+            "label": "1 max",
+            "help": null
+          },
+          {
+            "id": "2",
+            "label": "2 max",
+            "help": null
+          }
+        ]
+      }
+    ]
+  },
+  "meta": {
+    "apiVersion": "1",
+    "generatedAt": "2026-12-29T13:53:57.717Z",
+    "freshness": []
+  }
+}

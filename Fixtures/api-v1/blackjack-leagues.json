@@ -1,0 +1,23 @@
+{
+  "data": {
+    "active": [
+      {
+        "id": "56457d95-947a-47aa-ab31-3f1c3898a81a",
+        "name": "Saturday Club",
+        "detail": "2027/28 · Organiser + player",
+        "line": "2 joined · 1 still to enter",
+        "entry": "Your hand is in",
+        "note": null,
+        "deadline": "Entries close Fri 13 Aug, 20:00 BST (24 days 7 hours left)",
+        "needsHand": false,
+        "canManage": true
+      }
+    ],
+    "past": []
+  },
+  "meta": {
+    "apiVersion": "1",
+    "generatedAt": "2026-12-29T13:53:58.641Z",
+    "freshness": []
+  }
+}

@@ -119,6 +119,7 @@ struct DeepLinkTests {
         ("fpltoolkit://research", DeepLink.research),
         ("fpltoolkit://watch", DeepLink.watch),
         ("fpltoolkit://watch/alerts", DeepLink.alerts),
+        ("fpltoolkit://blackjack", DeepLink.blackjack),
         ("fpltoolkit://player/154", DeepLink.player(154)),
         ("fpltoolkit://player/593?insight=593-availability-Availability%3Agw5", DeepLink.player(593)),
         ("fpltoolkit://player/154?event=avail%3A154%3Ad%3A50%3A1790374210", DeepLink.player(154, event: "avail:154:d:50:1790374210")),

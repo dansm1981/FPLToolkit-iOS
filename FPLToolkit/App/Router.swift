@@ -28,6 +28,8 @@ enum DeepLink: Equatable {
     case reveal
     /// The gameweek round-up: `fpltoolkit://roundup`, from the confirmed-gameweek alert.
     case roundup
+    /// Football Blackjack: `fpltoolkit://blackjack`.
+    case blackjack
     /// `event` is set when the link came from an alert (notifications.md §6).
     case player(Int, event: String? = nil)
 
@@ -43,6 +45,7 @@ enum DeepLink: Equatable {
         case "watch": self = parts.first?.lowercased() == "alerts" ? .alerts : .watch
         case "reveal": self = .reveal
         case "roundup": self = .roundup
+        case "blackjack": self = .blackjack
         case "matchday":
             self = .matchday(item: URLComponents(url: url, resolvingAgainstBaseURL: false)?
                 .queryItems?.first { $0.name == "item" }?.value)
@@ -72,6 +75,8 @@ final class Router {
     var revealRequested = false
     /// The round-up, opened over Matchday; Matchday clears it.
     var roundupRequested = false
+    /// Football Blackjack, pushed on the Research tab.
+    var showingBlackjack = false
     /// A draft to open on the Planner tab (Today's "Continue your plan"); the Planner clears it.
     var pendingDraftId: String?
     /// The part of the Planner tab to scroll to when it next shows; the Planner clears it.
@@ -109,6 +114,9 @@ final class Router {
         case .roundup:
             roundupRequested = true
             showingMatchday = true
+        case .blackjack:
+            selectedTab = .research
+            showingBlackjack = true
         case .player(let id, let event): presentedPlayer = PlayerRef(id: id, fromAlert: event != nil)
         }
     }
