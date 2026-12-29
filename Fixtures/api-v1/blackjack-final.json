@@ -1,0 +1,324 @@
+{
+  "data": {
+    "id": "0c4cb23e-0468-4c3b-911e-cfa12bcc79fd",
+    "editionId": "d480d779-9ce2-4564-8d47-b9ab96ce7a1b",
+    "name": "Friday Club",
+    "accent": "green",
+    "subtitle": "Football Blackjack 2027/28 · 2 players",
+    "past": null,
+    "canManage": false,
+    "manageLabel": "Manage",
+    "headline": {
+      "text": "Jo won on 5",
+      "detail": null
+    },
+    "notices": [],
+    "coAdminOffer": null,
+    "updates": [
+      {
+        "text": "Result published. Jo won on 5.",
+        "at": "Sun 30 Apr, 20:00 BST"
+      },
+      {
+        "text": "Entries closed and every hand was revealed. 2 players in.",
+        "at": "Fri 13 Aug, 20:01 BST"
+      }
+    ],
+    "phase": "played",
+    "refreshAfter": 300,
+    "message": null,
+    "closedHands": [],
+    "entering": null,
+    "played": {
+      "asOf": "Every match confirmed",
+      "note": "Ranks and statuses come from confirmed Premier League goals. Projections and risks are estimates, and never change a result.",
+      "figures": [
+        {
+          "label": "Hands",
+          "value": "2"
+        },
+        {
+          "label": "Alive",
+          "value": "2"
+        },
+        {
+          "label": "Bust",
+          "value": "0"
+        },
+        {
+          "label": "With a duck",
+          "value": "1"
+        },
+        {
+          "label": "Mean goals",
+          "value": "3.5"
+        },
+        {
+          "label": "Median goals",
+          "value": "5"
+        }
+      ],
+      "rows": [
+        {
+          "id": "d49b1ef3-4a65-47c6-aed8-42024c44f333",
+          "name": "Jo",
+          "title": "Your hand",
+          "mine": true,
+          "rank": 1,
+          "rankLabel": "Rank 1",
+          "status": "Qualified",
+          "statusMeaning": "All four have scored, and the total is under 21.",
+          "tone": "good",
+          "total": 5,
+          "projected": null,
+          "bustRisk": null,
+          "story": null,
+          "picks": [
+            {
+              "playerId": 13,
+              "name": "ARS13",
+              "team": "ARS",
+              "goals": 2,
+              "goalsLabel": "2 goals",
+              "live": null,
+              "detail": "0.0 xG · 0 mins"
+            },
+            {
+              "playerId": 93,
+              "name": "CHE13",
+              "team": "CHE",
+              "goals": 1,
+              "goalsLabel": "1 goal",
+              "live": null,
+              "detail": "0.0 xG · 0 mins"
+            },
+            {
+              "playerId": 109,
+              "name": "COV13",
+              "team": "COV",
+              "goals": 1,
+              "goalsLabel": "1 goal",
+              "live": null,
+              "detail": "0.0 xG · 0 mins"
+            },
+            {
+              "playerId": 125,
+              "name": "CRY13",
+              "team": "CRY",
+              "goals": 1,
+              "goalsLabel": "1 goal",
+              "live": null,
+              "detail": "0.0 xG · 0 mins"
+            }
+          ]
+        },
+        {
+          "id": "418c3c3f-6432-4d08-8496-8ebd102fa661",
+          "name": "Alex",
+          "title": "Your hand",
+          "mine": false,
+          "rank": null,
+          "rankLabel": "Not ranked",
+          "status": "Waiting",
+          "statusMeaning": "At least one player still needs a goal.",
+          "tone": "info",
+          "total": 2,
+          "projected": null,
+          "bustRisk": null,
+          "story": null,
+          "picks": [
+            {
+              "playerId": 13,
+              "name": "ARS13",
+              "team": "ARS",
+              "goals": 2,
+              "goalsLabel": "2 goals",
+              "live": null,
+              "detail": "0.0 xG · 0 mins"
+            },
+            {
+              "playerId": 29,
+              "name": "AST13",
+              "team": "AST",
+              "goals": 0,
+              "goalsLabel": "Yet to score",
+              "live": null,
+              "detail": "0.0 xG · 0 mins"
+            },
+            {
+              "playerId": 45,
+              "name": "BOU13",
+              "team": "BOU",
+              "goals": 0,
+              "goalsLabel": "Yet to score",
+              "live": null,
+              "detail": "0.0 xG · 0 mins"
+            },
+            {
+              "playerId": 61,
+              "name": "BRE13",
+              "team": "BRE",
+              "goals": 0,
+              "goalsLabel": "Yet to score",
+              "live": null,
+              "detail": "0.0 xG · 0 mins"
+            }
+          ]
+        }
+      ],
+      "spread": [
+        {
+          "label": "0–5",
+          "hands": 2
+        },
+        {
+          "label": "6–10",
+          "hands": 0
+        },
+        {
+          "label": "11–15",
+          "hands": 0
+        },
+        {
+          "label": "16–20",
+          "hands": 0
+        },
+        {
+          "label": "21",
+          "hands": 0
+        },
+        {
+          "label": "22+",
+          "hands": 0
+        }
+      ],
+      "picked": [
+        {
+          "playerId": 13,
+          "name": "ARS13",
+          "team": "ARS",
+          "hands": 2,
+          "share": 100,
+          "goals": 2
+        },
+        {
+          "playerId": 29,
+          "name": "AST13",
+          "team": "AST",
+          "hands": 1,
+          "share": 50,
+          "goals": 0
+        },
+        {
+          "playerId": 45,
+          "name": "BOU13",
+          "team": "BOU",
+          "hands": 1,
+          "share": 50,
+          "goals": 0
+        },
+        {
+          "playerId": 61,
+          "name": "BRE13",
+          "team": "BRE",
+          "hands": 1,
+          "share": 50,
+          "goals": 0
+        },
+        {
+          "playerId": 93,
+          "name": "CHE13",
+          "team": "CHE",
+          "hands": 1,
+          "share": 50,
+          "goals": 1
+        },
+        {
+          "playerId": 109,
+          "name": "COV13",
+          "team": "COV",
+          "hands": 1,
+          "share": 50,
+          "goals": 1
+        },
+        {
+          "playerId": 125,
+          "name": "CRY13",
+          "team": "CRY",
+          "hands": 1,
+          "share": 50,
+          "goals": 1
+        }
+      ]
+    },
+    "tableMessage": null,
+    "week": {
+      "title": "The season is over",
+      "matches": [],
+      "blanks": null,
+      "footnote": null,
+      "message": "Every match is confirmed."
+    },
+    "weekEveryone": {
+      "title": "The season is over",
+      "matches": [],
+      "blanks": null,
+      "footnote": null,
+      "message": "Every match is confirmed."
+    },
+    "rules": {
+      "summary": "1 hand each · Any club mix · Joint winners on equal totals",
+      "sentences": [
+        "Pick four different Premier League players. Their league goals add up across the whole season.",
+        "All four must score. The highest total up to 21 wins, and 22 or more is bust.",
+        "One hand each.",
+        "Hands on the same total share the win.",
+        "Picks are fixed at the deadline. Nobody can be swapped after it, whatever happens to them."
+      ],
+      "assisted": null,
+      "description": null,
+      "prizeNote": null,
+      "prizeDisclaimer": "FPL Toolkit is free. We don’t collect money, verify prizes or pay winners. The organiser is responsible for any prize arrangements.",
+      "statuses": [
+        {
+          "label": "Bust",
+          "meaning": "22 goals or more."
+        },
+        {
+          "label": "Dead hand",
+          "meaning": "Can’t get all four scoring without going past 21."
+        },
+        {
+          "label": "Blackjack",
+          "meaning": "All four have scored and the total is exactly 21. One more goal is bust."
+        },
+        {
+          "label": "Qualified",
+          "meaning": "All four have scored, and the total is under 21."
+        },
+        {
+          "label": "Waiting",
+          "meaning": "At least one player still needs a goal."
+        },
+        {
+          "label": "Being checked",
+          "meaning": "We’re checking one of these players’ goals."
+        }
+      ],
+      "emails": false
+    },
+    "seasons": [
+      {
+        "id": "d480d779-9ce2-4564-8d47-b9ab96ce7a1b",
+        "name": "2027/28",
+        "result": "Jo won on 5",
+        "current": true
+      }
+    ]
+  },
+  "meta": {
+    "apiVersion": "1",
+    "generatedAt": "2026-12-29T13:53:58.477Z",
+    "freshness": []
+  }
+}

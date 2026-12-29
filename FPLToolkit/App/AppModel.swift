@@ -38,6 +38,8 @@ final class AppModel {
     let leagues: LeaguesStore
     /// Managers you've added as rivals, from those leagues (Watch → Rivals).
     let rivals: RivalsStore
+    /// Football Blackjack leagues (Research → Games).
+    let blackjack: BlackjackStore
 
     private let cache: ResponseCache
     private let defaults: UserDefaults
@@ -62,6 +64,7 @@ final class AppModel {
         self.shortlist = ShortlistStore(repository: planner)
         self.leagues = LeaguesStore(repository: LeaguesRepository(session: session))
         self.rivals = RivalsStore(repository: RivalsRepository(session: session))
+        self.blackjack = BlackjackStore(repository: BlackjackRepository(session: session), defaults: defaults)
         self.cache = cache
         self.defaults = defaults
         let stored = defaults.integer(forKey: Keys.entryId)
@@ -85,6 +88,15 @@ final class AppModel {
         }
         #endif
         return bootstrap?.value.config.features
+    }
+
+    /// Football Blackjack shows once the server opens it to everyone and the app can sign in.
+    var showsBlackjack: Bool {
+        #if DEBUG
+        // `-forceBlackjack YES` shows it before then; without an account, only the example opens.
+        if UserDefaults.standard.bool(forKey: "forceBlackjack") { return true }
+        #endif
+        return AccountSignIn.isAvailable && bootstrap?.value.config.features.blackjack == true
     }
 
     var anyPushFeature: Bool {
@@ -135,6 +147,7 @@ final class AppModel {
         shortlist.reset()
         leagues.reset()
         rivals.reset()
+        blackjack.reset()
         MatchdayWatch.forget()
         disconnect()
     }

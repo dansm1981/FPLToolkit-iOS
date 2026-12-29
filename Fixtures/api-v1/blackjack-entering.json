@@ -1,0 +1,190 @@
+{
+  "data": {
+    "id": "e2b3226f-c1fb-43e4-aa18-b761feb97bdb",
+    "editionId": "df1d2000-7aa9-4848-a05a-fdb4b1e70dfc",
+    "name": "Friday Club",
+    "accent": "green",
+    "subtitle": "Football Blackjack 2027/28 · 2 players",
+    "past": null,
+    "canManage": false,
+    "manageLabel": "Manage",
+    "headline": {
+      "text": "Entries close Fri 13 Aug, 20:00 BST",
+      "detail": "24 days 7 hours left"
+    },
+    "notices": [],
+    "coAdminOffer": null,
+    "updates": [],
+    "phase": "entering",
+    "refreshAfter": 60,
+    "message": null,
+    "closedHands": [],
+    "entering": {
+      "rules": "Up to 2 hands each · 1 from a club at most · No goalkeepers · Joint winners on equal totals",
+      "sealed": null,
+      "nextHandNo": 2,
+      "progress": "1 of up to 2 in. You don’t have to use them all.",
+      "hands": [
+        {
+          "id": "2cd7bd8f-e0d4-42ad-a25c-fa168c4e3bf9",
+          "handNo": 1,
+          "title": "Hand 1",
+          "accepted": true,
+          "state": "You’re in",
+          "picks": [
+            {
+              "playerId": 13,
+              "name": "ARS13",
+              "team": "ARS"
+            },
+            {
+              "playerId": 29,
+              "name": "AST13",
+              "team": "AST"
+            },
+            {
+              "playerId": 45,
+              "name": "BOU13",
+              "team": "BOU"
+            },
+            {
+              "playerId": 61,
+              "name": "BRE13",
+              "team": "BRE"
+            }
+          ],
+          "detail": "Saved Tue 20 Jul, 13:00 BST",
+          "warning": null
+        }
+      ]
+    },
+    "played": null,
+    "tableMessage": "2 joined so far. Everyone’s hands appear here together when entries close. Until then nobody sees anyone else’s, including the organiser.",
+    "week": {
+      "title": "Gameweek 1",
+      "message": null,
+      "matches": [
+        {
+          "id": 1,
+          "title": "Sunderland v Arsenal",
+          "state": "Fri 13 Aug, 20:00 BST",
+          "live": false,
+          "players": [
+            {
+              "playerId": 13,
+              "name": "ARS13",
+              "detail": "Away",
+              "story": "Next goal: Hand 1 0 to 1.",
+              "field": null
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "title": "Aston Villa v Spurs",
+          "state": "Sat 14 Aug, 15:00 BST",
+          "live": false,
+          "players": [
+            {
+              "playerId": 29,
+              "name": "AST13",
+              "detail": "At home",
+              "story": "Next goal: Hand 1 0 to 1.",
+              "field": null
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "title": "Bournemouth v Nott'm Forest",
+          "state": "Sat 14 Aug, 15:00 BST",
+          "live": false,
+          "players": [
+            {
+              "playerId": 45,
+              "name": "BOU13",
+              "detail": "At home",
+              "story": "Next goal: Hand 1 0 to 1.",
+              "field": null
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "title": "Brentford v Newcastle",
+          "state": "Sat 14 Aug, 15:00 BST",
+          "live": false,
+          "players": [
+            {
+              "playerId": 61,
+              "name": "BRE13",
+              "detail": "At home",
+              "story": "Next goal: Hand 1 0 to 1.",
+              "field": null
+            }
+          ]
+        }
+      ],
+      "blanks": null,
+      "footnote": "Worked out from confirmed goals. Goals from matches still being played are provisional and can be taken away."
+    },
+    "weekEveryone": null,
+    "rules": {
+      "summary": "Up to 2 hands each · 1 from a club at most · No goalkeepers · Joint winners on equal totals",
+      "sentences": [
+        "Pick four different Premier League players. Their league goals add up across the whole season.",
+        "All four must score. The highest total up to 21 wins, and 22 or more is bust.",
+        "Up to 2 hands each. Two of your hands can’t have the same four players.",
+        "At most 1 player from the same club in a hand.",
+        "No goalkeepers.",
+        "Hands on the same total share the win.",
+        "Every hand is ranked, so one person can win with more than one.",
+        "Picks are fixed at the deadline. Nobody can be swapped after it, whatever happens to them."
+      ],
+      "assisted": null,
+      "description": null,
+      "prizeNote": null,
+      "prizeDisclaimer": "FPL Toolkit is free. We don’t collect money, verify prizes or pay winners. The organiser is responsible for any prize arrangements.",
+      "statuses": [
+        {
+          "label": "Bust",
+          "meaning": "22 goals or more."
+        },
+        {
+          "label": "Dead hand",
+          "meaning": "Can’t get all four scoring without going past 21."
+        },
+        {
+          "label": "Blackjack",
+          "meaning": "All four have scored and the total is exactly 21. One more goal is bust."
+        },
+        {
+          "label": "Qualified",
+          "meaning": "All four have scored, and the total is under 21."
+        },
+        {
+          "label": "Waiting",
+          "meaning": "At least one player still needs a goal."
+        },
+        {
+          "label": "Being checked",
+          "meaning": "We’re checking one of these players’ goals."
+        }
+      ],
+      "emails": false
+    },
+    "seasons": [
+      {
+        "id": "df1d2000-7aa9-4848-a05a-fdb4b1e70dfc",
+        "name": "2027/28",
+        "result": null,
+        "current": true
+      }
+    ]
+  },
+  "meta": {
+    "apiVersion": "1",
+    "generatedAt": "2026-12-29T13:53:57.911Z",
+    "freshness": []
+  }
+}

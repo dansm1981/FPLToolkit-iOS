@@ -1,0 +1,64 @@
+{
+  "data": {
+    "id": "56457d95-947a-47aa-ab31-3f1c3898a81a",
+    "name": "Friday Club",
+    "stage": "2027/28 · Entries close Fri 13 Aug, 20:00 BST",
+    "owner": true,
+    "open": true,
+    "invite": {
+      "code": "W2Y6-QDNN",
+      "url": "https://www.fpltoolkit.co.uk/blackjack/join/Xu3vkONmt6dj_4o9dAwSqA",
+      "message": "Join Friday Club, our 2027/28 Football Blackjack league on FPL Toolkit. It’s free. Use code W2Y6-QDNN or open the invite below.\n\nPick four Premier League players. All four have to score, and the highest total up to 21 wins. Get your picks in before Friday 13 August at 8pm UK time.\n\nhttps://www.fpltoolkit.co.uk/blackjack/join/Xu3vkONmt6dj_4o9dAwSqA"
+    },
+    "inviteNote": null,
+    "entered": "2 playing, 1 with a hand in.",
+    "privacy": "Nobody’s picks show here before the deadline.",
+    "reminder": {
+      "title": "Remind 1 person",
+      "message": "Friday Club: still waiting for a hand from Jo. Entries close Friday 13 August at 8pm UK time."
+    },
+    "members": [
+      {
+        "id": "048549b2-90bf-475f-8bd1-6da12e820211",
+        "name": "Alex",
+        "status": "Organiser · In",
+        "waiting": false,
+        "actions": []
+      },
+      {
+        "id": "9f096fd7-4d73-436c-9036-978b93327f0f",
+        "name": "Jo",
+        "status": "Still to enter",
+        "waiting": true,
+        "actions": [
+          "offer_admin",
+          "remove",
+          "block"
+        ]
+      }
+    ],
+    "result": null,
+    "details": {
+      "name": "Friday Club",
+      "description": "",
+      "prizeNote": "",
+      "accent": "green"
+    },
+    "canCancel": true,
+    "web": {
+      "url": "https://www.fpltoolkit.co.uk/blackjack/league/56457d95-947a-47aa-ab31-3f1c3898a81a/manage",
+      "text": "Download the member list and standings on the website."
+    },
+    "log": [
+      {
+        "text": "Invitations opened for 2027/28. Rules fixed.",
+        "at": "Tue 20 Jul, 13:00 BST"
+      }
+    ]
+  },
+  "meta": {
+    "apiVersion": "1",
+    "generatedAt": "2026-12-29T13:53:58.592Z",
+    "freshness": []
+  }
+}

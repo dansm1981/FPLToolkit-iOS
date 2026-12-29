@@ -1,0 +1,1123 @@
+{
+  "data": {
+    "id": "demo",
+    "editionId": "demo",
+    "name": "The Friday Club",
+    "accent": "green",
+    "subtitle": "Football Blackjack example · 11 players",
+    "past": null,
+    "canManage": false,
+    "manageLabel": "Manage",
+    "headline": {
+      "text": "Confirmed to GW29",
+      "detail": null
+    },
+    "notices": [],
+    "coAdminOffer": null,
+    "updates": [],
+    "phase": "played",
+    "refreshAfter": 60,
+    "message": null,
+    "closedHands": [],
+    "entering": null,
+    "played": {
+      "asOf": "Confirmed to GW29",
+      "note": "Ranks and statuses come from confirmed Premier League goals. Projections and risks are estimates, and never change a result.",
+      "figures": [
+        {
+          "label": "Hands",
+          "value": "12"
+        },
+        {
+          "label": "Alive",
+          "value": "10"
+        },
+        {
+          "label": "Bust",
+          "value": "1"
+        },
+        {
+          "label": "With a duck",
+          "value": "4"
+        },
+        {
+          "label": "Mean goals",
+          "value": "20.3"
+        },
+        {
+          "label": "Median goals",
+          "value": "20"
+        }
+      ],
+      "rows": [
+        {
+          "id": "demo-3",
+          "name": "Alex · Hand 1",
+          "title": "Hand 1",
+          "mine": false,
+          "rank": 1,
+          "rankLabel": "Rank 1",
+          "status": "Blackjack",
+          "statusMeaning": "All four have scored and the total is exactly 21. One more goal is bust.",
+          "tone": "good",
+          "total": 21,
+          "projected": 27,
+          "bustRisk": 100,
+          "story": "All four have scored. One more goal is bust. Projected to finish on 27. Next match Thu 31 Dec, 15:00 GMT.",
+          "picks": [
+            {
+              "playerId": 5,
+              "name": "Bell",
+              "team": "EAS",
+              "goals": 7,
+              "goalsLabel": "7 goals",
+              "live": null,
+              "detail": "6.2 xG · 1690 mins · projected 9.0"
+            },
+            {
+              "playerId": 6,
+              "name": "Ward",
+              "team": "FER",
+              "goals": 6,
+              "goalsLabel": "6 goals",
+              "live": null,
+              "detail": "4.4 xG · 2020 mins · projected 7.4"
+            },
+            {
+              "playerId": 7,
+              "name": "Patel",
+              "team": "GRA",
+              "goals": 4,
+              "goalsLabel": "4 goals",
+              "live": null,
+              "detail": "4.9 xG · 1875 mins · projected 5.3"
+            },
+            {
+              "playerId": 9,
+              "name": "Kelly",
+              "team": "ASH",
+              "goals": 4,
+              "goalsLabel": "4 goals",
+              "live": null,
+              "detail": "3.6 xG · 1980 mins · projected 5.1"
+            }
+          ]
+        },
+        {
+          "id": "demo-4",
+          "name": "Jo · Hand 1",
+          "title": "Hand 1",
+          "mine": false,
+          "rank": 1,
+          "rankLabel": "Rank 1",
+          "status": "Blackjack",
+          "statusMeaning": "All four have scored and the total is exactly 21. One more goal is bust.",
+          "tone": "good",
+          "total": 21,
+          "projected": 27,
+          "bustRisk": 100,
+          "story": "All four have scored. One more goal is bust. Projected to finish on 27. Next match Thu 31 Dec, 15:00 GMT.",
+          "picks": [
+            {
+              "playerId": 12,
+              "name": "Osei",
+              "team": "DUN",
+              "goals": 11,
+              "goalsLabel": "11 goals",
+              "live": null,
+              "detail": "12.1 xG · 2430 mins · projected 14.4"
+            },
+            {
+              "playerId": 5,
+              "name": "Bell",
+              "team": "EAS",
+              "goals": 7,
+              "goalsLabel": "7 goals",
+              "live": null,
+              "detail": "6.2 xG · 1690 mins · projected 9.0"
+            },
+            {
+              "playerId": 4,
+              "name": "Park",
+              "team": "DUN",
+              "goals": 1,
+              "goalsLabel": "1 goal",
+              "live": null,
+              "detail": "1.8 xG · 2480 mins · projected 1.5"
+            },
+            {
+              "playerId": 15,
+              "name": "Quinn",
+              "team": "GRA",
+              "goals": 2,
+              "goalsLabel": "2 goals",
+              "live": null,
+              "detail": "1.4 xG · 2510 mins · projected 2.5"
+            }
+          ]
+        },
+        {
+          "id": "demo-1",
+          "name": "You · Hand 1",
+          "title": "Hand 1",
+          "mine": true,
+          "rank": 1,
+          "rankLabel": "Rank 1",
+          "status": "Blackjack",
+          "statusMeaning": "All four have scored and the total is exactly 21. One more goal is bust.",
+          "tone": "good",
+          "total": 21,
+          "projected": 28,
+          "bustRisk": 100,
+          "story": "All four have scored. One more goal is bust. Projected to finish on 28. Next match Thu 31 Dec, 15:00 GMT.",
+          "picks": [
+            {
+              "playerId": 1,
+              "name": "Lane",
+              "team": "ASH",
+              "goals": 9,
+              "goalsLabel": "9 goals",
+              "live": null,
+              "detail": "10.4 xG · 2310 mins · projected 12.0"
+            },
+            {
+              "playerId": 2,
+              "name": "Khan",
+              "team": "BRA",
+              "goals": 6,
+              "goalsLabel": "6 goals",
+              "live": null,
+              "detail": "5.1 xG · 2240 mins · projected 7.5"
+            },
+            {
+              "playerId": 3,
+              "name": "Baker",
+              "team": "COL",
+              "goals": 5,
+              "goalsLabel": "5 goals",
+              "live": null,
+              "detail": "6.3 xG · 2105 mins · projected 6.6"
+            },
+            {
+              "playerId": 4,
+              "name": "Park",
+              "team": "DUN",
+              "goals": 1,
+              "goalsLabel": "1 goal",
+              "live": null,
+              "detail": "1.8 xG · 2480 mins · projected 1.5"
+            }
+          ]
+        },
+        {
+          "id": "demo-12",
+          "name": "Ellie · Hand 1",
+          "title": "Hand 1",
+          "mine": false,
+          "rank": 4,
+          "rankLabel": "Rank 4",
+          "status": "Qualified",
+          "statusMeaning": "All four have scored, and the total is under 21.",
+          "tone": "good",
+          "total": 20,
+          "projected": 27,
+          "bustRisk": 99,
+          "story": "All four have scored, with 1 to spare. Projected to finish on 27. Next match Thu 31 Dec, 15:00 GMT.",
+          "picks": [
+            {
+              "playerId": 8,
+              "name": "Shaw",
+              "team": "HOL",
+              "goals": 10,
+              "goalsLabel": "10 goals",
+              "live": null,
+              "detail": "9.7 xG · 2390 mins · projected 13.0"
+            },
+            {
+              "playerId": 14,
+              "name": "Reyes",
+              "team": "FER",
+              "goals": 5,
+              "goalsLabel": "5 goals",
+              "live": null,
+              "detail": "7.4 xG · 1765 mins · projected 7.1"
+            },
+            {
+              "playerId": 9,
+              "name": "Kelly",
+              "team": "ASH",
+              "goals": 4,
+              "goalsLabel": "4 goals",
+              "live": null,
+              "detail": "3.6 xG · 1980 mins · projected 5.1"
+            },
+            {
+              "playerId": 4,
+              "name": "Park",
+              "team": "DUN",
+              "goals": 1,
+              "goalsLabel": "1 goal",
+              "live": null,
+              "detail": "1.8 xG · 2480 mins · projected 1.5"
+            }
+          ]
+        },
+        {
+          "id": "demo-11",
+          "name": "Ravi · Hand 1",
+          "title": "Hand 1",
+          "mine": false,
+          "rank": 4,
+          "rankLabel": "Rank 4",
+          "status": "Qualified",
+          "statusMeaning": "All four have scored, and the total is under 21.",
+          "tone": "good",
+          "total": 20,
+          "projected": 26,
+          "bustRisk": 98,
+          "story": "All four have scored, with 1 to spare. Projected to finish on 26. Next match Thu 31 Dec, 15:00 GMT.",
+          "picks": [
+            {
+              "playerId": 1,
+              "name": "Lane",
+              "team": "ASH",
+              "goals": 9,
+              "goalsLabel": "9 goals",
+              "live": null,
+              "detail": "10.4 xG · 2310 mins · projected 12.0"
+            },
+            {
+              "playerId": 6,
+              "name": "Ward",
+              "team": "FER",
+              "goals": 6,
+              "goalsLabel": "6 goals",
+              "live": null,
+              "detail": "4.4 xG · 2020 mins · projected 7.4"
+            },
+            {
+              "playerId": 13,
+              "name": "Novak",
+              "team": "EAS",
+              "goals": 3,
+              "goalsLabel": "3 goals",
+              "live": null,
+              "detail": "3.9 xG · 1540 mins · projected 4.0"
+            },
+            {
+              "playerId": 15,
+              "name": "Quinn",
+              "team": "GRA",
+              "goals": 2,
+              "goalsLabel": "2 goals",
+              "live": null,
+              "detail": "1.4 xG · 2510 mins · projected 2.5"
+            }
+          ]
+        },
+        {
+          "id": "demo-9",
+          "name": "Nia · Hand 1",
+          "title": "Hand 1",
+          "mine": false,
+          "rank": 6,
+          "rankLabel": "Rank 6",
+          "status": "Qualified",
+          "statusMeaning": "All four have scored, and the total is under 21.",
+          "tone": "good",
+          "total": 18,
+          "projected": 24,
+          "bustRisk": 85,
+          "story": "All four have scored, with 3 to spare. Projected to finish on 24. Next match Thu 31 Dec, 15:00 GMT.",
+          "picks": [
+            {
+              "playerId": 14,
+              "name": "Reyes",
+              "team": "FER",
+              "goals": 5,
+              "goalsLabel": "5 goals",
+              "live": null,
+              "detail": "7.4 xG · 1765 mins · projected 7.1"
+            },
+            {
+              "playerId": 2,
+              "name": "Khan",
+              "team": "BRA",
+              "goals": 6,
+              "goalsLabel": "6 goals",
+              "live": null,
+              "detail": "5.1 xG · 2240 mins · projected 7.5"
+            },
+            {
+              "playerId": 7,
+              "name": "Patel",
+              "team": "GRA",
+              "goals": 4,
+              "goalsLabel": "4 goals",
+              "live": null,
+              "detail": "4.9 xG · 1875 mins · projected 5.3"
+            },
+            {
+              "playerId": 13,
+              "name": "Novak",
+              "team": "EAS",
+              "goals": 3,
+              "goalsLabel": "3 goals",
+              "live": null,
+              "detail": "3.9 xG · 1540 mins · projected 4.0"
+            }
+          ]
+        },
+        {
+          "id": "demo-10",
+          "name": "Tom · Hand 1",
+          "title": "Hand 1",
+          "mine": false,
+          "rank": 7,
+          "rankLabel": "Rank 7",
+          "status": "Qualified",
+          "statusMeaning": "All four have scored, and the total is under 21.",
+          "tone": "good",
+          "total": 15,
+          "projected": 20,
+          "bustRisk": 19,
+          "story": "All four have scored, with 6 to spare. Projected to finish on 20. Next match Thu 31 Dec, 15:00 GMT.",
+          "picks": [
+            {
+              "playerId": 5,
+              "name": "Bell",
+              "team": "EAS",
+              "goals": 7,
+              "goalsLabel": "7 goals",
+              "live": null,
+              "detail": "6.2 xG · 1690 mins · projected 9.0"
+            },
+            {
+              "playerId": 3,
+              "name": "Baker",
+              "team": "COL",
+              "goals": 5,
+              "goalsLabel": "5 goals",
+              "live": null,
+              "detail": "6.3 xG · 2105 mins · projected 6.6"
+            },
+            {
+              "playerId": 15,
+              "name": "Quinn",
+              "team": "GRA",
+              "goals": 2,
+              "goalsLabel": "2 goals",
+              "live": null,
+              "detail": "1.4 xG · 2510 mins · projected 2.5"
+            },
+            {
+              "playerId": 4,
+              "name": "Park",
+              "team": "DUN",
+              "goals": 1,
+              "goalsLabel": "1 goal",
+              "live": null,
+              "detail": "1.8 xG · 2480 mins · projected 1.5"
+            }
+          ]
+        },
+        {
+          "id": "demo-8",
+          "name": "Chris · Hand 1",
+          "title": "Hand 1",
+          "mine": false,
+          "rank": null,
+          "rankLabel": "Not ranked",
+          "status": "Waiting",
+          "statusMeaning": "At least one player still needs a goal.",
+          "tone": "info",
+          "total": 20,
+          "projected": 27,
+          "bustRisk": 99,
+          "story": "3 of 4 have scored. The lowest it can finish on is 21, with none to spare. Projected to finish on 27. Next match Thu 31 Dec, 15:00 GMT.",
+          "picks": [
+            {
+              "playerId": 1,
+              "name": "Lane",
+              "team": "ASH",
+              "goals": 9,
+              "goalsLabel": "9 goals",
+              "live": null,
+              "detail": "10.4 xG · 2310 mins · projected 12.0"
+            },
+            {
+              "playerId": 10,
+              "name": "Ali",
+              "team": "BRA",
+              "goals": 8,
+              "goalsLabel": "8 goals",
+              "live": null,
+              "detail": "8.8 xG · 2015 mins · projected 10.6"
+            },
+            {
+              "playerId": 13,
+              "name": "Novak",
+              "team": "EAS",
+              "goals": 3,
+              "goalsLabel": "3 goals",
+              "live": null,
+              "detail": "3.9 xG · 1540 mins · projected 4.0"
+            },
+            {
+              "playerId": 11,
+              "name": "Ford",
+              "team": "COL",
+              "goals": 0,
+              "goalsLabel": "Yet to score",
+              "live": null,
+              "detail": "1.6 xG · 2350 mins · projected 0.4"
+            }
+          ]
+        },
+        {
+          "id": "demo-5",
+          "name": "Priya · Hand 1",
+          "title": "Hand 1",
+          "mine": false,
+          "rank": null,
+          "rankLabel": "Not ranked",
+          "status": "Waiting",
+          "statusMeaning": "At least one player still needs a goal.",
+          "tone": "info",
+          "total": 20,
+          "projected": 27,
+          "bustRisk": 99,
+          "story": "3 of 4 have scored. The lowest it can finish on is 21, with none to spare. Projected to finish on 27. Next match Thu 31 Dec, 15:00 GMT.",
+          "picks": [
+            {
+              "playerId": 8,
+              "name": "Shaw",
+              "team": "HOL",
+              "goals": 10,
+              "goalsLabel": "10 goals",
+              "live": null,
+              "detail": "9.7 xG · 2390 mins · projected 13.0"
+            },
+            {
+              "playerId": 10,
+              "name": "Ali",
+              "team": "BRA",
+              "goals": 8,
+              "goalsLabel": "8 goals",
+              "live": null,
+              "detail": "8.8 xG · 2015 mins · projected 10.6"
+            },
+            {
+              "playerId": 15,
+              "name": "Quinn",
+              "team": "GRA",
+              "goals": 2,
+              "goalsLabel": "2 goals",
+              "live": null,
+              "detail": "1.4 xG · 2510 mins · projected 2.5"
+            },
+            {
+              "playerId": 16,
+              "name": "Berg",
+              "team": "HOL",
+              "goals": 0,
+              "goalsLabel": "Yet to score",
+              "live": null,
+              "detail": "2.2 xG · 1430 mins · projected 0.6"
+            }
+          ]
+        },
+        {
+          "id": "demo-2",
+          "name": "You · Hand 2",
+          "title": "Hand 2",
+          "mine": true,
+          "rank": null,
+          "rankLabel": "Not ranked",
+          "status": "Waiting",
+          "statusMeaning": "At least one player still needs a goal.",
+          "tone": "info",
+          "total": 20,
+          "projected": 27,
+          "bustRisk": 99,
+          "story": "3 of 4 have scored. The lowest it can finish on is 21, with none to spare. Projected to finish on 27. Next match Thu 31 Dec, 15:00 GMT.",
+          "picks": [
+            {
+              "playerId": 1,
+              "name": "Lane",
+              "team": "ASH",
+              "goals": 9,
+              "goalsLabel": "9 goals",
+              "live": null,
+              "detail": "10.4 xG · 2310 mins · projected 12.0"
+            },
+            {
+              "playerId": 2,
+              "name": "Khan",
+              "team": "BRA",
+              "goals": 6,
+              "goalsLabel": "6 goals",
+              "live": null,
+              "detail": "5.1 xG · 2240 mins · projected 7.5"
+            },
+            {
+              "playerId": 3,
+              "name": "Baker",
+              "team": "COL",
+              "goals": 5,
+              "goalsLabel": "5 goals",
+              "live": null,
+              "detail": "6.3 xG · 2105 mins · projected 6.6"
+            },
+            {
+              "playerId": 11,
+              "name": "Ford",
+              "team": "COL",
+              "goals": 0,
+              "goalsLabel": "Yet to score",
+              "live": null,
+              "detail": "1.6 xG · 2350 mins · projected 0.4"
+            }
+          ]
+        },
+        {
+          "id": "demo-6",
+          "name": "Sam · Hand 1",
+          "title": "Hand 1",
+          "mine": false,
+          "rank": null,
+          "rankLabel": "Not ranked",
+          "status": "Dead hand",
+          "statusMeaning": "Can’t get all four scoring without going past 21.",
+          "tone": "warn",
+          "total": 21,
+          "projected": null,
+          "bustRisk": null,
+          "story": "It would need 23 goals for all four to score.",
+          "picks": [
+            {
+              "playerId": 12,
+              "name": "Osei",
+              "team": "DUN",
+              "goals": 11,
+              "goalsLabel": "11 goals",
+              "live": null,
+              "detail": "12.1 xG · 2430 mins · projected 14.4"
+            },
+            {
+              "playerId": 8,
+              "name": "Shaw",
+              "team": "HOL",
+              "goals": 10,
+              "goalsLabel": "10 goals",
+              "live": null,
+              "detail": "9.7 xG · 2390 mins · projected 13.0"
+            },
+            {
+              "playerId": 11,
+              "name": "Ford",
+              "team": "COL",
+              "goals": 0,
+              "goalsLabel": "Yet to score",
+              "live": null,
+              "detail": "1.6 xG · 2350 mins · projected 0.4"
+            },
+            {
+              "playerId": 16,
+              "name": "Berg",
+              "team": "HOL",
+              "goals": 0,
+              "goalsLabel": "Yet to score",
+              "live": null,
+              "detail": "2.2 xG · 1430 mins · projected 0.6"
+            }
+          ]
+        },
+        {
+          "id": "demo-7",
+          "name": "Morgan · Hand 1",
+          "title": "Hand 1",
+          "mine": false,
+          "rank": null,
+          "rankLabel": "Not ranked",
+          "status": "Bust",
+          "statusMeaning": "22 goals or more.",
+          "tone": "bad",
+          "total": 26,
+          "projected": null,
+          "bustRisk": null,
+          "story": "5 over. Only a corrected goal could bring it back.",
+          "picks": [
+            {
+              "playerId": 12,
+              "name": "Osei",
+              "team": "DUN",
+              "goals": 11,
+              "goalsLabel": "11 goals",
+              "live": null,
+              "detail": "12.1 xG · 2430 mins · projected 14.4"
+            },
+            {
+              "playerId": 10,
+              "name": "Ali",
+              "team": "BRA",
+              "goals": 8,
+              "goalsLabel": "8 goals",
+              "live": null,
+              "detail": "8.8 xG · 2015 mins · projected 10.6"
+            },
+            {
+              "playerId": 13,
+              "name": "Novak",
+              "team": "EAS",
+              "goals": 3,
+              "goalsLabel": "3 goals",
+              "live": null,
+              "detail": "3.9 xG · 1540 mins · projected 4.0"
+            },
+            {
+              "playerId": 7,
+              "name": "Patel",
+              "team": "GRA",
+              "goals": 4,
+              "goalsLabel": "4 goals",
+              "live": null,
+              "detail": "4.9 xG · 1875 mins · projected 5.3"
+            }
+          ]
+        }
+      ],
+      "spread": [
+        {
+          "label": "0–5",
+          "hands": 0
+        },
+        {
+          "label": "6–10",
+          "hands": 0
+        },
+        {
+          "label": "11–15",
+          "hands": 1
+        },
+        {
+          "label": "16–20",
+          "hands": 6
+        },
+        {
+          "label": "21",
+          "hands": 4
+        },
+        {
+          "label": "22+",
+          "hands": 1
+        }
+      ],
+      "picked": [
+        {
+          "playerId": 1,
+          "name": "Lane",
+          "team": "ASH",
+          "hands": 4,
+          "share": 33,
+          "goals": 9
+        },
+        {
+          "playerId": 13,
+          "name": "Novak",
+          "team": "EAS",
+          "hands": 4,
+          "share": 33,
+          "goals": 3
+        },
+        {
+          "playerId": 4,
+          "name": "Park",
+          "team": "DUN",
+          "hands": 4,
+          "share": 33,
+          "goals": 1
+        },
+        {
+          "playerId": 15,
+          "name": "Quinn",
+          "team": "GRA",
+          "hands": 4,
+          "share": 33,
+          "goals": 2
+        },
+        {
+          "playerId": 10,
+          "name": "Ali",
+          "team": "BRA",
+          "hands": 3,
+          "share": 25,
+          "goals": 8
+        },
+        {
+          "playerId": 3,
+          "name": "Baker",
+          "team": "COL",
+          "hands": 3,
+          "share": 25,
+          "goals": 5
+        },
+        {
+          "playerId": 5,
+          "name": "Bell",
+          "team": "EAS",
+          "hands": 3,
+          "share": 25,
+          "goals": 7
+        },
+        {
+          "playerId": 11,
+          "name": "Ford",
+          "team": "COL",
+          "hands": 3,
+          "share": 25,
+          "goals": 0
+        },
+        {
+          "playerId": 2,
+          "name": "Khan",
+          "team": "BRA",
+          "hands": 3,
+          "share": 25,
+          "goals": 6
+        },
+        {
+          "playerId": 12,
+          "name": "Osei",
+          "team": "DUN",
+          "hands": 3,
+          "share": 25,
+          "goals": 11
+        },
+        {
+          "playerId": 7,
+          "name": "Patel",
+          "team": "GRA",
+          "hands": 3,
+          "share": 25,
+          "goals": 4
+        },
+        {
+          "playerId": 8,
+          "name": "Shaw",
+          "team": "HOL",
+          "hands": 3,
+          "share": 25,
+          "goals": 10
+        },
+        {
+          "playerId": 16,
+          "name": "Berg",
+          "team": "HOL",
+          "hands": 2,
+          "share": 17,
+          "goals": 0
+        },
+        {
+          "playerId": 9,
+          "name": "Kelly",
+          "team": "ASH",
+          "hands": 2,
+          "share": 17,
+          "goals": 4
+        },
+        {
+          "playerId": 14,
+          "name": "Reyes",
+          "team": "FER",
+          "hands": 2,
+          "share": 17,
+          "goals": 5
+        },
+        {
+          "playerId": 6,
+          "name": "Ward",
+          "team": "FER",
+          "hands": 2,
+          "share": 17,
+          "goals": 6
+        }
+      ]
+    },
+    "tableMessage": null,
+    "week": {
+      "title": "Gameweek 30",
+      "message": null,
+      "matches": [
+        {
+          "id": 1,
+          "title": "Ashdown v Dunmore",
+          "state": "Thu 31 Dec, 15:00 GMT",
+          "live": false,
+          "players": [
+            {
+              "playerId": 1,
+              "name": "Lane",
+              "detail": "At home · in 2 hands",
+              "story": "Next goal: Hand 1 goes from 21 to 22, bust; Hand 2 goes from 20 to 21, dead hand.",
+              "field": "Across the league: 1 hand on 21, 2 hands dead, 1 hand bust."
+            },
+            {
+              "playerId": 4,
+              "name": "Park",
+              "detail": "Away",
+              "story": "Next goal: Hand 1 goes from 21 to 22, bust.",
+              "field": "Across the league: 1 hand on 21, 2 hands bust."
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "title": "Brackley v Fernhill",
+          "state": "Thu 31 Dec, 15:00 GMT",
+          "live": false,
+          "players": [
+            {
+              "playerId": 2,
+              "name": "Khan",
+              "detail": "At home · in 2 hands",
+              "story": "Next goal: Hand 1 goes from 21 to 22, bust; Hand 2 goes from 20 to 21, dead hand.",
+              "field": "Across the league: 1 hand dead, 1 hand bust."
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "title": "Eastgate v Colne Bay",
+          "state": "Thu 31 Dec, 17:00 GMT",
+          "live": false,
+          "players": [
+            {
+              "playerId": 3,
+              "name": "Baker",
+              "detail": "Away · in 2 hands",
+              "story": "Next goal: Hand 1 goes from 21 to 22, bust; Hand 2 goes from 20 to 21, dead hand.",
+              "field": "Across the league: 1 hand dead, 1 hand bust."
+            },
+            {
+              "playerId": 11,
+              "name": "Ford",
+              "detail": "Away",
+              "story": "Next goal: Hand 2 goes from 20 to 21, blackjack.",
+              "field": "Across the league: 2 hands on 21, 1 hand bust."
+            }
+          ]
+        }
+      ],
+      "blanks": null,
+      "footnote": "Worked out from confirmed goals. Goals from matches still being played are provisional and can be taken away."
+    },
+    "weekEveryone": {
+      "title": "Gameweek 30",
+      "message": null,
+      "matches": [
+        {
+          "id": 1,
+          "title": "Ashdown v Dunmore",
+          "state": "Thu 31 Dec, 15:00 GMT",
+          "live": false,
+          "players": [
+            {
+              "playerId": 1,
+              "name": "Lane",
+              "detail": "At home · in 4 hands",
+              "story": "Next goal: Hand 1 goes from 21 to 22, bust; Hand 2 goes from 20 to 21, dead hand; Chris · Hand 1 goes from 20 to 21, dead hand; Ravi · Hand 1 goes from 20 to 21, blackjack.",
+              "field": "Across the league: 1 hand on 21, 2 hands dead, 1 hand bust."
+            },
+            {
+              "playerId": 4,
+              "name": "Park",
+              "detail": "Away · in 4 hands",
+              "story": "Next goal: Hand 1 goes from 21 to 22, bust; Jo · Hand 1 goes from 21 to 22, bust; Ellie · Hand 1 goes from 20 to 21, blackjack.",
+              "field": "Across the league: 1 hand on 21, 2 hands bust."
+            },
+            {
+              "playerId": 9,
+              "name": "Kelly",
+              "detail": "At home · in 2 hands",
+              "story": "Next goal: Alex · Hand 1 goes from 21 to 22, bust; Ellie · Hand 1 goes from 20 to 21, blackjack.",
+              "field": "Across the league: 1 hand on 21, 1 hand bust."
+            },
+            {
+              "playerId": 12,
+              "name": "Osei",
+              "detail": "Away · in 3 hands",
+              "story": "Next goal: Jo · Hand 1 goes from 21 to 22, bust; Sam · Hand 1 goes from 21 to 22, bust.",
+              "field": "Across the league: 2 hands bust."
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "title": "Brackley v Fernhill",
+          "state": "Thu 31 Dec, 15:00 GMT",
+          "live": false,
+          "players": [
+            {
+              "playerId": 2,
+              "name": "Khan",
+              "detail": "At home · in 3 hands",
+              "story": "Next goal: Hand 1 goes from 21 to 22, bust; Hand 2 goes from 20 to 21, dead hand.",
+              "field": "Across the league: 1 hand dead, 1 hand bust."
+            },
+            {
+              "playerId": 6,
+              "name": "Ward",
+              "detail": "Away · in 2 hands",
+              "story": "Next goal: Alex · Hand 1 goes from 21 to 22, bust; Ravi · Hand 1 goes from 20 to 21, blackjack.",
+              "field": "Across the league: 1 hand on 21, 1 hand bust."
+            },
+            {
+              "playerId": 10,
+              "name": "Ali",
+              "detail": "At home · in 3 hands",
+              "story": "Next goal: Priya · Hand 1 goes from 20 to 21, dead hand; Chris · Hand 1 goes from 20 to 21, dead hand.",
+              "field": "Across the league: 2 hands dead."
+            },
+            {
+              "playerId": 14,
+              "name": "Reyes",
+              "detail": "Away · in 2 hands",
+              "story": "Next goal: Ellie · Hand 1 goes from 20 to 21, blackjack.",
+              "field": "Across the league: 1 hand on 21."
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "title": "Eastgate v Colne Bay",
+          "state": "Thu 31 Dec, 17:00 GMT",
+          "live": false,
+          "players": [
+            {
+              "playerId": 3,
+              "name": "Baker",
+              "detail": "Away · in 3 hands",
+              "story": "Next goal: Hand 1 goes from 21 to 22, bust; Hand 2 goes from 20 to 21, dead hand.",
+              "field": "Across the league: 1 hand dead, 1 hand bust."
+            },
+            {
+              "playerId": 11,
+              "name": "Ford",
+              "detail": "Away · in 3 hands",
+              "story": "Next goal: Hand 2 goes from 20 to 21, blackjack; Sam · Hand 1 goes from 21 to 22, bust; Chris · Hand 1 goes from 20 to 21, blackjack.",
+              "field": "Across the league: 2 hands on 21, 1 hand bust."
+            },
+            {
+              "playerId": 5,
+              "name": "Bell",
+              "detail": "At home · in 3 hands",
+              "story": "Next goal: Alex · Hand 1 goes from 21 to 22, bust; Jo · Hand 1 goes from 21 to 22, bust.",
+              "field": "Across the league: 2 hands bust."
+            },
+            {
+              "playerId": 13,
+              "name": "Novak",
+              "detail": "At home · in 4 hands",
+              "story": "Next goal: Chris · Hand 1 goes from 20 to 21, dead hand; Ravi · Hand 1 goes from 20 to 21, blackjack.",
+              "field": "Across the league: 1 hand on 21, 1 hand dead."
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "title": "Holt Rovers v Granby",
+          "state": "Fri 1 Jan, 14:00 GMT",
+          "live": false,
+          "players": [
+            {
+              "playerId": 7,
+              "name": "Patel",
+              "detail": "Away · in 3 hands",
+              "story": "Next goal: Alex · Hand 1 goes from 21 to 22, bust.",
+              "field": "Across the league: 1 hand bust."
+            },
+            {
+              "playerId": 15,
+              "name": "Quinn",
+              "detail": "Away · in 4 hands",
+              "story": "Next goal: Jo · Hand 1 goes from 21 to 22, bust; Priya · Hand 1 goes from 20 to 21, dead hand; Ravi · Hand 1 goes from 20 to 21, blackjack.",
+              "field": "Across the league: 1 hand on 21, 1 hand dead, 1 hand bust."
+            },
+            {
+              "playerId": 8,
+              "name": "Shaw",
+              "detail": "At home · in 3 hands",
+              "story": "Next goal: Priya · Hand 1 goes from 20 to 21, dead hand; Sam · Hand 1 goes from 21 to 22, bust; Ellie · Hand 1 goes from 20 to 21, blackjack.",
+              "field": "Across the league: 1 hand on 21, 1 hand dead, 1 hand bust."
+            },
+            {
+              "playerId": 16,
+              "name": "Berg",
+              "detail": "At home · in 2 hands",
+              "story": "Next goal: Priya · Hand 1 goes from 20 to 21, blackjack; Sam · Hand 1 goes from 21 to 22, bust.",
+              "field": "Across the league: 1 hand on 21, 1 hand bust."
+            }
+          ]
+        }
+      ],
+      "blanks": null,
+      "footnote": "Worked out from confirmed goals. Goals from matches still being played are provisional and can be taken away."
+    },
+    "rules": {
+      "summary": "Up to 2 hands each · Any club mix · Joint winners on equal totals",
+      "sentences": [
+        "Pick four different Premier League players. Their league goals add up across the whole season.",
+        "All four must score. The highest total up to 21 wins, and 22 or more is bust.",
+        "Up to 2 hands each. Two of your hands can’t have the same four players.",
+        "Hands on the same total share the win.",
+        "Every hand is ranked, so one person can win with more than one.",
+        "Picks are fixed at the deadline. Nobody can be swapped after it, whatever happens to them."
+      ],
+      "assisted": null,
+      "description": "An example league. The people, clubs, players and goals are all made up.",
+      "prizeNote": null,
+      "prizeDisclaimer": "FPL Toolkit is free. We don’t collect money, verify prizes or pay winners. The organiser is responsible for any prize arrangements.",
+      "statuses": [
+        {
+          "label": "Bust",
+          "meaning": "22 goals or more."
+        },
+        {
+          "label": "Dead hand",
+          "meaning": "Can’t get all four scoring without going past 21."
+        },
+        {
+          "label": "Blackjack",
+          "meaning": "All four have scored and the total is exactly 21. One more goal is bust."
+        },
+        {
+          "label": "Qualified",
+          "meaning": "All four have scored, and the total is under 21."
+        },
+        {
+          "label": "Waiting",
+          "meaning": "At least one player still needs a goal."
+        },
+        {
+          "label": "Being checked",
+          "meaning": "We’re checking one of these players’ goals."
+        }
+      ],
+      "emails": false
+    },
+    "seasons": [
+      {
+        "id": "demo",
+        "name": "example",
+        "result": null,
+        "current": true
+      }
+    ]
+  },
+  "meta": {
+    "apiVersion": "1",
+    "generatedAt": "2026-12-29T13:53:57.180Z",
+    "freshness": []
+  }
+}

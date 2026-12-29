@@ -1,0 +1,551 @@
+{
+  "data": {
+    "title": "Hand 1",
+    "rules": "Up to 2 hands each · 1 from a club at most · No goalkeepers · Joint winners on equal totals",
+    "clubs": [
+      {
+        "id": 1,
+        "name": "Arsenal"
+      },
+      {
+        "id": 2,
+        "name": "Aston Villa"
+      },
+      {
+        "id": 3,
+        "name": "Bournemouth"
+      },
+      {
+        "id": 4,
+        "name": "Brentford"
+      },
+      {
+        "id": 5,
+        "name": "Brighton"
+      },
+      {
+        "id": 6,
+        "name": "Chelsea"
+      },
+      {
+        "id": 7,
+        "name": "Coventry"
+      },
+      {
+        "id": 8,
+        "name": "Crystal Palace"
+      },
+      {
+        "id": 9,
+        "name": "Everton"
+      },
+      {
+        "id": 10,
+        "name": "Fulham"
+      },
+      {
+        "id": 11,
+        "name": "Hull"
+      },
+      {
+        "id": 12,
+        "name": "Ipswich"
+      },
+      {
+        "id": 13,
+        "name": "Leeds"
+      },
+      {
+        "id": 14,
+        "name": "Liverpool"
+      },
+      {
+        "id": 15,
+        "name": "Man City"
+      },
+      {
+        "id": 16,
+        "name": "Man Utd"
+      },
+      {
+        "id": 17,
+        "name": "Newcastle"
+      },
+      {
+        "id": 18,
+        "name": "Nott'm Forest"
+      },
+      {
+        "id": 19,
+        "name": "Spurs"
+      },
+      {
+        "id": 20,
+        "name": "Sunderland"
+      }
+    ],
+    "players": [
+      {
+        "id": 1,
+        "name": "ARS1",
+        "fullName": "Test Arsenal 1",
+        "clubId": 1,
+        "club": "Arsenal",
+        "clubShort": "ARS",
+        "position": "GK",
+        "news": null,
+        "last": null
+      },
+      {
+        "id": 10,
+        "name": "ARS10",
+        "fullName": "Test Arsenal 10",
+        "clubId": 1,
+        "club": "Arsenal",
+        "clubShort": "ARS",
+        "position": "MID",
+        "news": null,
+        "last": null
+      },
+      {
+        "id": 11,
+        "name": "ARS11",
+        "fullName": "Test Arsenal 11",
+        "clubId": 1,
+        "club": "Arsenal",
+        "clubShort": "ARS",
+        "position": "MID",
+        "news": null,
+        "last": null
+      },
+      {
+        "id": 12,
+        "name": "ARS12",
+        "fullName": "Test Arsenal 12",
+        "clubId": 1,
+        "club": "Arsenal",
+        "clubShort": "ARS",
+        "position": "MID",
+        "news": null,
+        "last": null
+      },
+      {
+        "id": 13,
+        "name": "ARS13",
+        "fullName": "Test Arsenal 13",
+        "clubId": 1,
+        "club": "Arsenal",
+        "clubShort": "ARS",
+        "position": "FWD",
+        "news": null,
+        "last": null
+      },
+      {
+        "id": 14,
+        "name": "ARS14",
+        "fullName": "Test Arsenal 14",
+        "clubId": 1,
+        "club": "Arsenal",
+        "clubShort": "ARS",
+        "position": "FWD",
+        "news": null,
+        "last": null
+      },
+      {
+        "id": 15,
+        "name": "ARS15",
+        "fullName": "Test Arsenal 15",
+        "clubId": 1,
+        "club": "Arsenal",
+        "clubShort": "ARS",
+        "position": "FWD",
+        "news": null,
+        "last": null
+      },
+      {
+        "id": 16,
+        "name": "ARS16",
+        "fullName": "Test Arsenal 16",
+        "clubId": 1,
+        "club": "Arsenal",
+        "clubShort": "ARS",
+        "position": "FWD",
+        "news": null,
+        "last": null
+      },
+      {
+        "id": 2,
+        "name": "ARS2",
+        "fullName": "Test Arsenal 2",
+        "clubId": 1,
+        "club": "Arsenal",
+        "clubShort": "ARS",
+        "position": "GK",
+        "news": null,
+        "last": null
+      },
+      {
+        "id": 3,
+        "name": "ARS3",
+        "fullName": "Test Arsenal 3",
+        "clubId": 1,
+        "club": "Arsenal",
+        "clubShort": "ARS",
+        "position": "DEF",
+        "news": null,
+        "last": null
+      },
+      {
+        "id": 4,
+        "name": "ARS4",
+        "fullName": "Test Arsenal 4",
+        "clubId": 1,
+        "club": "Arsenal",
+        "clubShort": "ARS",
+        "position": "DEF",
+        "news": null,
+        "last": null
+      },
+      {
+        "id": 5,
+        "name": "ARS5",
+        "fullName": "Test Arsenal 5",
+        "clubId": 1,
+        "club": "Arsenal",
+        "clubShort": "ARS",
+        "position": "DEF",
+        "news": null,
+        "last": null
+      },
+      {
+        "id": 6,
+        "name": "ARS6",
+        "fullName": "Test Arsenal 6",
+        "clubId": 1,
+        "club": "Arsenal",
+        "clubShort": "ARS",
+        "position": "DEF",
+        "news": null,
+        "last": null
+      },
+      {
+        "id": 7,
+        "name": "ARS7",
+        "fullName": "Test Arsenal 7",
+        "clubId": 1,
+        "club": "Arsenal",
+        "clubShort": "ARS",
+        "position": "DEF",
+        "news": null,
+        "last": null
+      },
+      {
+        "id": 8,
+        "name": "ARS8",
+        "fullName": "Test Arsenal 8",
+        "clubId": 1,
+        "club": "Arsenal",
+        "clubShort": "ARS",
+        "position": "MID",
+        "news": null,
+        "last": null
+      },
+      {
+        "id": 9,
+        "name": "ARS9",
+        "fullName": "Test Arsenal 9",
+        "clubId": 1,
+        "club": "Arsenal",
+        "clubShort": "ARS",
+        "position": "MID",
+        "news": null,
+        "last": null
+      },
+      {
+        "id": 17,
+        "name": "AST1",
+        "fullName": "Test Aston Villa 1",
+        "clubId": 2,
+        "club": "Aston Villa",
+        "clubShort": "AST",
+        "position": "GK",
+        "news": null,
+        "last": null
+      },
+      {
+        "id": 26,
+        "name": "AST10",
+        "fullName": "Test Aston Villa 10",
+        "clubId": 2,
+        "club": "Aston Villa",
+        "clubShort": "AST",
+        "position": "MID",
+        "news": null,
+        "last": null
+      },
+      {
+        "id": 27,
+        "name": "AST11",
+        "fullName": "Test Aston Villa 11",
+        "clubId": 2,
+        "club": "Aston Villa",
+        "clubShort": "AST",
+        "position": "MID",
+        "news": null,
+        "last": null
+      },
+      {
+        "id": 28,
+        "name": "AST12",
+        "fullName": "Test Aston Villa 12",
+        "clubId": 2,
+        "club": "Aston Villa",
+        "clubShort": "AST",
+        "position": "MID",
+        "news": null,
+        "last": null
+      },
+      {
+        "id": 29,
+        "name": "AST13",
+        "fullName": "Test Aston Villa 13",
+        "clubId": 2,
+        "club": "Aston Villa",
+        "clubShort": "AST",
+        "position": "FWD",
+        "news": null,
+        "last": null
+      },
+      {
+        "id": 30,
+        "name": "AST14",
+        "fullName": "Test Aston Villa 14",
+        "clubId": 2,
+        "club": "Aston Villa",
+        "clubShort": "AST",
+        "position": "FWD",
+        "news": null,
+        "last": null
+      },
+      {
+        "id": 31,
+        "name": "AST15",
+        "fullName": "Test Aston Villa 15",
+        "clubId": 2,
+        "club": "Aston Villa",
+        "clubShort": "AST",
+        "position": "FWD",
+        "news": null,
+        "last": null
+      },
+      {
+        "id": 32,
+        "name": "AST16",
+        "fullName": "Test Aston Villa 16",
+        "clubId": 2,
+        "club": "Aston Villa",
+        "clubShort": "AST",
+        "position": "FWD",
+        "news": null,
+        "last": null
+      },
+      {
+        "id": 18,
+        "name": "AST2",
+        "fullName": "Test Aston Villa 2",
+        "clubId": 2,
+        "club": "Aston Villa",
+        "clubShort": "AST",
+        "position": "GK",
+        "news": null,
+        "last": null
+      },
+      {
+        "id": 19,
+        "name": "AST3",
+        "fullName": "Test Aston Villa 3",
+        "clubId": 2,
+        "club": "Aston Villa",
+        "clubShort": "AST",
+        "position": "DEF",
+        "news": null,
+        "last": null
+      },
+      {
+        "id": 20,
+        "name": "AST4",
+        "fullName": "Test Aston Villa 4",
+        "clubId": 2,
+        "club": "Aston Villa",
+        "clubShort": "AST",
+        "position": "DEF",
+        "news": null,
+        "last": null
+      },
+      {
+        "id": 21,
+        "name": "AST5",
+        "fullName": "Test Aston Villa 5",
+        "clubId": 2,
+        "club": "Aston Villa",
+        "clubShort": "AST",
+        "position": "DEF",
+        "news": null,
+        "last": null
+      },
+      {
+        "id": 22,
+        "name": "AST6",
+        "fullName": "Test Aston Villa 6",
+        "clubId": 2,
+        "club": "Aston Villa",
+        "clubShort": "AST",
+        "position": "DEF",
+        "news": null,
+        "last": null
+      },
+      {
+        "id": 23,
+        "name": "AST7",
+        "fullName": "Test Aston Villa 7",
+        "clubId": 2,
+        "club": "Aston Villa",
+        "clubShort": "AST",
+        "position": "DEF",
+        "news": null,
+        "last": null
+      },
+      {
+        "id": 24,
+        "name": "AST8",
+        "fullName": "Test Aston Villa 8",
+        "clubId": 2,
+        "club": "Aston Villa",
+        "clubShort": "AST",
+        "position": "MID",
+        "news": null,
+        "last": null
+      },
+      {
+        "id": 25,
+        "name": "AST9",
+        "fullName": "Test Aston Villa 9",
+        "clubId": 2,
+        "club": "Aston Villa",
+        "clubShort": "AST",
+        "position": "MID",
+        "news": null,
+        "last": null
+      },
+      {
+        "id": 33,
+        "name": "BOU1",
+        "fullName": "Test Bournemouth 1",
+        "clubId": 3,
+        "club": "Bournemouth",
+        "clubShort": "BOU",
+        "position": "GK",
+        "news": null,
+        "last": null
+      },
+      {
+        "id": 42,
+        "name": "BOU10",
+        "fullName": "Test Bournemouth 10",
+        "clubId": 3,
+        "club": "Bournemouth",
+        "clubShort": "BOU",
+        "position": "MID",
+        "news": null,
+        "last": null
+      },
+      {
+        "id": 43,
+        "name": "BOU11",
+        "fullName": "Test Bournemouth 11",
+        "clubId": 3,
+        "club": "Bournemouth",
+        "clubShort": "BOU",
+        "position": "MID",
+        "news": null,
+        "last": null
+      },
+      {
+        "id": 44,
+        "name": "BOU12",
+        "fullName": "Test Bournemouth 12",
+        "clubId": 3,
+        "club": "Bournemouth",
+        "clubShort": "BOU",
+        "position": "MID",
+        "news": null,
+        "last": null
+      },
+      {
+        "id": 45,
+        "name": "BOU13",
+        "fullName": "Test Bournemouth 13",
+        "clubId": 3,
+        "club": "Bournemouth",
+        "clubShort": "BOU",
+        "position": "FWD",
+        "news": null,
+        "last": null
+      },
+      {
+        "id": 46,
+        "name": "BOU14",
+        "fullName": "Test Bournemouth 14",
+        "clubId": 3,
+        "club": "Bournemouth",
+        "clubShort": "BOU",
+        "position": "FWD",
+        "news": null,
+        "last": null
+      },
+      {
+        "id": 47,
+        "name": "BOU15",
+        "fullName": "Test Bournemouth 15",
+        "clubId": 3,
+        "club": "Bournemouth",
+        "clubShort": "BOU",
+        "position": "FWD",
+        "news": null,
+        "last": null
+      },
+      {
+        "id": 48,
+        "name": "BOU16",
+        "fullName": "Test Bournemouth 16",
+        "clubId": 3,
+        "club": "Bournemouth",
+        "clubShort": "BOU",
+        "position": "FWD",
+        "news": null,
+        "last": null
+      }
+    ],
+    "check": {
+      "players": [
+        13,
+        29,
+        45,
+        61
+      ],
+      "revision": 1,
+      "problems": [],
+      "canSubmit": false,
+      "submitLabel": "Submit new picks",
+      "progress": "This is the hand we have.",
+      "note": null,
+      "blocked": {},
+      "blockedWhenSwapping": {}
+    }
+  },
+  "meta": {
+    "apiVersion": "1",
+    "generatedAt": "2026-12-29T13:53:57.952Z",
+    "freshness": []
+  }
+}
