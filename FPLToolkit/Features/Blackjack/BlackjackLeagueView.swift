@@ -265,13 +265,13 @@ private struct BlackjackHandsSection: View {
                 }
             }
         }
-        .confirmationDialog(
+        .alert(
             "Withdraw \(withdrawing?.title.lowercased() ?? "this hand")?",
             isPresented: Binding(get: { withdrawing != nil }, set: { if !$0 { withdrawing = nil } }),
-            titleVisibility: .visible,
             presenting: withdrawing
         ) { hand in
             Button("Withdraw", role: .destructive) { onAct(.withdraw(handId: hand.id)) }
+            Button("Keep it", role: .cancel) {}
         } message: { _ in
             Text("It won't count. You can enter again until entries close.")
         }

@@ -57,13 +57,13 @@ struct BlackjackManageView: View {
         .navigationBarTitleDisplayMode(.inline)
         .task { await load() }
         .refreshable { await load() }
-        .confirmationDialog(
+        .alert(
             confirming?.title ?? "",
             isPresented: Binding(get: { confirming != nil }, set: { if !$0 { confirming = nil } }),
-            titleVisibility: .visible,
             presenting: confirming
         ) { item in
             Button(item.button, role: item.destructive ? .destructive : nil) { Task { await act(item.action) } }
+            Button("Keep it", role: .cancel) {}
         } message: { item in
             Text(item.message)
         }
