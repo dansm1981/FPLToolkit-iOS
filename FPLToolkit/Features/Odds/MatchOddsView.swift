@@ -41,7 +41,7 @@ struct MatchOddsView: View {
                 }
                 EliteNote(text: note(odds))
             } else {
-                EliteNote(text: "Odds for GW\(odds.gameweek) arrive 48 hours before the deadline, then refresh every 6 hours.")
+                EliteNote(text: "There are no match odds for GW\(odds.gameweek) right now.")
             }
         }
     }
