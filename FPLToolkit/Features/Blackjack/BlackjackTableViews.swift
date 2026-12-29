@@ -2,6 +2,9 @@ import SwiftUI
 
 /// Everyone's hands, once entries have closed. In the server's order; tap one for its players.
 struct BlackjackTableSection: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
+    /// One width for every band's label, so the bars start level at any text size.
+    @ScaledMetric(relativeTo: .subheadline) private var bandLabelWidth: CGFloat = 52
     let played: Blackjack.Played?
     let message: String?
     @State private var opened: Set<String> = []
@@ -59,7 +62,7 @@ struct BlackjackTableSection: View {
                     ForEach(played.spread) { band in
                         HStack(spacing: ToolkitSpace.md) {
                             Text(band.label)
-                                .frame(minWidth: 48, alignment: .leading)
+                                .frame(minWidth: bandLabelWidth, alignment: .leading)
                                 .fixedSize()
                             ProgressLine(fraction: Double(band.hands) / Double(most))
                             Text("\(band.hands)")
@@ -82,19 +85,24 @@ struct BlackjackTableSection: View {
                 let shown = showingAllPicked ? played.picked : Array(played.picked.prefix(10))
                 ForEach(Array(shown.enumerated()), id: \.element.id) { index, player in
                     if index > 0 { RowDivider() }
+                    let share = "\(player.hands) \(player.hands == 1 ? "hand" : "hands") · \(player.share)%"
+                    // At the large sizes the share goes under the name, which would otherwise break mid-word.
+                    let stacks = typeSize.stacksRows
                     NameFigureRow {
                         Text(player.name)
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(ToolkitColor.primaryText)
                     } details: {
-                        FactLine([player.team, player.goals.map { "\($0) \($0 == 1 ? "goal" : "goals")" }]
+                        FactLine([player.team, player.goals.map { "\($0) \($0 == 1 ? "goal" : "goals")" }, stacks ? share : nil]
                             .compactMap { $0 }.joined(separator: " · "))
                             .font(.caption)
                             .foregroundStyle(ToolkitColor.secondaryText)
                     } figure: {
-                        Text("\(player.hands) \(player.hands == 1 ? "hand" : "hands") · \(player.share)%")
-                            .font(.subheadline.monospacedDigit())
-                            .foregroundStyle(ToolkitColor.primaryText)
+                        if !stacks {
+                            Text(share)
+                                .font(.subheadline.monospacedDigit())
+                                .foregroundStyle(ToolkitColor.primaryText)
+                        }
                     }
                     .padding(.horizontal, 15)
                     .padding(.vertical, ToolkitSpace.sm)
@@ -172,7 +180,7 @@ struct BlackjackWeekSection: View {
         let week = showingEveryone ? everyone ?? mine : mine
         VStack(alignment: .leading, spacing: ToolkitSpace.lg) {
             if everyone != nil {
-                HStack(spacing: ToolkitSpace.sm) {
+                FlowLayout(spacing: ToolkitSpace.sm) {
                     chip("My hands", active: !showingEveryone) { showingEveryone = false }
                     chip("Everyone", active: showingEveryone) { showingEveryone = true }
                 }

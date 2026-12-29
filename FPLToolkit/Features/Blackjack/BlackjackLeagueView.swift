@@ -141,21 +141,26 @@ struct BlackjackLeagueView: View {
     }
 
     private var tabBar: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: ToolkitSpace.sm) {
-                ForEach(Tab.allCases) { t in
-                    Button { tab = t } label: {
-                        Text(t.rawValue)
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(t == tab ? ToolkitColor.onAccent : ToolkitColor.primaryText)
-                            .padding(.horizontal, ToolkitSpace.md)
-                            .frame(minHeight: 44)
-                            .background(t == tab ? ToolkitColor.accent : ToolkitColor.surface, in: Capsule())
+        ScrollViewReader { proxy in
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: ToolkitSpace.sm) {
+                    ForEach(Tab.allCases) { t in
+                        Button { tab = t } label: {
+                            Text(t.rawValue)
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(t == tab ? ToolkitColor.onAccent : ToolkitColor.primaryText)
+                                .padding(.horizontal, ToolkitSpace.md)
+                                .frame(minHeight: 44)
+                                .background(t == tab ? ToolkitColor.accent : ToolkitColor.surface, in: Capsule())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityAddTraits(t == tab ? .isSelected : [])
+                        .id(t)
                     }
-                    .buttonStyle(.plain)
-                    .accessibilityAddTraits(t == tab ? .isSelected : [])
                 }
             }
+            // The four don't fit on one line, so bring the chosen one fully into view.
+            .onChange(of: tab) { withAnimation { proxy.scrollTo(tab, anchor: .center) } }
         }
     }
 

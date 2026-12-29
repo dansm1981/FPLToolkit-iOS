@@ -60,15 +60,19 @@ struct BlackjackPickerView: View {
 
     private func list(_ picker: Blackjack.Picker) -> some View {
         let players = shown(picker)
+        // With the keyboard up, your four and the submit bar would hide every result.
+        let searching = !query.trimmed.isEmpty
         return List {
-            Section {
-                VStack(alignment: .leading, spacing: ToolkitSpace.md) {
-                    BlackjackNote(picker.rules)
-                    slots(picker)
+            if !searching {
+                Section {
+                    VStack(alignment: .leading, spacing: ToolkitSpace.md) {
+                        BlackjackNote(picker.rules)
+                        slots(picker)
+                    }
+                    .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))
                 }
-                .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))
+                .listRowBackground(ToolkitColor.surface)
             }
-            .listRowBackground(ToolkitColor.surface)
 
             Section {
                 filters(picker)
@@ -82,7 +86,7 @@ struct BlackjackPickerView: View {
         .listStyle(.insetGrouped)
         .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search players")
         .autocorrectionDisabled()
-        .safeAreaInset(edge: .bottom) { submitBar }
+        .safeAreaInset(edge: .bottom) { if !searching { submitBar } }
     }
 
     // MARK: Your four
@@ -285,6 +289,8 @@ struct BlackjackPickerView: View {
     // MARK: Changes
 
     private func choose(_ id: Int) {
+        // Back to your four, with the new player in.
+        query = ""
         if let old = swapping {
             swapping = nil
             change(to: chosen.map { $0 == old ? id : $0 })

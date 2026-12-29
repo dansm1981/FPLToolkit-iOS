@@ -96,7 +96,7 @@ struct BlackjackTests {
     /// An opened invite outlives the app, so signing in can carry on with it; a reset forgets it.
     @MainActor @Test func inviteIsKeptUntilAnswered() throws {
         let defaults = try #require(UserDefaults(suiteName: "blackjack-\(UUID().uuidString)"))
-        let repository = BlackjackRepository(session: DeviceSession(client: .production, defaults: defaults))
+        let repository = BlackjackRepository(session: DeviceSession(client: .production))
         let invite = try fixture("invite", as: Blackjack.Invite.self)
         BlackjackStore(repository: repository, defaults: defaults).keep(invite)
         let reopened = BlackjackStore(repository: repository, defaults: defaults)
