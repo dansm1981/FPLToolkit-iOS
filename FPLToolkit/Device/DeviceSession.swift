@@ -46,11 +46,12 @@ actor DeviceSession {
         _ path: String,
         query: [URLQueryItem] = [],
         body: (any Encodable & Sendable)? = nil,
+        timeout: TimeInterval = 15,
         as type: T.Type
     ) async throws -> Fetched<T> {
         let first = try await ensureRegistered()
         do {
-            return try await client.send(method, path, query: query, body: body, authorization: first.authorizationHeader, as: type)
+            return try await client.send(method, path, query: query, body: body, authorization: first.authorizationHeader, timeout: timeout, as: type)
         } catch APIError.server(.unauthorized, _, _) {
             Self.log.notice("device unknown to the server; registering again")
             forget()
@@ -63,7 +64,7 @@ actor DeviceSession {
                     lastSync = signature
                 }
             }
-            return try await client.send(method, path, query: query, body: body, authorization: fresh.authorizationHeader, as: type)
+            return try await client.send(method, path, query: query, body: body, authorization: fresh.authorizationHeader, timeout: timeout, as: type)
         }
     }
 

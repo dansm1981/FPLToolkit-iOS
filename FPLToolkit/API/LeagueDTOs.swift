@@ -219,6 +219,41 @@ struct LeagueRivals: Decodable, Sendable {
     func name(_ id: Int) -> String { players[String(id)]?.webName ?? "Player \(id)" }
 }
 
+/// Players of yours held by about the same share of the league, e.g. "Core" (60% or more).
+struct LeagueBand: Decodable, Sendable, Hashable, Identifiable {
+    struct Player: Decodable, Sendable, Hashable { let playerId: Int; let leagueOwnPct: Double }
+    let band: String
+    let label: String
+    let minPct: Double
+    let players: [Player]
+    var id: String { band }
+}
+
+/// Your points against the league's average for one gameweek, and which players make the
+/// difference: your multiplier less the league's average one, times his points.
+struct LeagueSwing: Decodable, Sendable, Hashable, Identifiable {
+    enum Kind: String, FallbackDecodable {
+        case actual, projected
+        case unknown
+        static let fallback = Self.unknown
+    }
+    struct Shared: Decodable, Sendable, Hashable { let count: Int; let points: Double }
+    struct Row: Decodable, Sendable, Hashable, Identifiable {
+        let playerId: Int
+        let leverage: Double
+        let points: Double
+        let swing: Double
+        var id: Int { playerId }
+    }
+    let kind: Kind
+    let gameweek: Int
+    let total: Double
+    /// Players whose points cancel out because the league holds them as you do.
+    let shared: Shared
+    let rows: [Row]
+    var id: Kind { kind }
+}
+
 struct LeaguePlayers: Decodable, Sendable {
     struct Template: Decodable, Sendable { let formation: String; let xi: [Int]; let bench: [Int]; let owned: Int; let similarityPct: Int? }
     struct Consensus: Decodable, Sendable, Hashable, Identifiable { let playerId: Int; let leaguePct: Double; let globalPct: Double; let gapPp: Double; var id: Int { playerId } }
@@ -232,6 +267,10 @@ struct LeaguePlayers: Decodable, Sendable {
     let avoids: [Consensus]
     let captaincy: [Captaincy]
     let ownership: [Ownership]
+    /// Your squad by how much of the league holds each player; nil from older servers.
+    var bands: [LeagueBand]? = nil
+    /// What your leverage is worth, projected first; nil from older servers.
+    var swings: [LeagueSwing]? = nil
     let players: [String: PlayerSummary]
     func player(_ id: Int) -> PlayerSummary? { players[String(id)] }
     func name(_ id: Int) -> String { player(id)?.webName ?? "Player \(id)" }
