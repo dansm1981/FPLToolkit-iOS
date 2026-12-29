@@ -104,5 +104,6 @@ Built and waiting for the paid Apple Developer team (see `docs/mobile/push-launc
 | `players-search-pal.json` | `GET /players/search?q=pal` (from happy-backend-pal#4, before it was merged) |
 | `blackjack-*.json` | Football Blackjack (happy-backend-pal#126), from its API tests rather than the live site: made-up leagues, players and invite codes. Regenerate with `BJ_FIXTURES=<this folder> npx vitest run src/lib/mobile/blackjack.test.ts` there |
 | `alerts-empty.json`, `error-unauthorized.json` | the alert history before pushes exist; a wrong device secret (401) |
+| `review-status.json` | team review and Ask for one plan; written by hand to the server's shapes, with made-up players |
 
 Every response carries `meta.freshness`. Show it; never present stale or unknown data as fresh.

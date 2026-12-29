@@ -149,6 +149,7 @@ final class AppModel {
         rivals.reset()
         blackjack.reset()
         MatchdayWatch.forget()
+        UserDefaults.standard.removeObject(forKey: ReviewConsent.key)
         disconnect()
     }
 

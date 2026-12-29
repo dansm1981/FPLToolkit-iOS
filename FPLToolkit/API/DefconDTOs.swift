@@ -9,6 +9,8 @@ struct Defcon: Decodable, Sendable {
         let minStarts: Int
         /// £m; 0 for any price.
         let maxPrice: Double
+        /// Minimum hit rate in starts, 0 to 1; nil from older servers.
+        var minHitRate: Double? = nil
         let sort: String
     }
 
@@ -28,6 +30,9 @@ struct Defcon: Decodable, Sendable {
         let minStarts: [Int]
         let prices: [Choice]
         let sorts: [SortChoice]
+        /// Rankings by goals, assists and points; nil from older servers.
+        var returnsSorts: [SortChoice]? = nil
+        var minHitRates: [Choice]? = nil
     }
 
     struct Next: Decodable, Sendable, Hashable {
@@ -35,6 +40,25 @@ struct Defcon: Decodable, Sendable {
         let home: Bool
         /// FPL's difficulty for the player's club.
         let fdr: Int?
+    }
+
+    /// A player's season: goals, assists and where the points came from.
+    struct Returns: Decodable, Sendable, Hashable {
+        struct Source: Decodable, Sendable, Hashable {
+            let key: String
+            let label: String
+            /// Negative for deductions.
+            let points: Int
+        }
+        let points: Int
+        let goals: Int
+        let assists: Int
+        let xgi: String
+        let xgiPer90: String
+        let expectedPoints: String?
+        /// Signed: "+3.2".
+        let vsExpected: String?
+        let sources: [Source]
     }
 
     struct Row: Decodable, Sendable, Hashable, Identifiable {
@@ -48,6 +72,7 @@ struct Defcon: Decodable, Sendable {
         let cbitPer90: String
         let minutes: Int
         let next: Next?
+        var returns: Returns? = nil
         var id: Int { playerId }
     }
 

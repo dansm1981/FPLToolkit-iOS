@@ -9,6 +9,7 @@ struct DefconView: View {
     @State private var position: Position?
     @State private var minStarts = 1
     @State private var maxPrice = 0.0
+    @State private var minHitRate = 0.0
     @State private var sort = "hits"
     @State private var mapPosition: Position?
     @State private var mapMinStarts = 1
@@ -27,13 +28,14 @@ struct DefconView: View {
         let position: Position?
         let minStarts: Int
         let maxPrice: Double
+        let minHitRate: Double
         let sort: String
         let mapPosition: Position?
         let mapMinStarts: Int
     }
 
     private var options: Options {
-        Options(position: position, minStarts: minStarts, maxPrice: maxPrice, sort: sort,
+        Options(position: position, minStarts: minStarts, maxPrice: maxPrice, minHitRate: minHitRate, sort: sort,
                 mapPosition: mapPosition, mapMinStarts: mapMinStarts)
     }
 
@@ -59,7 +61,7 @@ struct DefconView: View {
 
     private func load() async {
         await table.load(appModel.researchRepository.defcon(
-            position: position, minStarts: minStarts, maxPrice: maxPrice, sort: sort,
+            position: position, minStarts: minStarts, maxPrice: maxPrice, minHitRate: minHitRate, sort: sort,
             mapPosition: mapPosition, mapMinStarts: mapMinStarts))
     }
 
@@ -115,9 +117,22 @@ struct DefconView: View {
                 }
                 .accessibilityLabel("Price: \(priceLabel(hub))")
             }
+            if let rates = hub.options.minHitRates {
+                Menu {
+                    Picker("Minimum hit rate", selection: $minHitRate) {
+                        ForEach(rates) { Text($0.label).tag($0.value) }
+                    }
+                } label: {
+                    Label(hitRateLabel(rates), systemImage: "percent")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(ToolkitColor.link)
+                        .frame(minHeight: 44)
+                }
+                .accessibilityLabel("Hit rate: \(hitRateLabel(rates))")
+            }
             Menu {
                 Picker("Rank by", selection: $sort) {
-                    ForEach(hub.options.sorts) { Text($0.label).tag($0.key) }
+                    ForEach(hub.options.sorts + (hub.options.returnsSorts ?? [])) { Text($0.label).tag($0.key) }
                 }
             } label: {
                 Label("Rank by \(sortLabel(hub))", systemImage: "arrow.up.arrow.down")
@@ -128,7 +143,7 @@ struct DefconView: View {
             .accessibilityLabel("Rank by \(sortLabel(hub))")
             MarketList(title: "\(hub.leaderboard.count) players", rows: hub.leaderboard,
                        empty: "No players match these filters yet — the season is young.", initial: 20) { leaderRow($0, hub) }
-            EliteNote(text: "Every eligible player ranked by DEFCON output. Hit rate is measured in starts (60+ minutes).")
+            EliteNote(text: "Every eligible player ranked by DEFCON output. Hit rate is measured in starts (60+ minutes). Expected points use each player's chances and the opponents' xG.")
         }
     }
 
@@ -137,7 +152,28 @@ struct DefconView: View {
     }
 
     private func sortLabel(_ hub: Defcon) -> String {
-        hub.options.sorts.first { $0.key == sort }?.label ?? "DEFCON hits"
+        (hub.options.sorts + (hub.options.returnsSorts ?? [])).first { $0.key == sort }?.label ?? "DEFCON hits"
+    }
+
+    private func hitRateLabel(_ rates: [Defcon.Choice]) -> String {
+        rates.first { $0.value == minHitRate }?.label ?? "Any hit rate"
+    }
+
+    /// "42 pts · 3 goals · 2 assists · xGI 4.1", then points against expected.
+    nonisolated static func returnsLines(_ r: Defcon.Returns) -> [String] {
+        let goals = "\(r.goals) goal\(r.goals == 1 ? "" : "s")"
+        let assists = "\(r.assists) assist\(r.assists == 1 ? "" : "s")"
+        let first = "\(r.points) pts · \(goals) · \(assists) · xGI \(r.xgi) (\(r.xgiPer90)/90)"
+        guard let expected = r.expectedPoints else { return [first] }
+        return [first, "Expected \(expected) pts" + (r.vsExpected.map { " · \($0) against expected" } ?? "")]
+    }
+
+    /// Where the points came from, e.g. "Goals 18".
+    nonisolated static func sourceChips(_ r: Defcon.Returns) -> [RowChip] {
+        r.sources.map { source in
+            RowChip(text: "\(source.label) \(source.points < 0 ? "−\(-source.points)" : String(source.points))",
+                    tone: source.points < 0 ? .down : .neutral)
+        }
     }
 
     private func nextText(_ next: Defcon.Next?) -> String? {
@@ -150,6 +186,7 @@ struct DefconView: View {
         let player = hub.player(row.playerId)
         let figures = "\(row.startHits)/\(row.starts) hits · DC/90 \(row.dcPer90) · CBIT/90 \(row.cbitPer90) · \(row.minutes) mins"
         let next = nextText(row.next)
+        let returnsLines = row.returns.map(Self.returnsLines) ?? []
         let spokenNext = row.next.map { n in
             "next \(appModel.club(n.opponentClubId)?.name ?? "opponent") \(n.home ? "at home" : "away"), difficulty \(n.fdr.map(String.init) ?? "unknown")"
         }
@@ -159,7 +196,11 @@ struct DefconView: View {
             .compactMap { $0 }.joined(separator: ", ")
         return MarketPlayerRow(
             playerId: row.playerId, player: player, details: [EliteFormat.price(player)].compactMap { $0 },
-            extra: [figures, next].compactMap { $0 }.joined(separator: "\n"), trailing: row.hitRate, spoken: spoken
+            extra: ([figures] + returnsLines + [next].compactMap { $0 }).joined(separator: "\n"),
+            chips: row.returns.map(Self.sourceChips) ?? [], trailing: row.hitRate,
+            spoken: ([spoken] + returnsLines + (row.returns.map { r in
+                ["points from " + r.sources.map { "\($0.label) \($0.points)" }.joined(separator: ", ")]
+            } ?? [])).joined(separator: ", ")
         )
     }
 

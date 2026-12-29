@@ -28,6 +28,8 @@ struct ErrorEnvelope: Decodable, Sendable {
 enum APIErrorCode: String, FallbackDecodable {
     case invalidEntryId = "invalid_entry_id"
     case entryNotFound = "entry_not_found"
+    /// This gameweek's reviews, follow-ups or questions are used; the message says which.
+    case allowanceUsed = "allowance_used"
     case invalidPlayerId = "invalid_player_id"
     case playerNotFound = "player_not_found"
     case rateLimited = "rate_limited"

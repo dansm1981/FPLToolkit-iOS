@@ -71,6 +71,7 @@ private struct DraftContent: View {
     @State private var showingRotation = false
     @State private var showingTimeline = false
     @State private var showingShortlist = false
+    @State private var showingReview = false
     @AppStorage("planner.layout") private var layout: PlanLayout = .pitch
     @AppStorage(FixtureView.modelKey) private var fixtureModel = FixtureView.Model.xfdr
     @AppStorage(FixtureView.lensKey) private var fixtureLens = FixtureView.Lens.position
@@ -146,6 +147,10 @@ private struct DraftContent: View {
                 }
                 PlanChipRow(draft: draft, model: model)
                 PlanTransfersRow(draft: draft) { showingTimeline = true }
+                CardGroup {
+                    LinkRow(title: "Review my team", detail: "Captain, lineup and transfers for the next deadline, and your own questions",
+                            systemImage: "sparkles") { showingReview = true }
+                }
                 Footnotes(draft: draft, fixtures: FixtureView(model: fixtureModel, lens: fixtureLens))
             }
             .padding(.horizontal, ToolkitSpace.page)
@@ -157,6 +162,9 @@ private struct DraftContent: View {
         }
         .navigationDestination(isPresented: $showingTimeline) {
             DraftPlanView(model: model, chipLabels: chipLabels)
+        }
+        .navigationDestination(isPresented: $showingReview) {
+            TeamReviewView(draftId: draft.id, draftName: draft.name, session: appModel.deviceSession)
         }
         .navigationDestination(isPresented: $showingShortlist) {
             ShortlistView(draftModel: model)
@@ -222,6 +230,7 @@ private struct DraftContent: View {
     @ViewBuilder
     private var draftMenu: some View {
         Section {
+            Button { showingReview = true } label: { Label("Review my team", systemImage: "sparkles") }
             Button { showingNews = true } label: { Label("Team news", systemImage: "newspaper") }
             Button { showingRotation = true } label: { Label("Squad rotation", systemImage: "square.grid.3x3") }
             Button { showingTimeline = true } label: { Label("Transfer timeline", systemImage: "calendar") }

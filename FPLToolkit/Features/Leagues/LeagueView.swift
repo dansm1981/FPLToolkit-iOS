@@ -10,10 +10,11 @@ struct LeagueView: View {
     enum Tab: String, CaseIterable, Identifiable {
         // "Rivals" means only managers you've added (Dan, 2 Oct): this tab is "Around you".
         case overview = "Overview", standings = "Standings", rivals = "Around you", players = "Players"
+        case leverage = "Leverage"
         case captains = "Captains", chips = "Chips", transfers = "Transfers", history = "History", report = "Report"
         var id: String { rawValue }
         /// Tabs whose numbers depend on whose squad the league is compared with.
-        var usesBaseline: Bool { self == .overview || self == .rivals || self == .players }
+        var usesBaseline: Bool { self == .overview || self == .rivals || self == .players || self == .leverage }
     }
 
     @State private var tab: Tab = .overview
@@ -133,6 +134,8 @@ struct LeagueView: View {
             if let rivals { LeagueRivalsSection(data: rivals, onManager: open) } else { loading }
         case .players:
             if let players { LeaguePlayersSection(data: players) } else { loading }
+        case .leverage:
+            if let players { LeagueLeverageSection(data: players) } else { loading }
         case .captains:
             if let captains { LeagueCaptainsSection(data: captains, onManager: open) } else { loading }
         case .chips:
@@ -175,7 +178,8 @@ struct LeagueView: View {
                 if force || standings == nil { standings = try await repository.standings(id) }
             case .rivals:
                 if force || rivals == nil { rivals = try await repository.rivals(id, baseline: baseline) }
-            case .players:
+            case .players, .leverage:
+                // One answer holds both tabs.
                 if force || players == nil { players = try await repository.players(id, baseline: baseline) }
             case .captains:
                 if force || captains == nil { captains = try await repository.captains(id) }
