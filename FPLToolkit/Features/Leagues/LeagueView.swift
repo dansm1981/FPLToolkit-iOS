@@ -219,7 +219,7 @@ private struct OverviewSection: View {
             VStack(alignment: .leading, spacing: ToolkitSpace.sm) {
                 SectionLabel(text: "What matters to you")
                 if overview.me == nil && overview.baseline == "team" {
-                    Text("Connect your FPL team to personalise this section.")
+                    Text(LeagueNotice.personal(connected: appModel.entryId != nil))
                         .font(.footnote)
                         .foregroundStyle(ToolkitColor.secondaryText)
                 }
@@ -252,12 +252,12 @@ private struct OverviewSection: View {
             }
 
             intelList("Biggest threats", overview.threats, empty: "Nothing to show yet.")
-            intelList("Biggest opportunities", overview.opportunities, empty: "Connect your team or build a draft.")
+            intelList("Biggest opportunities", overview.opportunities, empty: LeagueNotice.opportunities(connected: appModel.entryId != nil))
 
             VStack(alignment: .leading, spacing: ToolkitSpace.sm) {
                 SectionLabel(text: "Closest to you")
                 if overview.rivals.isEmpty {
-                    Text("Connect your FPL team to see who's closest to you.")
+                    Text(LeagueNotice.rivals(connected: appModel.entryId != nil))
                         .font(.subheadline)
                         .foregroundStyle(ToolkitColor.secondaryText)
                 }

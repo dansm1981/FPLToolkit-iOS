@@ -127,9 +127,35 @@ private struct LeagueRow: View {
 
 private func pct(_ value: Double) -> String { "\(Int(value.rounded()))%" }
 
+/// What a league section says when it has nothing of yours to show. A connected team can still be
+/// missing: FPL closes its data for a while after each deadline.
+enum LeagueNotice {
+    static func leverage(served: Bool, connected: Bool) -> String {
+        if !served { return "Leverage isn't available right now. Please try again later." }
+        return connected
+            ? "We can't show your leverage right now. FPL may be updating, so please try again later."
+            : "Leverage needs your squad and a gameweek's points. Connect your FPL team, or compare with a plan from the menu at the top."
+    }
+
+    static func rivals(connected: Bool) -> String {
+        connected ? "Nobody to show right now. If FPL is updating, please try again later."
+            : "Connect your FPL team to see who's closest to you."
+    }
+
+    static func personal(connected: Bool) -> String {
+        connected ? "We can't show your team in this league right now. FPL may be updating, so please try again later."
+            : "Connect your FPL team to personalise this section."
+    }
+
+    static func opportunities(connected: Bool) -> String {
+        connected ? "Nothing to show yet." : "Connect your team or build a draft."
+    }
+}
+
 // MARK: - Rivals
 
 struct LeagueRivalsSection: View {
+    @Environment(AppModel.self) private var appModel
     let data: LeagueRivals
     let onManager: (Int) -> Void
 
@@ -137,7 +163,7 @@ struct LeagueRivalsSection: View {
         VStack(alignment: .leading, spacing: ToolkitSpace.lg) {
             LeagueCard(title: "Closest to you") {
                 if data.rivals.isEmpty {
-                    Text("Connect your FPL team to see who's closest to you.").font(.subheadline).foregroundStyle(ToolkitColor.secondaryText)
+                    Text(LeagueNotice.rivals(connected: appModel.entryId != nil)).font(.subheadline).foregroundStyle(ToolkitColor.secondaryText)
                 }
                 ForEach(data.rivals) { rival in
                     Button { onManager(rival.entryId) } label: {
@@ -246,6 +272,7 @@ struct LeaguePlayersSection: View {
 
 /// The website's Leverage tab: which players move you against this league, and by how much.
 struct LeagueLeverageSection: View {
+    @Environment(AppModel.self) private var appModel
     let data: LeaguePlayers
     @State private var kind: LeagueSwing.Kind = .projected
 
@@ -270,9 +297,7 @@ struct LeagueLeverageSection: View {
                 rows("Hurting you", swing.rows.filter { $0.swing < 0 }, swing)
             } else {
                 // nil means the server doesn't work leverage out yet: connecting a team wouldn't help.
-                Text(data.swings == nil
-                     ? "Leverage isn't available right now. Please try again later."
-                     : "Leverage needs your squad and a gameweek's points. Connect your FPL team, or compare with a plan from the menu at the top.")
+                Text(LeagueNotice.leverage(served: data.swings != nil, connected: appModel.entryId != nil))
                     .font(.subheadline)
                     .foregroundStyle(ToolkitColor.secondaryText)
                     .fixedSize(horizontal: false, vertical: true)
