@@ -29,6 +29,8 @@ struct Odds: Decodable, Sendable {
         let cleanSheet: CleanSheet
         let previous: Chances?
         let providerUpdatedAt: Date?
+        /// The likeliest scorers, best first; nil from older servers.
+        var topScorerIds: [Int]? = nil
         var id: Int { fixtureId }
     }
     struct Player: Decodable, Sendable, Hashable {
@@ -47,6 +49,8 @@ struct Odds: Decodable, Sendable {
     let previousFetchedAt: Date?
     let fixtures: [Fixture]
     let players: [String: Player]
+    /// Names for `topScorerIds`; nil from older servers.
+    var playerSummaries: [String: PlayerSummary]? = nil
     let unmatched: Int
 
     func player(_ id: Int) -> Player? { players[String(id)] }
@@ -86,7 +90,14 @@ struct OddsChance: Hashable, Sendable {
     }
 
     /// "↑4" or "↓3" when the chance moved by at least 2 points since the last refresh.
-    var movement: String? {
+    var movement: String? { Self.movement(from: previous, to: value) }
+
+    /// "up 4 points" for "↑4".
+    nonisolated static func spokenMovement(_ move: String) -> String {
+        "\(move.hasPrefix("↑") ? "up" : "down") \(move.dropFirst()) points"
+    }
+
+    nonisolated static func movement(from previous: Double?, to value: Double) -> String? {
         guard let previous else { return nil }
         let points = Int(((value - previous) * 100).rounded())
         guard abs(points) >= 2 else { return nil }
@@ -104,7 +115,7 @@ struct OddsChance: Hashable, Sendable {
     }
 
     var spoken: String {
-        let move = movement.map { $0.hasPrefix("↑") ? ", up \($0.dropFirst()) points" : ", down \($0.dropFirst()) points" } ?? ""
+        let move = movement.map { ", " + Self.spokenMovement($0) } ?? ""
         switch kind {
         case .cleanSheet: return "Betting-market estimate: \(Self.percent(value)) chance of a clean sheet\(move)"
         case .scorer:

@@ -1,0 +1,77 @@
+{
+  "data": {
+    "gameweek": 18,
+    "subject": { "draftId": "6d6f0a5e-0f0e-4a0e-9a52-1c1b3f1f0a11", "draftName": "Main plan", "gameweek": 18 },
+    "review": {
+      "id": "0b7e1c52-52a4-4d0f-8a53-0a4a3f6d9c01",
+      "draftId": "6d6f0a5e-0f0e-4a0e-9a52-1c1b3f1f0a11",
+      "draftName": "Main plan",
+      "season": "2026/27",
+      "gameweek": 18,
+      "status": "complete",
+      "createdAt": "2026-12-28T19:04:11.52+00:00",
+      "findings": {
+        "rulesVersion": "2026-10-05.1",
+        "squad": [
+          { "player": { "id": 1, "name": "Alpha", "team_id": 1, "price": 9.5 }, "pick": { "player_id": 1 }, "sell": 9.4 },
+          { "player": { "id": 2, "name": "Bravo", "team_id": 2, "price": 7.0 }, "pick": { "player_id": 2 }, "sell": 7.0 }
+        ],
+        "outlook": { "expectedBest": 58.3, "expectedCurrent": 55.1, "blanks": [], "doubles": [] },
+        "lineup": {
+          "complete": true, "currentXi": [2], "bestXi": [1, 2], "bestFormation": "3-4-3", "currentMean": 50.2, "bestMean": 51.6,
+          "gain": 1.4, "ins": [1], "outs": [2], "benchOrder": [2], "currentBenchOrder": [1], "benchOrderDiffers": true
+        },
+        "captaincy": {
+          "ranking": [{ "id": 1, "mean": 7.2, "p_haul": 0.24, "fixtures": 1 }, { "id": 2, "mean": 5.4, "p_haul": null, "fixtures": 1 }],
+          "currentCaptain": 2, "currentVice": 1, "recommendedCaptain": 1, "recommendedVice": 2, "gapToCurrent": 1.8
+        },
+        "transfers": {
+          "freeTransfers": 1, "hitPoints": 4,
+          "options": [{ "out": 2, "in": 3, "gainHorizon": 6.1, "gainGw": 1.2, "priceDelta": 0.5, "bankAfter": 0.3, "hitIfPaid": 4, "worthwhile": true }],
+          "candidatesEvaluated": 214, "searchNote": "One move at a time."
+        },
+        "availability": [{ "player_id": 2, "starter": true, "status": "d", "chance": 75, "news": "Knock", "x_mins": 61.5, "p_start": 0.7, "tone": "warn" }],
+        "claims": [],
+        "limitations": ["Free transfers come from the plan."]
+      },
+      "narration": {
+        "headline": "Move the armband to Alpha", "summary": "A small set of changes.", "captaincy": "Alpha leads.", "lineup": "Start Alpha.",
+        "transfers": "One move stands out.", "hold_case": "Holding keeps two transfers.", "watch": ["Bravo's knock"], "caveats": ["Team news is a day old."]
+      },
+      "model": "test", "unverifiedNumbers": [], "error": null
+    },
+    "state": { "label": "New relevant information", "tone": "warn" },
+    "changes": [{ "kind": "news", "detail": "Team news about Bravo since the review." }],
+    "followUps": [
+      { "id": "f1", "reviewId": "0b7e1c52-52a4-4d0f-8a53-0a4a3f6d9c01", "question": "Why Alpha?", "answer": { "answer": "The higher forecast.", "needs_new_analysis": false, "caveats": [] }, "status": "complete", "unverifiedNumbers": [], "error": null, "createdAt": "2026-12-28T19:10:00Z" },
+      { "id": "f2", "reviewId": "0b7e1c52-52a4-4d0f-8a53-0a4a3f6d9c01", "question": "And Bravo?", "answer": null, "status": "failed", "unverifiedNumbers": [], "error": "failed", "createdAt": "2026-12-28T19:11:00Z" }
+    ],
+    "followUpLimit": 3,
+    "suggestedQuestions": ["Why Alpha over Bravo for captain?"],
+    "recap": null,
+    "recapLines": [],
+    "allowance": { "used": 1, "limit": 1, "gameweek": 18, "tier": "free" },
+    "askAllowance": { "used": 1, "limit": 3, "gameweek": 18, "tier": "free" },
+    "asks": [
+      {
+        "id": "a1", "gameweek": 18, "draftName": "Main plan", "question": "Who could replace Bravo?", "preset": null,
+        "task": { "op": "transfer_search" },
+        "taskText": "Searched replacements for 1 squad player.",
+        "results": { "free_transfers": 1, "hit_points": 4, "options": [{ "out": 2, "out_name": "Bravo", "in": 3, "in_name": "Charlie", "gain_horizon": 6.1, "gain_gw": 1.2, "price_delta": 0.5, "bank_after": 0.3 }], "held": [], "evaluated": 214, "note": "One move at a time." },
+        "answer": { "answer": "Charlie is the closest.", "caveats": [] }, "status": "complete", "unverifiedNumbers": [], "error": null, "createdAt": "2026-12-28T20:00:00Z"
+      },
+      {
+        "id": "a2", "gameweek": 18, "draftName": "Main plan", "question": "Best under £6m?", "preset": "under",
+        "task": { "op": "player_query" },
+        "taskText": "Ranked players (any position, £6.0m or under) by horizon points.",
+        "results": { "rows": [{ "id": 4, "name": "Delta", "team": "AAA", "position": 3, "price": 5.5, "status": "a", "chance": null, "gw_mean": 4.1, "horizon_mean": 22.4, "horizon_weeks": 5, "p_haul": 0.1, "p_start": 0.9, "x_mins": 82, "fixtures": ["vs BBB"], "in_squad": false }], "evaluated": 300, "sorted_by": "horizon", "note": "" },
+        "answer": { "answer": "Delta.", "caveats": ["Minutes are uncertain."] }, "status": "complete", "unverifiedNumbers": [], "error": null, "createdAt": "2026-12-28T20:05:00Z"
+      }
+    ],
+    "presets": [{ "key": "captain", "label": "Captain options", "question": "Who should I captain this week, and how close is it?" }],
+    "players": {
+      "3": { "id": 3, "webName": "Charlie", "photo": null, "clubId": 3, "position": "MID", "price": 7.5, "availability": { "code": "a", "level": "ok", "chanceNext": null, "news": null }, "selectedByPct": 4.2, "nextFixture": null }
+    }
+  },
+  "meta": { "apiVersion": "1", "generatedAt": "2026-12-29T17:00:00.000Z", "freshness": [] }
+}

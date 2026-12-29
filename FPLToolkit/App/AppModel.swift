@@ -211,6 +211,7 @@ final class AppModel {
         leagues.reset()
         rivals.reset()
         MatchdayWatch.forget()
+        UserDefaults.standard.removeObject(forKey: ReviewConsent.key)
         disconnect()
     }
 

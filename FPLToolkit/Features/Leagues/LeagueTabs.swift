@@ -32,6 +32,9 @@ private struct LeagueRow: View {
     var detail: String?
     var chips: [RowChip] = []
     var value: String?
+    /// At the accessibility sizes the value goes under the title, for rows where the two are too
+    /// long to share a line.
+    var valueBelow = false
 
     var body: some View {
         Group {
@@ -45,11 +48,14 @@ private struct LeagueRow: View {
                         }
                         titleLine
                         Spacer(minLength: ToolkitSpace.sm)
-                        valueText
-                            .fixedSize()
+                        if !stacksValue {
+                            valueText
+                                .fixedSize()
+                        }
                     }
+                    if stacksValue { valueText.padding(.leading, detailInset) }
                     detailsBlock
-                        .padding(.leading, player == nil ? 0 : (28 * min(photoUnit, 1.5)).rounded() + ToolkitSpace.sm)
+                        .padding(.leading, detailInset)
                         .multilineTextAlignment(.leading)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -70,6 +76,13 @@ private struct LeagueRow: View {
             }
         }
         .accessibilityElement(children: .combine)
+    }
+
+    private var stacksValue: Bool { valueBelow && typeSize.isAccessibilitySize }
+
+    /// Lines the details up under the name.
+    private var detailInset: CGFloat {
+        player == nil ? 0 : (28 * min(photoUnit, 1.5)).rounded() + ToolkitSpace.sm
     }
 
     private var titleLine: some View {
@@ -226,6 +239,96 @@ struct LeaguePlayersSection: View {
                 }
             }
         }
+    }
+}
+
+// MARK: - Leverage
+
+/// The website's Leverage tab: which players move you against this league, and by how much.
+struct LeagueLeverageSection: View {
+    let data: LeaguePlayers
+    @State private var kind: LeagueSwing.Kind = .projected
+
+    private var swings: [LeagueSwing] { (data.swings ?? []).filter { $0.kind != .unknown } }
+    private var swing: LeagueSwing? { swings.first { $0.kind == kind } ?? swings.first }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: ToolkitSpace.lg) {
+            Text("Leverage is how much more, or less, of a player you have than the league's average manager, counting the captain twice. A player everyone starts cancels out.")
+                .font(.subheadline)
+                .foregroundStyle(ToolkitColor.secondaryText)
+                .fixedSize(horizontal: false, vertical: true)
+            if swings.count > 1 {
+                Picker("Gameweek", selection: Binding(get: { swing?.kind ?? kind }, set: { kind = $0 })) {
+                    ForEach(swings) { Text(Self.pickerLabel($0)).tag($0.kind) }
+                }
+                .pickerStyle(.segmented)
+            }
+            if let swing {
+                summary(swing)
+                rows("Helping you", swing.rows.filter { $0.swing > 0 }, swing)
+                rows("Hurting you", swing.rows.filter { $0.swing < 0 }, swing)
+            } else {
+                // nil means the server doesn't work leverage out yet: connecting a team wouldn't help.
+                Text(data.swings == nil
+                     ? "Leverage isn't available right now. Please try again later."
+                     : "Leverage needs your squad and a gameweek's points. Connect your FPL team, or compare with a plan from the menu at the top.")
+                    .font(.subheadline)
+                    .foregroundStyle(ToolkitColor.secondaryText)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            ForEach(data.bands ?? []) { band in
+                LeagueCard(title: "Your \(band.label.lowercased()) players · \(Self.bandRange(band))") {
+                    ForEach(band.players, id: \.playerId) { p in
+                        LeagueRow(title: data.name(p.playerId), player: data.player(p.playerId), value: pct(p.leagueOwnPct))
+                    }
+                }
+            }
+        }
+    }
+
+    private func summary(_ swing: LeagueSwing) -> some View {
+        LeagueCard(title: swing.kind == .actual ? "Gameweek \(swing.gameweek), as scored" : "Gameweek \(swing.gameweek), projected") {
+            LeagueRow(title: "You against the league average",
+                      detail: swing.kind == .actual ? "With automatic substitutions, before transfer hits" : "If nobody changes their team",
+                      value: "\(Self.signed(swing.total)) pts", valueBelow: true)
+            LeagueRow(title: "\(swing.shared.count) player\(swing.shared.count == 1 ? "" : "s") cancel out",
+                      detail: "Worth about \(Self.plain(swing.shared.points)) points to everyone")
+        }
+    }
+
+    @ViewBuilder
+    private func rows(_ title: String, _ rows: [LeagueSwing.Row], _ swing: LeagueSwing) -> some View {
+        if !rows.isEmpty {
+            LeagueCard(title: title) {
+                ForEach(rows) { r in
+                    LeagueRow(title: data.name(r.playerId), player: data.player(r.playerId),
+                              chips: [RowChip(text: "Leverage \(Self.signed(r.leverage, digits: 2))"),
+                                      RowChip(text: "\(Self.plain(r.points)) pt\(r.points == 1 ? "" : "s")\(swing.kind == .actual ? "" : " projected")")],
+                              value: Self.signed(r.swing), valueBelow: true)
+                }
+            }
+        }
+    }
+
+    nonisolated static func pickerLabel(_ swing: LeagueSwing) -> String {
+        "GW\(swing.gameweek) \(swing.kind == .actual ? "actual" : "projected")"
+    }
+
+    nonisolated static func bandRange(_ band: LeagueBand) -> String {
+        band.minPct > 0 ? "held by \(Int(band.minPct))%+" : "held by the fewest"
+    }
+
+    /// "+3.2", "−1.0" or "0.0".
+    nonisolated static func signed(_ value: Double, digits: Int = 1) -> String {
+        let text = String(format: "%.\(digits)f", abs(value))
+        guard Double(text) != 0 else { return text }
+        return (value > 0 ? "+" : "−") + text
+    }
+
+    /// Whole points without a decimal: "6", "4.3".
+    nonisolated static func plain(_ value: Double) -> String {
+        value == value.rounded() ? String(Int(value)) : String(format: "%.1f", value)
     }
 }
 

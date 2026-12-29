@@ -593,7 +593,7 @@ enum TeamText {
     static func oddsMessage(_ odds: Odds?) -> String {
         var text = "Chances from bookmakers' odds, with their margin removed: a clean sheet for goalkeepers and defenders, and scoring for midfielders and forwards. A dash means there's no market for that player, not a 0% chance."
         if let odds, let fetched = odds.fetchedAt { text += " GW\(odds.gameweek) odds, checked \(Format.ago(fetched))." }
-        if odds?.available != true { text += " Odds for the next gameweek arrive 48 hours before its deadline." }
+        if odds?.available != true { text += " There are no odds for the next gameweek right now." }
         return text
     }
 

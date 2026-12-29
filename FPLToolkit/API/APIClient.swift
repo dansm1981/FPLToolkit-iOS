@@ -38,6 +38,7 @@ struct APIClient: Sendable {
         query: [URLQueryItem] = [],
         body: (any Encodable & Sendable)? = nil,
         authorization: String? = nil,
+        timeout: TimeInterval = 15,
         as type: T.Type,
         bypassCache: Bool = false
     ) async throws -> Fetched<T> {
@@ -52,7 +53,7 @@ struct APIClient: Sendable {
         request.httpMethod = method
         request.setValue("application/json", forHTTPHeaderField: "Accept")
         request.setValue(Self.userAgent, forHTTPHeaderField: "User-Agent")
-        request.timeoutInterval = 15
+        request.timeoutInterval = timeout
         if bypassCache || authorization != nil { request.cachePolicy = .reloadIgnoringLocalCacheData }
         if let authorization { request.setValue(authorization, forHTTPHeaderField: "Authorization") }
         if let body {

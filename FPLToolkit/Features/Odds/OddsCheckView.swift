@@ -17,13 +17,21 @@ struct OddsCheckView: View {
                     .font(.headline)
                     .foregroundStyle(ToolkitColor.primaryText)
                 if !odds.available {
-                    Text("Odds for GW\(odds.gameweek) arrive 48 hours before the deadline, then refresh every 6 hours.")
+                    Text("There are no match odds for GW\(odds.gameweek) right now.")
                         .foregroundStyle(ToolkitColor.secondaryText)
                         .fixedSize(horizontal: false, vertical: true)
                 } else {
                     section("Captain options", rows: captains, empty: "No scorer odds for your midfielders and forwards yet.")
                     section("Your defence", rows: defence, empty: "No clean-sheet odds for your defence yet.")
                     section("Your bench", rows: bench, empty: "No odds for your bench yet.")
+                    CardGroup {
+                        NavigationLink {
+                            MatchOddsView()
+                        } label: {
+                            LinkRowLabel(title: "Every match", detail: "Win, draw and clean-sheet chances", systemImage: "percent")
+                        }
+                        .buttonStyle(.plain)
+                    }
                     footnote
                 }
             }
