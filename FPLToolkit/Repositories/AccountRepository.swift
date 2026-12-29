@@ -59,7 +59,9 @@ final class AccountStore {
 
     /// Asks the server at launch and on coming back: the account may have been deleted on the website.
     func load() async {
-        guard let latest = try? await repository.current() else { return }
+        // Not `try?`: that makes "signed out" (nil) look the same as no answer.
+        let latest: Account.Details?
+        do { latest = try await repository.current() } catch { return }
         let wasSignedIn = isSignedIn
         details = latest
         if wasSignedIn && latest == nil { await onChange(false) }

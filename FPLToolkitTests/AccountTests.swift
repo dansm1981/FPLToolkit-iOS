@@ -80,6 +80,25 @@ struct AccountTests {
         #expect(config.signIn != nil && config.signIn?.google == nil)
     }
 
+    /// Deleted on the website: the app notices on its next check. No answer changes nothing.
+    @MainActor @Test(arguments: [("account.test", false), ("account-down.test", true)])
+    func accountGoneElsewhere(host: String, staysSignedIn: Bool) async throws {
+        let config = URLSessionConfiguration.ephemeral
+        config.protocolClasses = [AccountStub.self]
+        let client = APIClient(baseURL: try #require(URL(string: "https://\(host)/")), session: URLSession(configuration: config))
+        let credentials = DeviceCredentialsStore(service: "uk.co.fpltoolkit.tests.\(host)")
+        defer { credentials.delete() }
+        var changes: [Bool] = []
+        let store = AccountStore(repository: AccountRepository(
+            session: DeviceSession(client: client, store: credentials, defaults: UserDefaults(suiteName: host)!))) { changes.append($0) }
+
+        _ = try await store.signIn(.password(email: "a@b.co", password: "p"), connecting: nil)
+        #expect(store.isSignedIn)
+        await store.load()
+        #expect(store.isSignedIn == staysSignedIn)
+        #expect(changes == (staysSignedIn ? [] : [false]))
+    }
+
     private func object(_ body: some Encodable) throws -> [String: Any] {
         try #require(try JSONSerialization.jsonObject(with: JSONEncoder().encode(body)) as? [String: Any])
     }
@@ -93,3 +112,24 @@ struct AccountTests {
 }
 
 private final class AccountBundleToken {}
+
+/// Registers a device, signs in, then says nobody is signed in (or, on "account-down.test", fails).
+private final class AccountStub: URLProtocol {
+    override class func canInit(with request: URLRequest) -> Bool { true }
+    override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
+    override func startLoading() {
+        let name: String? = switch (request.httpMethod, request.url?.path) {
+        case ("POST", "/devices"): "device-register"
+        case ("POST", "/account/sign-in"): "account-signed-in"
+        case ("GET", "/account") where request.url?.host == "account.test": "account-signed-out"
+        default: nil
+        }
+        let body = name.flatMap { Bundle(for: AccountBundleToken.self).url(forResource: $0, withExtension: "json") }
+            .flatMap { try? Data(contentsOf: $0) }
+        let response = HTTPURLResponse(url: request.url!, statusCode: body == nil ? 503 : 200, httpVersion: nil, headerFields: nil)!
+        client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
+        client?.urlProtocol(self, didLoad: body ?? Data())
+        client?.urlProtocolDidFinishLoading(self)
+    }
+    override func stopLoading() {}
+}

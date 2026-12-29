@@ -7,6 +7,7 @@ struct SignInView: View {
     @Environment(AppModel.self) private var appModel
     @Environment(\.dismiss) private var dismiss
     @Environment(\.webAuthenticationSession) private var webSession
+    @Environment(\.colorScheme) private var colorScheme
     /// Signed in, and any choice of team made. Runs after the sheet has closed.
     var onSignedIn: () -> Void = {}
 
@@ -124,7 +125,9 @@ struct SignInView: View {
                 } onCompletion: { result in
                     Task { await finishApple(result) }
                 }
-                .signInWithAppleButtonStyle(.white)
+                // White disappears into the light screen. The button keeps its first style, hence the id.
+                .signInWithAppleButtonStyle(colorScheme == .dark ? .white : .black)
+                .id(colorScheme)
                 .frame(height: 52)
                 .clipShape(RoundedRectangle(cornerRadius: ToolkitRadius.button))
             }
@@ -136,9 +139,13 @@ struct SignInView: View {
                 .buttonStyle(ToolkitSecondaryButtonStyle())
         }
         if let privacy = appModel.webURL("app/privacy") {
-            Link("How we use your details", destination: privacy)
-                .font(.footnote)
-                .frame(minHeight: 44)
+            Link(destination: privacy) {
+                Text("How we use your details")
+                    .font(.footnote)
+                    .multilineTextAlignment(.leading)
+                    .frame(minHeight: 44)
+                    .contentShape(Rectangle())
+            }
         }
     }
 

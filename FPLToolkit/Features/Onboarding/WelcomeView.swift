@@ -11,6 +11,8 @@ struct OnboardingFlow: View {
 /// S01. The brand promise, the first action and the unofficial disclosure.
 struct WelcomeView: View {
     @Environment(AppModel.self) private var appModel
+    /// Grows with the text, so the icons never run into it.
+    @ScaledMetric(relativeTo: .body) private var iconWidth: CGFloat = 24
 
     var body: some View {
         // The buttons and the disclosure sit at the foot of the screen while everything fits, and
@@ -101,7 +103,7 @@ struct WelcomeView: View {
         } icon: {
             Image(systemName: symbol)
                 .foregroundStyle(ToolkitColor.link)
-                .frame(width: 24)
+                .frame(width: iconWidth)
         }
     }
 }
