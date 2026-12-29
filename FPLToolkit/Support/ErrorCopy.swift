@@ -48,6 +48,8 @@ struct ErrorCopy: Equatable {
             self.init(title: "You've reached the league limit", message: message, canRetry: false)
         case .server(.signInRequired, let message, _):
             self.init(title: "Sign in to play", message: message, canRetry: false)
+        case .server(.signInFailed, let message, _):
+            self.init(title: "That didn't work", message: message, canRetry: false)
         case .server(.gameRefused, let message, _):
             self.init(title: "That didn't go through", message: message, canRetry: false)
         case .server(.handConflict, let message, _):
@@ -66,6 +68,15 @@ struct ErrorCopy: Equatable {
             self.init(title: "Something went wrong",
                       message: "We couldn't read the response. Try again, and update the app if this keeps happening.",
                       canRetry: true)
+        }
+    }
+
+    /// The account screens: the server's own words, which for these name sign-in and not FPL.
+    init(signingIn error: APIError) {
+        if case .server(_, let message, let retryable) = error {
+            self.init(title: "That didn't work", message: message, canRetry: retryable)
+        } else {
+            self.init(error)
         }
     }
 

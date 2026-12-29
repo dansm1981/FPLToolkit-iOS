@@ -15,6 +15,7 @@ struct FPLToolkitApp: App {
                     await appModel.refreshBootstrap()
                     await appModel.push.refresh()
                     await appModel.syncDevice()
+                    await appModel.loadAccount()
                     await appModel.mergeStarLists()
                     MatchdayActivity.resume(session: appModel.deviceSession)
                 }
@@ -24,11 +25,15 @@ struct FPLToolkitApp: App {
                             await appModel.refreshBootstrap()
                             await appModel.push.refresh()
                             await appModel.syncDevice()
+                            await appModel.loadAccount()
                         }
                     }
                 }
                 .onOpenURL { url in
-                    if let link = DeepLink(url: url) { appModel.router.open(link) }
+                    guard let link = DeepLink(url: url) else { return }
+                    // Signed in already, or no way to: the link has nothing to open.
+                    if link == .account, appModel.account.isSignedIn || appModel.signInOptions == nil { return }
+                    appModel.router.open(link)
                 }
         }
     }
@@ -38,6 +43,7 @@ struct RootView: View {
     @Environment(AppModel.self) private var appModel
 
     var body: some View {
+        @Bindable var router = appModel.router
         Group {
             if appModel.updateRequired {
                 UpdateRequiredView()
@@ -47,6 +53,8 @@ struct RootView: View {
                 OnboardingFlow()
             }
         }
+        // Back from the email that confirms a new account.
+        .sheet(isPresented: $router.showingSignIn) { SignInView() }
         .animation(.default, value: appModel.entryId)
         .animation(.default, value: appModel.exploring)
     }

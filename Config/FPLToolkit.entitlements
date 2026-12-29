@@ -6,5 +6,10 @@
 	     TestFlight and the App Store are re-signed with "production". -->
 	<key>aps-environment</key>
 	<string>development</string>
+	<!-- Signing in to an FPL Toolkit account with an Apple ID. -->
+	<key>com.apple.developer.applesignin</key>
+	<array>
+		<string>Default</string>
+	</array>
 </dict>
 </plist>

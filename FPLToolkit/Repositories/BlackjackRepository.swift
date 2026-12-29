@@ -1,12 +1,6 @@
 import Foundation
 import Observation
 
-/// Signing in to an FPL Toolkit account from the app. Blackjack leagues belong to that account, so
-/// the game stays hidden until the app's shared sign-in is built and sets this to true.
-enum AccountSignIn {
-    static let isAvailable = false
-}
-
 /// Football Blackjack (docs/mobile-blackjack-api.md in happy-backend-pal). Needs a connection:
 /// hands and deadlines are never shown from a saved copy.
 struct BlackjackRepository: Sendable {

@@ -12,6 +12,8 @@ struct SettingsView: View {
     @State private var confirmingReset = false
     @State private var resetError: ErrorCopy?
     @State private var resetting = false
+    @State private var signingIn = false
+    @State private var accountDeleted: String?
 
     var body: some View {
         NavigationStack {
@@ -39,6 +41,8 @@ struct SettingsView: View {
                     }
                 }
                 .listRowBackground(ToolkitColor.surface)
+
+                AccountSection(signingIn: $signingIn) { accountDeleted = $0 }
 
                 if appModel.anyPushFeature {
                     Section {
@@ -78,7 +82,9 @@ struct SettingsView: View {
                     .disabled(resetting)
                 } footer: {
                     Text(resetError.map { "Couldn't reset: \($0.message)" }
-                         ?? "Deletes this device's shortlist, drafts, leagues and settings from our server, and everything saved on this phone.")
+                         ?? (appModel.account.isSignedIn
+                             ? "Signs you out, then deletes this device's watch list, leagues and settings from our server, and everything saved on this phone. Your account and its plans stay."
+                             : "Deletes this device's shortlist, drafts, leagues and settings from our server, and everything saved on this phone."))
                 }
                 .listRowBackground(ToolkitColor.surface)
 
@@ -136,7 +142,15 @@ struct SettingsView: View {
                     }
                 }
             } message: {
-                Text("This removes your team, your shortlist, your drafts, your leagues and your settings. It can't be undone.")
+                Text(appModel.account.isSignedIn
+                     ? "This signs you out and removes your team, your watch list, your leagues and your settings from this iPhone. Your account stays. It can't be undone."
+                     : "This removes your team, your shortlist, your drafts, your leagues and your settings. It can't be undone.")
+            }
+            .sheet(isPresented: $signingIn) { SignInView() }
+            .alert("Account deleted", isPresented: .init(get: { accountDeleted != nil }, set: { if !$0 { accountDeleted = nil } })) {
+                Button("OK") {}
+            } message: {
+                Text(accountDeleted ?? "")
             }
         }
     }

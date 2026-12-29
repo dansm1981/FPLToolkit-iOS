@@ -1,0 +1,18 @@
+{
+  "data": {
+    "account": {
+      "email": "sam@example.com",
+      "label": "sam@example.com",
+      "methods": [
+        "Google"
+      ],
+      "entryId": null,
+      "deleteWarning": "This deletes your account, drafts, shortlist, tracked players and team reviews, on the website and in the app. In your leagues, past results stay without your name. It can’t be undone."
+    }
+  },
+  "meta": {
+    "apiVersion": "1",
+    "generatedAt": "2026-12-29T17:52:50.483Z",
+    "freshness": []
+  }
+}

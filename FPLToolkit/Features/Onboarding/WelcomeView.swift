@@ -71,6 +71,18 @@ struct WelcomeView: View {
             Button("Explore without a team") { appModel.startExploring() }
                 .buttonStyle(ToolkitSecondaryButtonStyle())
 
+            // An account that knows your team skips the Team ID.
+            if appModel.signInOptions != nil, !appModel.account.isSignedIn {
+                Button { appModel.router.showingSignIn = true } label: {
+                    Text("Already have an account? Sign in")
+                        .font(.callout)
+                        .foregroundStyle(ToolkitColor.link)
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+            }
+
             Text(appModel.disclosure)
                 .font(.footnote)
                 .foregroundStyle(ToolkitColor.secondaryText)

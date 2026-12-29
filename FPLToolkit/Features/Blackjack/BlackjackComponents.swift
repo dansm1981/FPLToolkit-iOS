@@ -7,28 +7,36 @@ struct BlackjackFailureView: View {
 
     var body: some View {
         if error.code == .signInRequired {
-            BlackjackSignInCard()
+            BlackjackSignInCard(onSignedIn: retry)
         } else {
             ResearchErrorView(copy: ErrorCopy(error), retry: retry)
         }
     }
 }
 
-/// Shown where an account is needed. The app's shared sign-in opens from here once it exists;
-/// until then `AccountSignIn.isAvailable` keeps this screen out of the released app.
+/// Shown where an account is needed, with the way to one.
 struct BlackjackSignInCard: View {
+    @Environment(AppModel.self) private var appModel
+    let onSignedIn: () -> Void
+    @State private var signingIn = false
+
     var body: some View {
         ToolkitCard {
             VStack(alignment: .leading, spacing: ToolkitSpace.sm) {
                 Text("Your leagues need an account")
                     .font(.headline)
                     .foregroundStyle(ToolkitColor.primaryText)
-                Text("Football Blackjack uses your FPL Toolkit account, so your hands are the same here and on the website. Signing in from the app isn't ready yet.")
+                Text("Football Blackjack uses your FPL Toolkit account, so your hands are the same here and on the website.")
                     .font(.subheadline)
                     .foregroundStyle(ToolkitColor.secondaryText)
                     .fixedSize(horizontal: false, vertical: true)
+                if appModel.signInOptions != nil {
+                    Button("Sign in") { signingIn = true }
+                        .buttonStyle(ToolkitPrimaryButtonStyle())
+                }
             }
         }
+        .sheet(isPresented: $signingIn) { SignInView(onSignedIn: onSignedIn) }
     }
 }
 

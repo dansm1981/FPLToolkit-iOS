@@ -46,6 +46,8 @@ enum APIErrorCode: String, FallbackDecodable {
     case tooManyLeagues = "too_many_leagues"
     /// Needs an FPL Toolkit account. Not `unauthorized`, which is about the device.
     case signInRequired = "sign_in_required"
+    /// Signing in: wrong details; the message says what to do.
+    case signInFailed = "sign_in_failed"
     /// Blackjack: a rule refused it; the message says why.
     case gameRefused = "game_refused"
     /// Blackjack: the hand was changed somewhere else.
@@ -121,6 +123,13 @@ struct Bootstrap: Decodable, Sendable {
         let features: Features
         /// API abilities the server offers (happy-backend-pal#43); nil from older servers.
         let capabilities: [String]?
+        /// How to sign in to an account; nil until the server opens it, and from older servers.
+        var signIn: SignIn?
+
+        struct SignIn: Decodable, Sendable {
+            struct Google: Decodable, Sendable { let clientId: String }
+            let google: Google?
+        }
     }
 
     let season: String

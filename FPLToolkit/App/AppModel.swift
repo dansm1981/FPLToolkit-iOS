@@ -40,12 +40,21 @@ final class AppModel {
     let rivals: RivalsStore
     /// Football Blackjack leagues (Research → Games).
     let blackjack: BlackjackStore
+    /// The FPL Toolkit account this iPhone is signed in to, if any.
+    @ObservationIgnored private(set) lazy var account: AccountStore = AccountStore(
+        repository: AccountRepository(session: deviceSession)
+    ) { [weak self] signedIn in
+        await self?.accountChanged(signedIn: signedIn)
+    }
+    /// Goes up when plans and shortlist become someone else's: signed in or out.
+    private(set) var accountVersion = 0
 
     private let cache: ResponseCache
     private let defaults: UserDefaults
     private enum Keys {
         static let entryId = "entryId"
         static let exploring = "exploring"
+        static let usedAccount = "usedAccount"
     }
 
     init(client: APIClient = .configured, cache: ResponseCache = .shared, defaults: UserDefaults = .standard) {
@@ -93,10 +102,22 @@ final class AppModel {
     /// Football Blackjack shows once the server opens it to everyone and the app can sign in.
     var showsBlackjack: Bool {
         #if DEBUG
-        // `-forceBlackjack YES` shows it before then; without an account, only the example opens.
+        // `-forceBlackjack YES` shows it before then; signed out, only the example opens.
         if UserDefaults.standard.bool(forKey: "forceBlackjack") { return true }
         #endif
-        return AccountSignIn.isAvailable && bootstrap?.value.config.features.blackjack == true
+        // Its leagues belong to an account, so there has to be a way to have one.
+        return (signInOptions != nil || account.isSignedIn) && bootstrap?.value.config.features.blackjack == true
+    }
+
+    /// How to sign in, once the server opens it; nil hides every way in.
+    var signInOptions: Bootstrap.Config.SignIn? {
+        #if DEBUG
+        // `-forceSignIn YES` shows the screens before then; the server still refuses.
+        if UserDefaults.standard.bool(forKey: "forceSignIn"), bootstrap?.value.config.signIn == nil {
+            return .init(google: .init(clientId: "test.apps.googleusercontent.com"))
+        }
+        #endif
+        return bootstrap?.value.config.signIn
     }
 
     var anyPushFeature: Bool {
@@ -141,13 +162,54 @@ final class AppModel {
         Task { await deviceSession.sync(entryId: nil) }
     }
 
+    /// Whether this iPhone is signed in, asked only once sign-in exists or has been used here.
+    func loadAccount() async {
+        guard bootstrap?.value.config.signIn != nil || defaults.bool(forKey: Keys.usedAccount) else { return }
+        await account.load()
+        if account.isSignedIn { defaults.set(true, forKey: Keys.usedAccount) }
+    }
+
+    /// Changes to another team without going back to the start (the account's team, after signing in).
+    func follow(entryId: Int) {
+        guard entryId != self.entryId else { return }
+        cache.removeAll()
+        RecentResponses.shared.removeAll()
+        rivals.reset()
+        connect(entryId: entryId)
+    }
+
+    /// Plans, shortlist and Blackjack leagues are now the account's (or, signed out, this iPhone's
+    /// again). The watch list, mini-leagues and alerts belong to the iPhone and stay.
+    private func accountChanged(signedIn: Bool) async {
+        shortlist.reset()
+        defaults.set(signedIn, forKey: Keys.usedAccount)
+        if signedIn {
+            // An invite opened before signing in is what they signed in for: keep it.
+            await blackjack.load()
+        } else {
+            blackjack.reset()
+            LastDraft.forget()
+        }
+        cache.removeAll()
+        accountVersion += 1
+        if signedIn {
+            // Its shortlist joins this iPhone's stars, as on any other launch.
+            starListsMerged = false
+            await mergeStarLists()
+        }
+    }
+
     /// "Reset app data": deletes this device on the server (watch list included), then everything local.
     func resetAppData() async throws {
         try await deviceSession.reset()
+        // Signed out with the device. Quietly: a screen reloading now would register a new one.
+        account.clear()
+        defaults.removeObject(forKey: Keys.usedAccount)
+        LastDraft.forget()
         shortlist.reset()
+        blackjack.reset()
         leagues.reset()
         rivals.reset()
-        blackjack.reset()
         MatchdayWatch.forget()
         disconnect()
     }
@@ -226,6 +288,11 @@ final class AppModel {
         if let loaded = try? await bootstrapRepository.bootstrap.fetch() {
             bootstrap = loaded
         }
+    }
+
+    /// A page on our website.
+    func webURL(_ path: String) -> URL? {
+        URL(string: bootstrap?.value.config.webBaseUrl ?? "https://www.fpltoolkit.co.uk")?.appending(path: path)
     }
 
     var disclosure: String { bootstrap?.value.config.disclosure ?? Self.fallbackDisclosure }

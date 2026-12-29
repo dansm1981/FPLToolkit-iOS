@@ -339,6 +339,12 @@ enum LastDraft {
         if let name { UserDefaults.standard.set(name, forKey: nameKey) }
     }
 
+    /// After signing out: those drafts are the account's.
+    static func forget() {
+        UserDefaults.standard.removeObject(forKey: idKey)
+        UserDefaults.standard.removeObject(forKey: nameKey)
+    }
+
     /// Called when a draft is deleted, so "+" doesn't point at it.
     static func forget(id: String) {
         guard UserDefaults.standard.string(forKey: idKey) == id else { return }

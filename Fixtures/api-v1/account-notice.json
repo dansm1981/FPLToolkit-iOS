@@ -1,0 +1,10 @@
+{
+  "data": {
+    "notice": "If there’s an account with that email, we’ve sent a link to choose a new password."
+  },
+  "meta": {
+    "apiVersion": "1",
+    "generatedAt": "2026-12-29T17:52:50.482Z",
+    "freshness": []
+  }
+}
