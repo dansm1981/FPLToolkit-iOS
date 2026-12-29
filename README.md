@@ -46,7 +46,7 @@ FPLToolkit/
                   WatchRepository + WatchStore (the device's watch list, shared by Watch and player sheets)
   Design/         ToolkitTheme (colours from Assets.xcassets, spacing, buttons, pills)
   Components/     InsightCard, "What we checked", skeletons, saved-data banner, error state
-  Features/       Onboarding (S01–S03, S24), Today (S05/S06/S23/S27), Team (S07), Player (S08/S09/S29),
+  Features/       Blackjack (Football Blackjack leagues; hidden until the app can sign in), Onboarding (S01–S03, S24), Today (S05/S06/S23/S27), Team (S07), Player (S08/S09/S29),
                   Watch (S10), Settings (disclosure, change team, reset app data)
   Support/        Formatting, Team ID input parsing, error copy, preview fixtures
 FPLToolkitTests/  decoding of every fixture, cache, input parsing, error copy (Swift Testing)
@@ -58,6 +58,7 @@ FPLToolkitTests/  decoding of every fixture, cache, input parsing, error copy (S
   - `-entryId 71191` opens straight on Today for that team;
   - `-apiBaseURL http://127.0.0.1:9/` points at an unreachable host to see the offline states. Debug builds only.
   - `-forcePushFeatures YES` shows the notification screens (alert offer, permission prompt, settings, alert history) before the server switches push types on. Debug builds only.
+  - `-forceBlackjack YES` shows Football Blackjack (Research → Games) before the app can sign in. Without an account only the example league and opening an invite work. Debug builds only.
 - **Deep links:** `fpltoolkit://today`, `team`, `watch`, `watch/alerts`, `player/{id}` (contract §5). Try one in the simulator with `xcrun simctl openurl booted fpltoolkit://player/154`.
 
 ## UI tests and screenshots
@@ -101,6 +102,7 @@ Built and waiting for the paid Apple Developer team (see `docs/mobile/push-launc
 | `device-register.json`, `device-me.json` | `POST /devices` and `PUT /devices/me` (captured 27 Sep; ID and secret scrubbed, device deleted) |
 | `watch-squad.json`, `watch-squad-and-manual.json`, `watch-squad-off.json` | the watch list following the squad; with manual picks (one also in the squad); with the squad switched off (manual watch kept) |
 | `players-search-pal.json` | `GET /players/search?q=pal` (from happy-backend-pal#4, before it was merged) |
+| `blackjack-*.json` | Football Blackjack (happy-backend-pal#126), from its API tests rather than the live site: made-up leagues, players and invite codes. Regenerate with `BJ_FIXTURES=<this folder> npx vitest run src/lib/mobile/blackjack.test.ts` there |
 | `alerts-empty.json`, `error-unauthorized.json` | the alert history before pushes exist; a wrong device secret (401) |
 | `review-status.json` | team review and Ask for one plan; written by hand to the server's shapes, with made-up players |
 

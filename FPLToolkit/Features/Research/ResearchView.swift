@@ -139,6 +139,18 @@ struct ResearchView: View {
                 Text("DEFCON and deep dives")
             }
             .listRowBackground(ToolkitColor.surface)
+
+            if appModel.showsBlackjack {
+                Section {
+                    row("Football Blackjack", systemImage: "suit.spade",
+                        detail: "Pick four players for the season. All four must score, and the highest total up to 21 goals wins.") {
+                        BlackjackHomeView()
+                    }
+                } header: {
+                    Text("Games")
+                }
+                .listRowBackground(ToolkitColor.surface)
+            }
         }
         .listStyle(.insetGrouped)
         .toolkitScreen()
@@ -146,6 +158,10 @@ struct ResearchView: View {
         // In the top bar, as on Today (Dan, 30 Sep).
         .navigationBarTitleDisplayMode(.inline)
         .settingsButton(entryId: entryId)
+        .navigationDestination(isPresented: Binding(
+            get: { appModel.router.showingBlackjack && appModel.showsBlackjack },
+            set: { appModel.router.showingBlackjack = $0 }
+        )) { BlackjackHomeView() }
     }
 
     private func row<Destination: View>(
