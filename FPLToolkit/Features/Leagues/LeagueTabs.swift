@@ -32,6 +32,9 @@ private struct LeagueRow: View {
     var detail: String?
     var chips: [RowChip] = []
     var value: String?
+    /// At the accessibility sizes the value goes under the title, for rows where the two are too
+    /// long to share a line.
+    var valueBelow = false
 
     var body: some View {
         Group {
@@ -45,11 +48,14 @@ private struct LeagueRow: View {
                         }
                         titleLine
                         Spacer(minLength: ToolkitSpace.sm)
-                        valueText
-                            .fixedSize()
+                        if !stacksValue {
+                            valueText
+                                .fixedSize()
+                        }
                     }
+                    if stacksValue { valueText.padding(.leading, detailInset) }
                     detailsBlock
-                        .padding(.leading, player == nil ? 0 : (28 * min(photoUnit, 1.5)).rounded() + ToolkitSpace.sm)
+                        .padding(.leading, detailInset)
                         .multilineTextAlignment(.leading)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -70,6 +76,13 @@ private struct LeagueRow: View {
             }
         }
         .accessibilityElement(children: .combine)
+    }
+
+    private var stacksValue: Bool { valueBelow && typeSize.isAccessibilitySize }
+
+    /// Lines the details up under the name.
+    private var detailInset: CGFloat {
+        player == nil ? 0 : (28 * min(photoUnit, 1.5)).rounded() + ToolkitSpace.sm
     }
 
     private var titleLine: some View {
@@ -275,7 +288,7 @@ struct LeagueLeverageSection: View {
         LeagueCard(title: swing.kind == .actual ? "Gameweek \(swing.gameweek), as scored" : "Gameweek \(swing.gameweek), projected") {
             LeagueRow(title: "You against the league average",
                       detail: swing.kind == .actual ? "With automatic substitutions, before transfer hits" : "If nobody changes their team",
-                      value: "\(Self.signed(swing.total)) pts")
+                      value: "\(Self.signed(swing.total)) pts", valueBelow: true)
             LeagueRow(title: "\(swing.shared.count) player\(swing.shared.count == 1 ? "" : "s") cancel out",
                       detail: "Worth about \(Self.plain(swing.shared.points)) points to everyone")
         }
@@ -288,8 +301,8 @@ struct LeagueLeverageSection: View {
                 ForEach(rows) { r in
                     LeagueRow(title: data.name(r.playerId), player: data.player(r.playerId),
                               chips: [RowChip(text: "Leverage \(Self.signed(r.leverage, digits: 2))"),
-                                      RowChip(text: "\(Self.plain(r.points)) pts\(swing.kind == .actual ? "" : " projected")")],
-                              value: Self.signed(r.swing))
+                                      RowChip(text: "\(Self.plain(r.points)) pt\(r.points == 1 ? "" : "s")\(swing.kind == .actual ? "" : " projected")")],
+                              value: Self.signed(r.swing), valueBelow: true)
                 }
             }
         }

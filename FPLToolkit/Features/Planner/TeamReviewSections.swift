@@ -271,18 +271,39 @@ private struct ReviewFact: View {
 }
 
 private struct ReviewFigure: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
     let title: String
     let detail: String
     let value: String
 
     var body: some View {
-        NameFigureRow {
-            Text(title).font(.subheadline.weight(.semibold)).foregroundStyle(ToolkitColor.primaryText)
-        } details: {
-            if !detail.isEmpty { FactLine(detail).font(.footnote).foregroundStyle(ToolkitColor.secondaryText) }
-        } figure: {
-            Text(value).font(.subheadline.weight(.semibold).monospacedDigit()).foregroundStyle(ToolkitColor.primaryText)
+        Group {
+            if typeSize.isAccessibilitySize {
+                // "22.4 pts over 5 GWs" is wider than the card beside a name: it goes under it.
+                VStack(alignment: .leading, spacing: 2) {
+                    name
+                    figure
+                    details
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .fixedSize(horizontal: false, vertical: true)
+            } else {
+                NameFigureRow { name } details: { details } figure: { figure }
+            }
         }
         .accessibilityElement(children: .combine)
+    }
+
+    private var name: some View {
+        Text(title).font(.subheadline.weight(.semibold)).foregroundStyle(ToolkitColor.primaryText)
+    }
+
+    @ViewBuilder
+    private var details: some View {
+        if !detail.isEmpty { FactLine(detail).font(.footnote).foregroundStyle(ToolkitColor.secondaryText) }
+    }
+
+    private var figure: some View {
+        Text(value).font(.subheadline.weight(.semibold).monospacedDigit()).foregroundStyle(ToolkitColor.primaryText)
     }
 }

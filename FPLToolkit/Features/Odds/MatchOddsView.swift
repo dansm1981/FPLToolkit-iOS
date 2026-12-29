@@ -55,6 +55,7 @@ struct MatchOddsView: View {
 
 private struct MatchOddsCard: View {
     @Environment(AppModel.self) private var appModel
+    @Environment(\.dynamicTypeSize) private var typeSize
     let fixture: Odds.Fixture
     let odds: Odds
     let onPlayer: (Int) -> Void
@@ -131,21 +132,42 @@ private struct MatchOddsCard: View {
         Text(text).font(.caption.weight(.semibold)).foregroundStyle(ToolkitColor.secondaryText)
     }
 
+    @ViewBuilder
+    private func figures(_ value: Double, _ move: String?) -> some View {
+        if let move {
+            Text(move).font(.caption.monospacedDigit()).foregroundStyle(ToolkitColor.secondaryText).fixedSize()
+        }
+        Text(OddsChance.percent(value))
+            .font(.subheadline.weight(.semibold).monospacedDigit())
+            .foregroundStyle(ToolkitColor.primaryText)
+            .fixedSize()
+    }
+
     private func chance(_ title: String, _ value: Double, from previous: Double?, spoken: String? = nil) -> some View {
         let move = OddsChance.movement(from: previous, to: value)
-        return HStack(alignment: .firstTextBaseline, spacing: ToolkitSpace.sm) {
-            Text(title)
-                .font(.subheadline)
-                .foregroundStyle(ToolkitColor.primaryText)
-                .fixedSize(horizontal: false, vertical: true)
+        let name = Text(title)
+            .font(.subheadline)
+            .foregroundStyle(ToolkitColor.primaryText)
+            .fixedSize(horizontal: false, vertical: true)
+        let row = HStack(alignment: .firstTextBaseline, spacing: ToolkitSpace.sm) {
+            name
             Spacer(minLength: ToolkitSpace.sm)
-            if let move {
-                Text(move).font(.caption.monospacedDigit()).foregroundStyle(ToolkitColor.secondaryText).fixedSize()
+            figures(value, move)
+        }
+        return Group {
+            if typeSize.isAccessibilitySize {
+                // A name that doesn't fit beside its chance goes above it, rather than breaking up.
+                ViewThatFits(in: .horizontal) {
+                    row
+                    VStack(alignment: .leading, spacing: 0) {
+                        name
+                        HStack(alignment: .firstTextBaseline, spacing: ToolkitSpace.sm) { figures(value, move) }
+                            .frame(maxWidth: .infinity, alignment: .trailing)
+                    }
+                }
+            } else {
+                row
             }
-            Text(OddsChance.percent(value))
-                .font(.subheadline.weight(.semibold).monospacedDigit())
-                .foregroundStyle(ToolkitColor.primaryText)
-                .fixedSize()
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel([title, spoken, OddsChance.percent(value), move.map(OddsChance.spokenMovement)]
