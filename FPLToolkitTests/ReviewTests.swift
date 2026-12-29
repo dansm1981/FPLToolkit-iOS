@@ -84,6 +84,15 @@ struct ReleaseOneTests {
         #expect(data.swings == nil && data.bands == nil)
     }
 
+    /// A connected team is never told to connect one, even when FPL can't be read.
+    @Test func emptyLeagueSections() {
+        let connected = [LeagueNotice.leverage(served: true, connected: true), LeagueNotice.rivals(connected: true),
+                         LeagueNotice.personal(connected: true), LeagueNotice.opportunities(connected: true)]
+        #expect(connected.allSatisfy { !$0.contains("Connect") })
+        #expect(LeagueNotice.leverage(served: true, connected: false).contains("Connect your FPL team"))
+        #expect(!LeagueNotice.leverage(served: false, connected: false).contains("Connect"))
+    }
+
     @Test func oddsMovement() {
         #expect(OddsChance.movement(from: 0.41, to: 0.45) == "↑4" && OddsChance.movement(from: nil, to: 0.45) == nil)
         #expect(OddsChance.spokenMovement("↓3") == "down 3 points")
