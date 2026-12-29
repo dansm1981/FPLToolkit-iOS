@@ -63,7 +63,7 @@ struct BlackjackManageView: View {
             presenting: confirming
         ) { item in
             Button(item.button, role: item.destructive ? .destructive : nil) { Task { await act(item.action) } }
-            Button("Keep it", role: .cancel) {}
+            Button(item.destructive ? "Keep it" : "Not now", role: .cancel) {}
         } message: { item in
             Text(item.message)
         }

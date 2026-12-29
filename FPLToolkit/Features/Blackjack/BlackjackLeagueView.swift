@@ -334,6 +334,7 @@ private struct BlackjackHandsSection: View {
 /// A hand in play: its total, status, four players and what it needs.
 struct BlackjackHandDetail: View {
     @Environment(AppModel.self) private var appModel
+    @Environment(\.dynamicTypeSize) private var typeSize
     let row: Blackjack.Played.Row
     /// Left out where the row above already says it.
     var title: String?
@@ -370,24 +371,30 @@ struct BlackjackHandDetail: View {
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(ToolkitColor.primaryText)
                 } details: {
+                    // At the large sizes the goals go under the name, or they'd leave it no room.
+                    if typeSize.stacksRows { goals(pick) }
                     if let detail = pick.detail {
                         FactLine(detail)
                             .font(.caption)
                             .foregroundStyle(ToolkitColor.secondaryText)
                     }
                 } figure: {
-                    HStack(spacing: 6) {
-                        if let live = pick.live {
-                            Tag(text: live, foreground: ToolkitColor.information, fill: ToolkitColor.informationFill)
-                        }
-                        Text(pick.goalsLabel)
-                            .font(.subheadline.monospacedDigit())
-                            .foregroundStyle(ToolkitColor.primaryText)
-                    }
+                    if !typeSize.stacksRows { goals(pick) }
                 }
                 .accessibilityElement(children: .combine)
             }
             if let story = row.story { BlackjackNote(story) }
+        }
+    }
+
+    private func goals(_ pick: Blackjack.Played.Scorer) -> some View {
+        HStack(spacing: 6) {
+            if let live = pick.live {
+                Tag(text: live, foreground: ToolkitColor.information, fill: ToolkitColor.informationFill)
+            }
+            Text(pick.goalsLabel)
+                .font(.subheadline.monospacedDigit())
+                .foregroundStyle(ToolkitColor.primaryText)
         }
     }
 }
