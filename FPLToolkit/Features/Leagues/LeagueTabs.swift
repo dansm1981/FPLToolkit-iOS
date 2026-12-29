@@ -269,7 +269,10 @@ struct LeagueLeverageSection: View {
                 rows("Helping you", swing.rows.filter { $0.swing > 0 }, swing)
                 rows("Hurting you", swing.rows.filter { $0.swing < 0 }, swing)
             } else {
-                Text("Leverage needs your squad and a gameweek's points. Connect your FPL team, or compare with a plan from the menu at the top.")
+                // nil means the server doesn't work leverage out yet: connecting a team wouldn't help.
+                Text(data.swings == nil
+                     ? "Leverage isn't available right now. Please try again later."
+                     : "Leverage needs your squad and a gameweek's points. Connect your FPL team, or compare with a plan from the menu at the top.")
                     .font(.subheadline)
                     .foregroundStyle(ToolkitColor.secondaryText)
                     .fixedSize(horizontal: false, vertical: true)
