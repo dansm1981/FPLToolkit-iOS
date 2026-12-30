@@ -1,0 +1,17 @@
+{
+  "data": {
+    "status": "choose_account",
+    "account": null,
+    "notice": null,
+    "teamChoice": null,
+    "choice": {
+      "title": "Already use FPL Toolkit?",
+      "message": "This Apple ID isn’t connected to an account yet. If you use the website, connect your account so your drafts and leagues are here too."
+    }
+  },
+  "meta": {
+    "apiVersion": "1",
+    "generatedAt": "2026-12-29T17:52:50.471Z",
+    "freshness": []
+  }
+}

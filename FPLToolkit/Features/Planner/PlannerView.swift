@@ -47,6 +47,11 @@ struct PlannerView: View {
             openPending()
         }
         .onChange(of: appModel.router.pendingDraftId) { openPending() }
+        // Signed in or out: these are someone else's plans now.
+        .onChange(of: appModel.accountVersion) {
+            list = Resource(appModel.plannerRepository.list)
+            Task { await list.load() }
+        }
         .onChange(of: appModel.router.pendingPlannerSection) { openPending() }
         .navigationDestination(isPresented: $showingTeam) {
             if let entryId { FPLTeamView(entryId: entryId) }

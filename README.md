@@ -46,7 +46,7 @@ FPLToolkit/
                   WatchRepository + WatchStore (the device's watch list, shared by Watch and player sheets)
   Design/         ToolkitTheme (colours from Assets.xcassets, spacing, buttons, pills)
   Components/     InsightCard, "What we checked", skeletons, saved-data banner, error state
-  Features/       Blackjack (Football Blackjack leagues; hidden until the app can sign in), Onboarding (S01–S03, S24), Today (S05/S06/S23/S27), Team (S07), Player (S08/S09/S29),
+  Features/       Account (signing in, sign out and delete in Settings), Blackjack (Football Blackjack leagues), Onboarding (S01–S03, S24), Today (S05/S06/S23/S27), Team (S07), Player (S08/S09/S29),
                   Watch (S10), Settings (disclosure, change team, reset app data)
   Support/        Formatting, Team ID input parsing, error copy, preview fixtures
 FPLToolkitTests/  decoding of every fixture, cache, input parsing, error copy (Swift Testing)
@@ -58,7 +58,8 @@ FPLToolkitTests/  decoding of every fixture, cache, input parsing, error copy (S
   - `-entryId 71191` opens straight on Today for that team;
   - `-apiBaseURL http://127.0.0.1:9/` points at an unreachable host to see the offline states. Debug builds only.
   - `-forcePushFeatures YES` shows the notification screens (alert offer, permission prompt, settings, alert history) before the server switches push types on. Debug builds only.
-  - `-forceBlackjack YES` shows Football Blackjack (Research → Games) before the app can sign in. Without an account only the example league and opening an invite work. Debug builds only.
+  - `-forceBlackjack YES` shows Football Blackjack (Research → Games) before the server offers sign-in. Signed out, only the example league and opening an invite work. Debug builds only.
+  - `-forceSignIn YES` shows the sign-in screens before the server offers them. It still refuses. Debug builds only.
 - **Deep links:** `fpltoolkit://today`, `team`, `watch`, `watch/alerts`, `player/{id}` (contract §5). Try one in the simulator with `xcrun simctl openurl booted fpltoolkit://player/154`.
 
 ## UI tests and screenshots
@@ -75,6 +76,15 @@ xcrun xcresulttool export attachments --path /tmp/audit.xcresult --output-path /
 To try screens before their endpoints are deployed, run the backend branch locally and pass its address through `TEST_RUNNER_auditApiBaseURL` (for example `http://127.0.0.1:5199/api/mobile/v1/`). The Research test uses it; the others always use the live API.
 
 For App Store screenshots, run the same tests on the iPhone 17 Pro Max simulator (6.9", 1320 × 2868) after `xcrun simctl status_bar booted override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3`, with `-auditTeam <Team ID>` passed through `TEST_RUNNER_auditTeam`. See `scripts/app-store-screenshots.sh`.
+
+## Signing in
+
+The same accounts as the website (`docs/mobile-account-api.md` in happy-backend-pal). Optional, and hidden until `bootstrap.config.signIn` is there.
+
+- The app sends proof once (`API/AccountDTOs.swift`) and the server links this device to the account. The app keeps no session, token or password.
+- Google opens in the system's sign-in window (`GoogleSignIn`), without Google's library. Its client ID comes from bootstrap.
+- Apple needs the Sign in with Apple capability on the App ID (`Config/FPLToolkit.entitlements`).
+- Plans, shortlist and Blackjack leagues belong to the account. The watch list, mini-leagues and alerts stay with the iPhone.
 
 ## Push notifications
 

@@ -11,6 +11,8 @@ struct OnboardingFlow: View {
 /// S01. The brand promise, the first action and the unofficial disclosure.
 struct WelcomeView: View {
     @Environment(AppModel.self) private var appModel
+    /// Grows with the text, so the icons never run into it.
+    @ScaledMetric(relativeTo: .body) private var iconWidth: CGFloat = 24
 
     var body: some View {
         // The buttons and the disclosure sit at the foot of the screen while everything fits, and
@@ -71,6 +73,18 @@ struct WelcomeView: View {
             Button("Explore without a team") { appModel.startExploring() }
                 .buttonStyle(ToolkitSecondaryButtonStyle())
 
+            // An account that knows your team skips the Team ID.
+            if appModel.signInOptions != nil, !appModel.account.isSignedIn {
+                Button { appModel.router.showingSignIn = true } label: {
+                    Text("Already have an account? Sign in")
+                        .font(.callout)
+                        .foregroundStyle(ToolkitColor.link)
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+            }
+
             Text(appModel.disclosure)
                 .font(.footnote)
                 .foregroundStyle(ToolkitColor.secondaryText)
@@ -89,7 +103,7 @@ struct WelcomeView: View {
         } icon: {
             Image(systemName: symbol)
                 .foregroundStyle(ToolkitColor.link)
-                .frame(width: 24)
+                .frame(width: iconWidth)
         }
     }
 }

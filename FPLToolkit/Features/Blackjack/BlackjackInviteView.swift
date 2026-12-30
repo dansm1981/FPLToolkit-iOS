@@ -97,7 +97,7 @@ struct BlackjackInviteView: View {
             }
         }
         if joinError?.code == .signInRequired {
-            BlackjackSignInCard()
+            BlackjackSignInCard { self.joinError = nil }
             BlackjackNote("We've kept this invite. It works for two hours.")
         }
     }

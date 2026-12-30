@@ -1,0 +1,13 @@
+{
+  "data": {
+    "status": "check_email",
+    "account": null,
+    "notice": "Check your email. If that address is new to us, open the link in it, then come back and sign in. If you already have an account, sign in or reset your password.",
+    "teamChoice": null
+  },
+  "meta": {
+    "apiVersion": "1",
+    "generatedAt": "2026-12-29T17:52:50.481Z",
+    "freshness": []
+  }
+}
