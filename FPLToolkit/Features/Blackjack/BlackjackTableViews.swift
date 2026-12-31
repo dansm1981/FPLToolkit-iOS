@@ -13,7 +13,7 @@ struct BlackjackTableSection: View {
     var body: some View {
         if let played {
             VStack(alignment: .leading, spacing: ToolkitSpace.lg) {
-                BlackjackNote(played.asOf)
+                GameNote(played.asOf)
                 table(played)
                 SectionLabel(text: "The league so far")
                 FigureGrid(items: played.figures.map { .init(label: $0.label, value: $0.value) })
@@ -25,7 +25,7 @@ struct BlackjackTableSection: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
         } else if let message {
-            BlackjackMessageCard(title: "Hands are hidden", text: message)
+            GameMessageCard(title: "Hands are hidden", text: message)
         }
     }
 
@@ -186,7 +186,7 @@ struct BlackjackWeekSection: View {
                 }
             }
             SectionHeader(title: week.title)
-            if let message = week.message { BlackjackNote(message) }
+            if let message = week.message { GameNote(message) }
             ForEach(week.matches) { match in
                 ToolkitCard {
                     VStack(alignment: .leading, spacing: ToolkitSpace.md) {
@@ -216,7 +216,7 @@ struct BlackjackWeekSection: View {
                     .fixedSize(horizontal: false, vertical: true)
                 }
             }
-            if let blanks = week.blanks { BlackjackNote("No match this week: \(blanks)") }
+            if let blanks = week.blanks { GameNote("No match this week: \(blanks)") }
             if let footnote = week.footnote {
                 Text(footnote)
                     .font(.footnote)

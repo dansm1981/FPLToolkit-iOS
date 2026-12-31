@@ -1,0 +1,129 @@
+{
+  "data": {
+    "id": "de1c19f5-d28a-4044-b424-e5adb8f770ae",
+    "competitionId": "d9991b7a-94b5-4a34-b3c4-8df7987a9491",
+    "name": "Gosforth Friday Club",
+    "subtitle": "2026/27 season",
+    "standing": null,
+    "deadline": null,
+    "past": false,
+    "roundLabel": "Result",
+    "refreshAfter": 300,
+    "notices": [],
+    "updates": [],
+    "message": {
+      "title": "Jo won",
+      "text": "Alex can start a new competition from here. You’ll see it with your leagues."
+    },
+    "enter": null,
+    "picking": null,
+    "selection": null,
+    "matches": null,
+    "standings": {
+      "note": "Picks shown are from round 2, GW3. Open a player to see every round.",
+      "rows": [
+        {
+          "entryId": "e4ffa2ea-42a3-4cec-83cf-b6a3702b3fc3",
+          "name": "Jo",
+          "mine": true,
+          "in": true,
+          "out": false,
+          "status": "Winner · 1 life",
+          "pick": "Leeds at Ipswich · 2–0 · Won"
+        },
+        {
+          "entryId": "51d2a884-0479-4e8e-bf9f-c8967d738020",
+          "name": "Alex",
+          "mine": false,
+          "in": false,
+          "out": true,
+          "status": "Out in round 2",
+          "pick": "Hull v Liverpool · 0–1 · Lost"
+        },
+        {
+          "entryId": "2780df3d-ef99-40e1-8505-d7ff5ddd70eb",
+          "name": "Sam",
+          "mine": false,
+          "in": false,
+          "out": true,
+          "status": "Out in round 1",
+          "pick": null
+        }
+      ]
+    },
+    "myEntryId": "e4ffa2ea-42a3-4cec-83cf-b6a3702b3fc3",
+    "rounds": [
+      {
+        "id": "47c78e6c-ee15-4793-a688-dc6d548ef859",
+        "title": "Round 2 · GW3",
+        "text": "Decided the winner"
+      },
+      {
+        "id": "7d64fb26-f7bd-483f-8b99-fcfc5bc3ed1f",
+        "title": "Round 1 · GW2",
+        "text": "Survivors moved on"
+      }
+    ],
+    "allUpdates": [],
+    "competitions": [],
+    "rules": {
+      "summary": "1 life · Automatic pick · Replay if everyone goes out",
+      "sentences": [
+        "Everyone has one life. A draw or defeat puts you out.",
+        "Miss a pick from round two and you get the first eligible unused club alphabetically.",
+        "If the remaining players all go out together, they replay the round with the lives they had."
+      ],
+      "description": null,
+      "prizeNote": null,
+      "prizeDisclaimer": "FPL Toolkit is free. We don’t collect money, verify prizes or pay winners. The organiser is responsible for any prize arrangements.",
+      "groups": [
+        {
+          "title": "Picking a team",
+          "items": [
+            "Pick one Premier League club to win its match in each round. Different players can pick the same club.",
+            "You can use each club once per cycle. When you’ve used every club in the season’s list, a new cycle starts.",
+            "Save a first pick before the first deadline to enter. A competition needs two players ready, or that start is cancelled.",
+            "Change your pick as often as you like before the deadline. A club you drop before then doesn’t count as used.",
+            "If a club plays twice in the gameweek, choose which match counts."
+          ]
+        },
+        {
+          "title": "Deadlines",
+          "items": [
+            "Everyone’s picks close at the first kick-off of the gameweek, even if their own match is later. This isn’t the FPL deadline.",
+            "If a match moves earlier the deadline moves with it. A published deadline never moves later.",
+            "Picks stay hidden until they close, then everyone’s appear together.",
+            "From the second round you get at least 12 hours to pick. Gameweeks need eight or more scheduled matches to count."
+          ]
+        },
+        {
+          "title": "Results and lives",
+          "items": [
+            "The full-time score decides it. A win keeps your lives. A draw, including 0–0, or a defeat costs one. No lives left means you’re out.",
+            "The last player left wins, even if their final pick lost and cost a life.",
+            "Players who missed a pick in a strict league can’t come back in a replay or share a win.",
+            "If only one player in a strict league made a pick, they win by forfeit.",
+            "If the season ends first, everyone still in shares the win."
+          ]
+        },
+        {
+          "title": "Postponed matches",
+          "items": [
+            "Called off before the deadline: choose again. If you don’t, you get the first eligible unused club alphabetically, in strict leagues too.",
+            "Called off after the deadline: you go through without losing a life, and the club counts as used.",
+            "No unused club with a match: you get a bye and lose nothing.",
+            "A postponed match or a bye can’t decide the winner on its own. That round is replayed.",
+            "If the whole round is called off, it doesn’t count and every life and club is restored."
+          ]
+        }
+      ]
+    },
+    "emails": null,
+    "manage": null
+  },
+  "meta": {
+    "apiVersion": "1",
+    "generatedAt": "2026-12-31T10:49:24.379Z",
+    "freshness": []
+  }
+}

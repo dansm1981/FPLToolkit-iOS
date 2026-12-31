@@ -44,7 +44,7 @@ struct BlackjackManageView: View {
                     content(manage)
                         .disabled(acting)
                 } else if let loadError {
-                    BlackjackFailureView(error: loadError) { Task { await load() } }
+                    GameFailureView(game: .blackjack, error: loadError) { Task { await load() } }
                 } else {
                     SkeletonCards(caption: "Opening the organiser's screen…", count: 3)
                 }
@@ -100,7 +100,7 @@ struct BlackjackManageView: View {
                 .font(.title2.weight(.bold))
                 .foregroundStyle(ToolkitColor.primaryText)
                 .accessibilityAddTraits(.isHeader)
-            BlackjackNote(manage.stage)
+            GameNote(manage.stage)
         }
         if let result = manage.result { self.result(result) }
         invite(manage)
@@ -119,7 +119,7 @@ struct BlackjackManageView: View {
                 Text(result.title)
                     .font(.headline)
                     .foregroundStyle(ToolkitColor.primaryText)
-                if let text = result.text { BlackjackNote(text) }
+                if let text = result.text { GameNote(text) }
                 if let publish = result.publish {
                     Button("Publish the result") {
                         confirming = Confirmation(
@@ -157,7 +157,7 @@ struct BlackjackManageView: View {
                         ShareLink(item: invite.message) { Label("Share the invite", systemImage: "square.and.arrow.up") }
                             .buttonStyle(ToolkitPrimaryButtonStyle())
                     }
-                    if let note = manage.inviteNote { BlackjackNote(note) }
+                    if let note = manage.inviteNote { GameNote(note) }
                     if manage.owner && manage.open {
                         quiet(manage.invite == nil && manage.inviteNote != nil ? "Make a new invite" : "Replace the invite") {
                             confirming = Confirmation(
@@ -180,7 +180,7 @@ struct BlackjackManageView: View {
     @ViewBuilder
     private func members(_ manage: Blackjack.Manage) -> some View {
         SectionLabel(text: "People")
-        BlackjackNote([manage.entered, manage.privacy].compactMap { $0 }.joined(separator: " "))
+        GameNote([manage.entered, manage.privacy].compactMap { $0 }.joined(separator: " "))
         if let reminder = manage.reminder {
             ShareLink(item: reminder.message) { Label(reminder.title, systemImage: "bell") }
                 .buttonStyle(ToolkitSecondaryButtonStyle())

@@ -34,7 +34,7 @@ struct BlackjackCreateView: View {
                 if let start {
                     if let closed = start.closed {
                         ScrollView {
-                            BlackjackMessageCard(title: "Not open yet", text: closed).padding(ToolkitSpace.page)
+                            GameMessageCard(title: "Not open yet", text: closed).padding(ToolkitSpace.page)
                         }
                     } else {
                         form(start)
@@ -43,7 +43,7 @@ struct BlackjackCreateView: View {
                     ScrollView {
                         Group {
                             if let loadError {
-                                BlackjackFailureView(error: loadError) { Task { await load() } }
+                                GameFailureView(game: .blackjack, error: loadError) { Task { await load() } }
                             } else {
                                 SkeletonCards(caption: "Getting the season…", count: 2)
                             }
@@ -87,7 +87,7 @@ struct BlackjackCreateView: View {
                         }
                         .pickerStyle(.navigationLink)
                     }
-                    if let note = season.note { BlackjackNote(note) }
+                    if let note = season.note { GameNote(note) }
                 }
             }
             .listRowBackground(ToolkitColor.surface)

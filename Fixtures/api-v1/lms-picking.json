@@ -1,0 +1,348 @@
+{
+  "data": {
+    "id": "be72d696-cbef-4ed8-b88f-cdfd3355b5cb",
+    "competitionId": "703cd865-4d86-445d-9d3a-61bf9102b959",
+    "name": "Gosforth Friday Club",
+    "subtitle": "Round 1 · GW2 · 3 joined",
+    "standing": "1 life left",
+    "deadline": "Picks close Fri 21 Aug, 21:00 BST (3 days)",
+    "past": false,
+    "roundLabel": "Round 1",
+    "refreshAfter": 60,
+    "notices": [],
+    "updates": [],
+    "message": null,
+    "enter": null,
+    "picking": {
+      "roundId": "27ca60fb-cff0-4a11-89cd-f098b19108eb",
+      "revision": 0,
+      "notes": [
+        {
+          "tone": "warn",
+          "text": "Save your first pick to enter. Without one by the deadline you can follow the league but not play."
+        }
+      ],
+      "saved": null,
+      "deadline": "Picks close Fri 21 Aug, 21:00 BST, in 3 days.",
+      "footnote": "If a club plays twice, only the match you choose counts.",
+      "days": [
+        {
+          "title": "Friday 21 August",
+          "matches": [
+            {
+              "fixtureId": 11,
+              "time": "21:00 BST",
+              "home": {
+                "clubId": 2,
+                "name": "Aston Villa",
+                "note": "Home",
+                "available": true,
+                "saved": false,
+                "line": "Home v Sunderland, Fri 21 Aug, 21:00 BST"
+              },
+              "away": {
+                "clubId": 20,
+                "name": "Sunderland",
+                "note": "Away",
+                "available": true,
+                "saved": false,
+                "line": "Away at Aston Villa, Fri 21 Aug, 21:00 BST"
+              }
+            }
+          ]
+        },
+        {
+          "title": "Saturday 22 August",
+          "matches": [
+            {
+              "fixtureId": 12,
+              "time": "16:00 BST",
+              "home": {
+                "clubId": 1,
+                "name": "Arsenal",
+                "note": "Home",
+                "available": true,
+                "saved": false,
+                "line": "Home v Bournemouth, Sat 22 Aug, 16:00 BST"
+              },
+              "away": {
+                "clubId": 3,
+                "name": "Bournemouth",
+                "note": "Away",
+                "available": true,
+                "saved": false,
+                "line": "Away at Arsenal, Sat 22 Aug, 16:00 BST"
+              }
+            },
+            {
+              "fixtureId": 13,
+              "time": "16:00 BST",
+              "home": {
+                "clubId": 19,
+                "name": "Spurs",
+                "note": "Home",
+                "available": true,
+                "saved": false,
+                "line": "Home v Brentford, Sat 22 Aug, 16:00 BST"
+              },
+              "away": {
+                "clubId": 4,
+                "name": "Brentford",
+                "note": "Away",
+                "available": true,
+                "saved": false,
+                "line": "Away at Spurs, Sat 22 Aug, 16:00 BST"
+              }
+            },
+            {
+              "fixtureId": 14,
+              "time": "16:00 BST",
+              "home": {
+                "clubId": 18,
+                "name": "Nott'm Forest",
+                "note": "Home",
+                "available": true,
+                "saved": false,
+                "line": "Home v Brighton, Sat 22 Aug, 16:00 BST"
+              },
+              "away": {
+                "clubId": 5,
+                "name": "Brighton",
+                "note": "Away",
+                "available": true,
+                "saved": false,
+                "line": "Away at Nott'm Forest, Sat 22 Aug, 16:00 BST"
+              }
+            },
+            {
+              "fixtureId": 15,
+              "time": "16:00 BST",
+              "home": {
+                "clubId": 17,
+                "name": "Newcastle",
+                "note": "Home",
+                "available": true,
+                "saved": false,
+                "line": "Home v Chelsea, Sat 22 Aug, 16:00 BST"
+              },
+              "away": {
+                "clubId": 6,
+                "name": "Chelsea",
+                "note": "Away",
+                "available": true,
+                "saved": false,
+                "line": "Away at Newcastle, Sat 22 Aug, 16:00 BST"
+              }
+            },
+            {
+              "fixtureId": 16,
+              "time": "16:00 BST",
+              "home": {
+                "clubId": 16,
+                "name": "Man Utd",
+                "note": "Home",
+                "available": true,
+                "saved": false,
+                "line": "Home v Coventry, Sat 22 Aug, 16:00 BST"
+              },
+              "away": {
+                "clubId": 7,
+                "name": "Coventry",
+                "note": "Away",
+                "available": true,
+                "saved": false,
+                "line": "Away at Man Utd, Sat 22 Aug, 16:00 BST"
+              }
+            },
+            {
+              "fixtureId": 17,
+              "time": "16:00 BST",
+              "home": {
+                "clubId": 15,
+                "name": "Man City",
+                "note": "Home",
+                "available": true,
+                "saved": false,
+                "line": "Home v Crystal Palace, Sat 22 Aug, 16:00 BST"
+              },
+              "away": {
+                "clubId": 8,
+                "name": "Crystal Palace",
+                "note": "Away",
+                "available": true,
+                "saved": false,
+                "line": "Away at Man City, Sat 22 Aug, 16:00 BST"
+              }
+            },
+            {
+              "fixtureId": 18,
+              "time": "16:00 BST",
+              "home": {
+                "clubId": 14,
+                "name": "Liverpool",
+                "note": "Home",
+                "available": true,
+                "saved": false,
+                "line": "Home v Everton, Sat 22 Aug, 16:00 BST"
+              },
+              "away": {
+                "clubId": 9,
+                "name": "Everton",
+                "note": "Away",
+                "available": true,
+                "saved": false,
+                "line": "Away at Liverpool, Sat 22 Aug, 16:00 BST"
+              }
+            },
+            {
+              "fixtureId": 19,
+              "time": "16:00 BST",
+              "home": {
+                "clubId": 13,
+                "name": "Leeds",
+                "note": "Home",
+                "available": true,
+                "saved": false,
+                "line": "Home v Fulham, Sat 22 Aug, 16:00 BST"
+              },
+              "away": {
+                "clubId": 10,
+                "name": "Fulham",
+                "note": "Away",
+                "available": true,
+                "saved": false,
+                "line": "Away at Leeds, Sat 22 Aug, 16:00 BST"
+              }
+            },
+            {
+              "fixtureId": 20,
+              "time": "16:00 BST",
+              "home": {
+                "clubId": 12,
+                "name": "Ipswich",
+                "note": "Home",
+                "available": true,
+                "saved": false,
+                "line": "Home v Hull, Sat 22 Aug, 16:00 BST"
+              },
+              "away": {
+                "clubId": 11,
+                "name": "Hull",
+                "note": "Away",
+                "available": true,
+                "saved": false,
+                "line": "Away at Ipswich, Sat 22 Aug, 16:00 BST"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "selection": null,
+    "matches": null,
+    "standings": {
+      "note": "Picks appear here together once the deadline passes.",
+      "rows": [
+        {
+          "entryId": "5c934f61-0980-4d61-9c86-52a8b2c92a0f",
+          "name": "Alex",
+          "mine": false,
+          "in": true,
+          "out": false,
+          "status": "Joined · 1 life",
+          "pick": null
+        },
+        {
+          "entryId": "7dae752c-a917-46d6-8e1a-4d3bddf3e7d2",
+          "name": "Jo",
+          "mine": true,
+          "in": true,
+          "out": false,
+          "status": "Joined · 1 life · No pick yet",
+          "pick": null
+        },
+        {
+          "entryId": "2aebd8f4-b83f-4592-b26f-9c1e682de46b",
+          "name": "Sam",
+          "mine": false,
+          "in": true,
+          "out": false,
+          "status": "Joined · 1 life",
+          "pick": null
+        }
+      ]
+    },
+    "myEntryId": "7dae752c-a917-46d6-8e1a-4d3bddf3e7d2",
+    "rounds": [
+      {
+        "id": "27ca60fb-cff0-4a11-89cd-f098b19108eb",
+        "title": "Round 1 · GW2",
+        "text": "Open for picks"
+      }
+    ],
+    "allUpdates": [],
+    "competitions": [],
+    "rules": {
+      "summary": "1 life · Automatic pick · Replay if everyone goes out",
+      "sentences": [
+        "Everyone has one life. A draw or defeat puts you out.",
+        "Miss a pick from round two and you get the first eligible unused club alphabetically.",
+        "If the remaining players all go out together, they replay the round with the lives they had."
+      ],
+      "description": null,
+      "prizeNote": null,
+      "prizeDisclaimer": "FPL Toolkit is free. We don’t collect money, verify prizes or pay winners. The organiser is responsible for any prize arrangements.",
+      "groups": [
+        {
+          "title": "Picking a team",
+          "items": [
+            "Pick one Premier League club to win its match in each round. Different players can pick the same club.",
+            "You can use each club once per cycle. When you’ve used every club in the season’s list, a new cycle starts.",
+            "Save a first pick before the first deadline to enter. A competition needs two players ready, or that start is cancelled.",
+            "Change your pick as often as you like before the deadline. A club you drop before then doesn’t count as used.",
+            "If a club plays twice in the gameweek, choose which match counts."
+          ]
+        },
+        {
+          "title": "Deadlines",
+          "items": [
+            "Everyone’s picks close at the first kick-off of the gameweek, even if their own match is later. This isn’t the FPL deadline.",
+            "If a match moves earlier the deadline moves with it. A published deadline never moves later.",
+            "Picks stay hidden until they close, then everyone’s appear together.",
+            "From the second round you get at least 12 hours to pick. Gameweeks need eight or more scheduled matches to count."
+          ]
+        },
+        {
+          "title": "Results and lives",
+          "items": [
+            "The full-time score decides it. A win keeps your lives. A draw, including 0–0, or a defeat costs one. No lives left means you’re out.",
+            "The last player left wins, even if their final pick lost and cost a life.",
+            "Players who missed a pick in a strict league can’t come back in a replay or share a win.",
+            "If only one player in a strict league made a pick, they win by forfeit.",
+            "If the season ends first, everyone still in shares the win."
+          ]
+        },
+        {
+          "title": "Postponed matches",
+          "items": [
+            "Called off before the deadline: choose again. If you don’t, you get the first eligible unused club alphabetically, in strict leagues too.",
+            "Called off after the deadline: you go through without losing a life, and the club counts as used.",
+            "No unused club with a match: you get a bye and lose nothing.",
+            "A postponed match or a bye can’t decide the winner on its own. That round is replayed.",
+            "If the whole round is called off, it doesn’t count and every life and club is restored."
+          ]
+        }
+      ]
+    },
+    "emails": {
+      "on": false,
+      "hint": "One email two hours before a deadline if you haven’t picked, and alerts if your match is called off."
+    },
+    "manage": null
+  },
+  "meta": {
+    "apiVersion": "1",
+    "generatedAt": "2026-12-31T10:49:23.755Z",
+    "freshness": []
+  }
+}

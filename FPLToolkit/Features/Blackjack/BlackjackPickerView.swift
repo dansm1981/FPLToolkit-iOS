@@ -43,7 +43,7 @@ struct BlackjackPickerView: View {
                 ScrollView {
                     Group {
                         if let loadError {
-                            BlackjackFailureView(error: loadError) { Task { await load() } }
+                            GameFailureView(game: .blackjack, error: loadError) { Task { await load() } }
                         } else {
                             SkeletonCards(caption: "Getting the players…", count: 3)
                         }
@@ -66,7 +66,7 @@ struct BlackjackPickerView: View {
             if !searching {
                 Section {
                     VStack(alignment: .leading, spacing: ToolkitSpace.md) {
-                        BlackjackNote(picker.rules)
+                        GameNote(picker.rules)
                         slots(picker)
                     }
                     .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))
@@ -77,7 +77,7 @@ struct BlackjackPickerView: View {
             Section {
                 filters(picker)
                 ForEach(players) { row($0) }
-                if players.isEmpty { BlackjackNote("No players match.") }
+                if players.isEmpty { GameNote("No players match.") }
             } header: {
                 Text(swapping.flatMap { name($0, picker) }.map { "Swap \($0) for" } ?? "Players")
             }
@@ -249,7 +249,7 @@ struct BlackjackPickerView: View {
                     .buttonStyle(ToolkitSecondaryButtonStyle())
             } else if let check {
                 if checked {
-                    ForEach(check.problems, id: \.self) { BlackjackNotice(tone: .warn, text: $0) }
+                    ForEach(check.problems, id: \.self) { GameNotice(tone: .warn, text: $0) }
                 }
                 Text(checked ? check.progress : "Saving your draft…")
                     .font(.footnote)
@@ -274,7 +274,7 @@ struct BlackjackPickerView: View {
     private func done(_ receipt: Blackjack.Receipt) -> some View {
         ScrollView {
             VStack(alignment: .leading, spacing: ToolkitSpace.lg) {
-                BlackjackMessageCard(title: receipt.receipt, text: receipt.detail)
+                GameMessageCard(title: receipt.receipt, text: receipt.detail)
                 Button("Done") { dismiss() }
                     .buttonStyle(ToolkitPrimaryButtonStyle())
             }

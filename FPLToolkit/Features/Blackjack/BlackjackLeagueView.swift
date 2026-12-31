@@ -43,7 +43,7 @@ struct BlackjackLeagueView: View {
                     tabBar
                     content(league)
                 } else if let loadError {
-                    BlackjackFailureView(error: loadError) { Task { await load() } }
+                    GameFailureView(game: .blackjack, error: loadError) { Task { await load() } }
                 } else {
                     SkeletonCards(caption: "Opening the league…", count: 3)
                 }
@@ -106,21 +106,21 @@ struct BlackjackLeagueView: View {
                 .frame(width: 4)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 3) {
-                BlackjackNote(league.subtitle)
+                GameNote(league.subtitle)
                 if let headline = league.headline {
                     Text(headline.text)
                         .font(.title3.weight(.bold))
                         .foregroundStyle(ToolkitColor.primaryText)
-                    if let detail = headline.detail { BlackjackNote(detail) }
+                    if let detail = headline.detail { GameNote(detail) }
                 }
             }
         }
         .fixedSize(horizontal: false, vertical: true)
         if source == .example {
-            BlackjackNotice(tone: .info, text: "This is an example. The people, clubs, players and goals are made up.")
+            GameNotice(tone: .info, text: "This is an example. The people, clubs, players and goals are made up.")
         }
-        if let past = league.past { BlackjackNotice(tone: .info, text: past) }
-        ForEach(league.notices, id: \.self) { BlackjackNotice(tone: $0.tone, text: $0.text) }
+        if let past = league.past { GameNotice(tone: .info, text: past) }
+        ForEach(league.notices, id: \.self) { GameNotice(tone: $0.tone, text: $0.text) }
         // A refresh that failed: what's below is the last answer, so say so.
         if let loadError {
             InlineNotice(text: "\(ErrorCopy(loadError).title). This is what we last loaded.")
@@ -129,7 +129,7 @@ struct BlackjackLeagueView: View {
         if let offer = league.coAdminOffer {
             AttentionCard {
                 VStack(alignment: .leading, spacing: ToolkitSpace.md) {
-                    BlackjackNote(offer)
+                    GameNote(offer)
                     Button("Accept") { act(.coAdmin(accept: true)) }
                         .buttonStyle(ToolkitPrimaryButtonStyle())
                     Button("No thanks") { act(.coAdmin(accept: false)) }
@@ -234,7 +234,7 @@ private struct BlackjackHandsSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: ToolkitSpace.lg) {
-            if let message = league.message { BlackjackMessageCard(title: message.title, text: message.text) }
+            if let message = league.message { GameMessageCard(title: message.title, text: message.text) }
             if league.phase == .sittingOut {
                 Button("Enter a hand") { onAct(.enter) }
                     .buttonStyle(ToolkitPrimaryButtonStyle())
@@ -252,7 +252,7 @@ private struct BlackjackHandsSection: View {
             if let played = league.played {
                 let mine = played.rows.filter(\.mine)
                 if mine.isEmpty {
-                    BlackjackMessageCard(title: "You don't have a hand here", text: "See how everyone's doing under Full league.")
+                    GameMessageCard(title: "You don't have a hand here", text: "See how everyone's doing under Full league.")
                 }
                 ForEach(mine) { row in
                     ToolkitCard { BlackjackHandDetail(row: row, title: row.title) }
@@ -279,8 +279,8 @@ private struct BlackjackHandsSection: View {
 
     @ViewBuilder
     private func entering(_ entering: Blackjack.Entering) -> some View {
-        BlackjackNote(entering.rules)
-        if let sealed = entering.sealed { BlackjackNotice(tone: .info, text: sealed) }
+        GameNote(entering.rules)
+        if let sealed = entering.sealed { GameNotice(tone: .info, text: sealed) }
         ForEach(entering.hands) { hand in
             ToolkitCard {
                 VStack(alignment: .leading, spacing: ToolkitSpace.md) {
@@ -292,7 +292,7 @@ private struct BlackjackHandsSection: View {
                             fill: hand.accepted ? ToolkitColor.positiveFill : ToolkitColor.warningFill)
                     }
                     if !hand.picks.isEmpty { BlackjackPickLines(picks: hand.picks) }
-                    BlackjackNote(hand.detail)
+                    GameNote(hand.detail)
                     if let warning = hand.warning { InlineNotice(text: warning) }
                     if entering.sealed == nil {
                         Button(hand.accepted ? "Change picks" : "Finish this hand") { onPick(hand.handNo) }
@@ -320,7 +320,7 @@ private struct BlackjackHandsSection: View {
                     .buttonStyle(ToolkitSecondaryButtonStyle())
             }
         }
-        if let progress = entering.progress { BlackjackNote(progress) }
+        if let progress = entering.progress { GameNote(progress) }
     }
 
     private func title(_ text: String) -> some View {
@@ -383,7 +383,7 @@ struct BlackjackHandDetail: View {
                 }
                 .accessibilityElement(children: .combine)
             }
-            if let story = row.story { BlackjackNote(story) }
+            if let story = row.story { GameNote(story) }
         }
     }
 
@@ -440,8 +440,8 @@ private struct BlackjackRulesSection: View {
     var body: some View {
         let rules = league.rules
         VStack(alignment: .leading, spacing: ToolkitSpace.lg) {
-            BlackjackNote(rules.summary)
-            BlackjackRulesList(sentences: rules.sentences, assisted: rules.assisted, description: rules.description,
+            GameNote(rules.summary)
+            GameRulesList(game: .blackjack, sentences: rules.sentences, assisted: rules.assisted, description: rules.description,
                                prizeNote: rules.prizeNote, prizeDisclaimer: rules.prizeDisclaimer)
             SectionLabel(text: "What each status means")
             ToolkitCard {
@@ -475,7 +475,7 @@ private struct BlackjackRulesSection: View {
                 ToolkitCard {
                     VStack(alignment: .leading, spacing: ToolkitSpace.sm) {
                         ForEach(results) { season in
-                            BlackjackNote("\(season.name): \(season.result ?? "")")
+                            GameNote("\(season.name): \(season.result ?? "")")
                         }
                     }
                 }

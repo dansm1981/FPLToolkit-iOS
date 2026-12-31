@@ -48,9 +48,9 @@ struct BlackjackInviteView: View {
     private func failure(_ error: APIError) -> some View {
         // A refused code won't work the second time; anything else might.
         if ErrorCopy(error).canRetry {
-            BlackjackFailureView(error: error) { Task { await load() } }
+            GameFailureView(game: .blackjack, error: error) { Task { await load() } }
         } else {
-            BlackjackMessageCard(title: "We couldn't open that invite", text: ErrorCopy(error).message)
+            GameMessageCard(title: "We couldn't open that invite", text: ErrorCopy(error).message)
         }
     }
 
@@ -61,8 +61,8 @@ struct BlackjackInviteView: View {
                 .font(.title2.weight(.bold))
                 .foregroundStyle(ToolkitColor.primaryText)
                 .accessibilityAddTraits(.isHeader)
-            BlackjackNote(invite.subtitle)
-            BlackjackNote(invite.deadline)
+            GameNote(invite.subtitle)
+            GameNote(invite.deadline)
         }
         if let id = invite.leagueId {
             Button("Open the league") { open(id) }
@@ -71,7 +71,7 @@ struct BlackjackInviteView: View {
             join(invite)
         }
         SectionLabel(text: "The rules")
-        BlackjackRulesList(sentences: invite.sentences, assisted: invite.assisted, description: invite.description,
+        GameRulesList(game: .blackjack, sentences: invite.sentences, assisted: invite.assisted, description: invite.description,
                            prizeNote: invite.prizeNote, prizeDisclaimer: invite.prizeDisclaimer)
     }
 
@@ -79,7 +79,7 @@ struct BlackjackInviteView: View {
     private func join(_ invite: Blackjack.Invite) -> some View {
         ToolkitCard {
             VStack(alignment: .leading, spacing: ToolkitSpace.md) {
-                BlackjackField(label: "Your name in this league", prompt: "What the others call you", text: $alias)
+                GameField(label: "Your name in this league", prompt: "What the others call you", text: $alias)
                     .textContentType(.nickname)
                 Toggle("Email me about this league", isOn: $emails)
                     .font(.subheadline)
@@ -97,8 +97,8 @@ struct BlackjackInviteView: View {
             }
         }
         if joinError?.code == .signInRequired {
-            BlackjackSignInCard { self.joinError = nil }
-            BlackjackNote("We've kept this invite. It works for two hours.")
+            GameSignInCard(game: .blackjack) { self.joinError = nil }
+            GameNote("We've kept this invite. It works for two hours.")
         }
     }
 

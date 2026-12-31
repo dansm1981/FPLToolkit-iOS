@@ -50,10 +50,12 @@ enum APIErrorCode: String, FallbackDecodable {
     case signInRequired = "sign_in_required"
     /// Signing in: wrong details; the message says what to do.
     case signInFailed = "sign_in_failed"
-    /// Blackjack: a rule refused it; the message says why.
+    /// The games: a rule refused it; the message says why.
     case gameRefused = "game_refused"
     /// Blackjack: the hand was changed somewhere else.
     case handConflict = "hand_conflict"
+    /// Last Man Standing: the pick was changed somewhere else.
+    case pickConflict = "pick_conflict"
     case `internal`
     case unknown
     static let fallback = Self.unknown
@@ -118,6 +120,8 @@ struct Bootstrap: Decodable, Sendable {
             var deadlineReveal: Bool?
             /// Football Blackjack is open to everyone (happy-backend-pal#126).
             var blackjack: Bool?
+            /// Last Man Standing is open to everyone; nil from older servers.
+            var lms: Bool?
         }
         let minSupportedAppVersion: String
         let webBaseUrl: String
