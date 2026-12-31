@@ -52,7 +52,7 @@ extension EnvironmentValues {
 
 /// Opens an email to us about something someone wrote. Without a mail app, shows the address.
 struct GameReportButton: View {
-    static let address = "info@fpltoolkit.co.uk"
+    nonisolated static let address = "info@fpltoolkit.co.uk"
 
     @Environment(\.openURL) private var openURL
     let title: String
@@ -84,7 +84,7 @@ struct GameReportButton: View {
 
     private var url: URL? { Self.url(game: game, league: league, name: name) }
 
-    static func url(game: Game, league: String, name: String?) -> URL? {
+    nonisolated static func url(game: Game, league: String, name: String?) -> URL? {
         var parts = URLComponents()
         parts.scheme = "mailto"
         parts.path = address
