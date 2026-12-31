@@ -122,6 +122,7 @@ struct BlackjackHomeView: View {
 }
 
 private struct BlackjackLeagueRow: View {
+    @Environment(AppModel.self) private var appModel
     let card: Blackjack.Card
 
     var body: some View {
@@ -131,7 +132,8 @@ private struct BlackjackLeagueRow: View {
                     .font(.headline)
                     .foregroundStyle(ToolkitColor.primaryText)
                 FactLine(card.detail)
-                FactLine(card.line)
+                // A finished league names its winners.
+                FactLine(NameMask(names: appModel.blockedNames.names(in: card.id))(card.line))
                 if let note = card.note { Text(note).foregroundStyle(ToolkitColor.link) }
                 if let entry = card.entry {
                     Text(entry)

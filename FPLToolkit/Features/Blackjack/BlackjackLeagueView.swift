@@ -413,6 +413,7 @@ struct BlackjackStatusTag: View {
 }
 
 struct BlackjackUpdates: View {
+    @Environment(\.nameMask) private var mask
     let updates: [Blackjack.Update]
 
     var body: some View {
@@ -420,7 +421,7 @@ struct BlackjackUpdates: View {
             VStack(alignment: .leading, spacing: ToolkitSpace.md) {
                 ForEach(Array(updates.enumerated()), id: \.offset) { _, update in
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(update.text)
+                        Text(mask(update.text))
                             .font(.subheadline)
                             .foregroundStyle(ToolkitColor.primaryText)
                         Text(update.at)

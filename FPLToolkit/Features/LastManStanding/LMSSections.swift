@@ -327,6 +327,7 @@ private struct LMSEntryHistory: View {
 // MARK: - History
 
 struct LMSHistorySection: View {
+    @Environment(\.nameMask) private var mask
     let league: LMS.League
     /// Another competition in this league.
     let onOpen: @MainActor (String) -> Void
@@ -351,7 +352,7 @@ struct LMSHistorySection: View {
                 CardGroup {
                     ForEach(Array(league.competitions.enumerated()), id: \.element.id) { index, other in
                         if index > 0 { RowDivider() }
-                        LinkRow(title: other.name, detail: other.detail) { onOpen(other.id) }
+                        LinkRow(title: other.name, detail: mask(other.detail)) { onOpen(other.id) }
                     }
                 }
             }

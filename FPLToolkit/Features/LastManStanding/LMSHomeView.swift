@@ -125,6 +125,7 @@ struct LMSHomeView: View {
 }
 
 private struct LMSLeagueRow: View {
+    @Environment(AppModel.self) private var appModel
     let card: LMS.Card
 
     var body: some View {
@@ -134,7 +135,8 @@ private struct LMSLeagueRow: View {
                     .font(.headline)
                     .foregroundStyle(ToolkitColor.primaryText)
                 FactLine(card.detail)
-                FactLine(card.line)
+                // A finished league names its winners.
+                FactLine(NameMask(names: appModel.blockedNames.names(in: card.id))(card.line))
                 if let entry = card.entry { Text(entry) }
                 if let deadline = card.deadline { Text(deadline) }
                 if card.needsPick {

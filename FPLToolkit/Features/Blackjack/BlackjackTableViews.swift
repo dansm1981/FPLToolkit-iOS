@@ -179,6 +179,7 @@ private struct BlackjackTableRow: View {
 
 /// When your players are on, and what their next goal would do.
 struct BlackjackWeekSection: View {
+    @Environment(\.nameMask) private var mask
     let mine: Blackjack.Week
     /// Set when the whole league's players can be shown too.
     let everyone: Blackjack.Week?
@@ -213,7 +214,7 @@ struct BlackjackWeekSection: View {
                                     .font(.subheadline.weight(.semibold))
                                     .foregroundStyle(ToolkitColor.primaryText)
                                 Text(player.detail)
-                                if let story = player.story { Text(story).foregroundStyle(ToolkitColor.primaryText) }
+                                if let story = player.story { Text(mask(story)).foregroundStyle(ToolkitColor.primaryText) }
                                 if let field = player.field { Text(field) }
                             }
                             .font(.footnote)
