@@ -50,10 +50,17 @@ struct LMSMatchPicker: View {
                 .strokeBorder(on ? ToolkitColor.accent : ToolkitColor.border, lineWidth: on ? 2 : 1))
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(LMSClubButtonStyle())
         .disabled(!side.available)
         .accessibilityLabel("\(side.name), \(side.note). \(side.line)")
         .accessibilityAddTraits(on ? .isSelected : [])
+    }
+}
+
+/// Leaves a used club at full strength: the plain style fades disabled text, and "Used R1" has to be read.
+private struct LMSClubButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label.opacity(configuration.isPressed ? 0.7 : 1)
     }
 }
 
@@ -96,30 +103,46 @@ struct LMSMatchesSection: View {
             CardGroup {
                 ForEach(Array(matches.rows.enumerated()), id: \.element.id) { index, row in
                     if index > 0 { RowDivider() }
-                    HStack(spacing: ToolkitSpace.sm) {
-                        Text(row.home)
-                            .multilineTextAlignment(.trailing)
-                            .frame(maxWidth: .infinity, alignment: .trailing)
-                        VStack(spacing: 0) {
-                            Text(row.score).fontWeight(.semibold).monospacedDigit()
-                            if let note = row.note {
-                                Text(note).font(.caption2).foregroundStyle(ToolkitColor.secondaryText)
-                            }
-                        }
-                        .fixedSize()
-                        Text(row.away)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                    }
-                    .font(.subheadline)
-                    .foregroundStyle(ToolkitColor.primaryText)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .padding(.horizontal, ToolkitSpace.md)
-                    .padding(.vertical, ToolkitSpace.md)
-                    .accessibilityElement(children: .combine)
+                    LMSMatchRow(row: row)
                 }
             }
             if let footnote = matches.footnote { GameNote(footnote) }
         }
+    }
+}
+
+/// One line for a match, or its clubs above and below the score at the largest text sizes, where a
+/// club's name doesn't fit in half the width.
+private struct LMSMatchRow: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
+    let row: LMS.Matches.Row
+
+    var body: some View {
+        let stacked = typeSize.isAccessibilitySize
+        let layout = stacked
+            ? AnyLayout(VStackLayout(spacing: 2))
+            : AnyLayout(HStackLayout(spacing: ToolkitSpace.sm))
+        layout {
+            Text(row.home)
+                .multilineTextAlignment(stacked ? .center : .trailing)
+                .frame(maxWidth: .infinity, alignment: stacked ? .center : .trailing)
+            VStack(spacing: 0) {
+                Text(row.score).fontWeight(.semibold).monospacedDigit()
+                if let note = row.note {
+                    Text(note).font(.caption2).foregroundStyle(ToolkitColor.secondaryText)
+                }
+            }
+            .fixedSize()
+            Text(row.away)
+                .multilineTextAlignment(stacked ? .center : .leading)
+                .frame(maxWidth: .infinity, alignment: stacked ? .center : .leading)
+        }
+        .font(.subheadline)
+        .foregroundStyle(ToolkitColor.primaryText)
+        .fixedSize(horizontal: false, vertical: true)
+        .padding(.horizontal, ToolkitSpace.md)
+        .padding(.vertical, ToolkitSpace.md)
+        .accessibilityElement(children: .combine)
     }
 }
 
@@ -192,6 +215,8 @@ struct LMSStandingsSection: View {
                     Button { filter = f } label: {
                         FilterChipLabel(text: "\(f.rawValue) (\(standings.rows.count(where: f.shows)))",
                                         active: f == filter, menu: false)
+                            // The whole 44 points, not only the 36 of the capsule.
+                            .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
                     .accessibilityAddTraits(f == filter ? .isSelected : [])
