@@ -21,7 +21,8 @@ final class ScreenAuditTests: XCTestCase {
 
     private func launch(_ arguments: [String]) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = arguments
+        // These tours cover the odds, which the server may have hidden.
+        app.launchArguments = arguments + ["-forceMatchOdds", "YES"]
         app.launch()
         return app
     }

@@ -120,6 +120,15 @@ final class AppModel {
         (signInOptions != nil || account.isSignedIn) && bootstrap?.value.config.features.lms == true
     }
 
+    /// Match odds and the squad's odds, while the server has a source for them.
+    var showsMatchOdds: Bool {
+        #if DEBUG
+        // `-forceMatchOdds YES` shows them anyway.
+        if UserDefaults.standard.bool(forKey: "forceMatchOdds") { return true }
+        #endif
+        return bootstrap?.value.config.features.matchOdds == true
+    }
+
     /// How to sign in, once the server opens it; nil hides every way in.
     var signInOptions: Bootstrap.Config.SignIn? {
         #if DEBUG
