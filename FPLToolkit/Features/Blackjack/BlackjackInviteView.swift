@@ -71,7 +71,7 @@ struct BlackjackInviteView: View {
             join(invite)
         }
         SectionLabel(text: "The rules")
-        GameRulesList(game: .blackjack, sentences: invite.sentences, assisted: invite.assisted, description: invite.description,
+        GameRulesList(game: .blackjack, league: invite.name, sentences: invite.sentences, assisted: invite.assisted, description: invite.description,
                            prizeNote: invite.prizeNote, prizeDisclaimer: invite.prizeDisclaimer)
     }
 

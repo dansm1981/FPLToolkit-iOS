@@ -34,8 +34,11 @@ enum MatchdayActivity {
 
     static func start(_ live: LiveTeam, entryId: Int, updated: Date?, session: DeviceSession) throws {
         // One at a time: a new gameweek replaces any older one.
-        for activity in Activity<MatchdayActivityAttributes>.activities where activity.attributes.entryId == entryId {
-            Task { await activity.end(nil, dismissalPolicy: .immediate) }
+        let older = Set(Activity<MatchdayActivityAttributes>.activities.filter { $0.attributes.entryId == entryId }.map(\.id))
+        Task {
+            for activity in Activity<MatchdayActivityAttributes>.activities where older.contains(activity.id) {
+                await activity.end(nil, dismissalPolicy: .immediate)
+            }
         }
         let attributes = MatchdayActivityAttributes(entryId: entryId, gameweek: live.gameweek)
         let content = ActivityContent(state: state(live, updated: updated), staleDate: Date.now.addingTimeInterval(staleAfter))

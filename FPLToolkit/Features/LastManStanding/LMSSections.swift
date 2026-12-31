@@ -162,6 +162,7 @@ struct LMSUpdates: View {
 
 /// A heading, a sentence and when, in one spoken line. Any part may be missing.
 private struct LMSTextRow: View {
+    @Environment(\.nameMask) private var mask
     let title: String?
     let text: String
     var detail: String?
@@ -169,11 +170,11 @@ private struct LMSTextRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
             if let title {
-                Text(title)
+                Text(mask(title))
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(ToolkitColor.primaryText)
             }
-            Text(text)
+            Text(mask(text))
                 .font(.subheadline)
                 .foregroundStyle(title == nil ? ToolkitColor.primaryText : ToolkitColor.secondaryText)
             if let detail {
@@ -204,6 +205,7 @@ struct LMSStandingsSection: View {
         }
     }
 
+    let leagueId: String
     let standings: LMS.Standings
     @State private var filter: Filter = .all
 
@@ -229,7 +231,7 @@ struct LMSStandingsSection: View {
                 CardGroup {
                     ForEach(Array(rows.enumerated()), id: \.element.id) { index, row in
                         if index > 0 { RowDivider() }
-                        LMSStandingRow(row: row)
+                        LMSStandingRow(leagueId: leagueId, row: row)
                     }
                 }
             }
@@ -239,6 +241,8 @@ struct LMSStandingsSection: View {
 
 /// A player; opening the row shows every round.
 private struct LMSStandingRow: View {
+    @Environment(\.nameMask) private var mask
+    let leagueId: String
     let row: LMS.Standings.Row
     @State private var open = false
 
@@ -247,7 +251,7 @@ private struct LMSStandingRow: View {
             Button { open.toggle() } label: {
                 HStack(spacing: ToolkitSpace.md) {
                     VStack(alignment: .leading, spacing: 3) {
-                        Text(row.mine ? "\(row.name) (you)" : row.name)
+                        Text(row.mine ? "\(row.name) (you)" : mask(row.name))
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(ToolkitColor.primaryText)
                         FactLine(row.status)
@@ -277,9 +281,14 @@ private struct LMSStandingRow: View {
             .accessibilityValue(open ? "Expanded" : "Collapsed")
             .accessibilityHint("Shows every round")
             if open {
-                LMSEntryHistory(entryId: row.entryId)
-                    .padding(.horizontal, 15)
-                    .padding(.bottom, ToolkitSpace.md)
+                VStack(alignment: .leading, spacing: ToolkitSpace.sm) {
+                    LMSEntryHistory(entryId: row.entryId)
+                    if !row.mine {
+                        GamePersonActions(game: .lastManStanding, leagueId: leagueId, name: row.name)
+                    }
+                }
+                .padding(.horizontal, 15)
+                .padding(.bottom, ToolkitSpace.md)
             }
         }
         .background(row.mine ? ToolkitColor.goldTag : .clear)
@@ -318,6 +327,7 @@ private struct LMSEntryHistory: View {
 // MARK: - History
 
 struct LMSHistorySection: View {
+    @Environment(\.nameMask) private var mask
     let league: LMS.League
     /// Another competition in this league.
     let onOpen: @MainActor (String) -> Void
@@ -342,7 +352,7 @@ struct LMSHistorySection: View {
                 CardGroup {
                     ForEach(Array(league.competitions.enumerated()), id: \.element.id) { index, other in
                         if index > 0 { RowDivider() }
-                        LinkRow(title: other.name, detail: other.detail) { onOpen(other.id) }
+                        LinkRow(title: other.name, detail: mask(other.detail)) { onOpen(other.id) }
                     }
                 }
             }
@@ -360,11 +370,12 @@ struct LMSHistorySection: View {
 // MARK: - Rules
 
 struct LMSRulesSection: View {
+    let leagueId: String
     let rules: LMS.Rules
 
     var body: some View {
         GameNote(rules.summary)
-        GameRulesList(game: .lastManStanding, sentences: rules.sentences, description: rules.description,
+        GameRulesList(game: .lastManStanding, league: leagueId, sentences: rules.sentences, description: rules.description,
                       prizeNote: rules.prizeNote, prizeDisclaimer: rules.prizeDisclaimer)
         ForEach(rules.groups) { group in
             VStack(alignment: .leading, spacing: ToolkitSpace.sm) {

@@ -42,6 +42,8 @@ final class AppModel {
     let blackjack: BlackjackStore
     /// Last Man Standing leagues (the last row of Settings).
     let lms: LMSStore
+    /// Other players' names hidden on this iPhone, in both games.
+    let blockedNames: BlockedNames
     /// The FPL Toolkit account this iPhone is signed in to, if any.
     @ObservationIgnored private(set) lazy var account: AccountStore = AccountStore(
         repository: AccountRepository(session: deviceSession)
@@ -77,6 +79,7 @@ final class AppModel {
         self.rivals = RivalsStore(repository: RivalsRepository(session: session))
         self.blackjack = BlackjackStore(repository: BlackjackRepository(session: session), defaults: defaults)
         self.lms = LMSStore(repository: LMSRepository(session: session), defaults: defaults)
+        self.blockedNames = BlockedNames(defaults: defaults)
         self.cache = cache
         self.defaults = defaults
         let stored = defaults.integer(forKey: Keys.entryId)
@@ -221,6 +224,7 @@ final class AppModel {
         shortlist.reset()
         blackjack.reset()
         lms.reset()
+        blockedNames.reset()
         leagues.reset()
         rivals.reset()
         MatchdayWatch.forget()
