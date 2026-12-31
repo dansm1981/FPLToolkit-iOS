@@ -13,13 +13,16 @@ enum PlanLayout: String, CaseIterable, Identifiable {
 struct DraftView: View {
     @Environment(AppModel.self) private var appModel
     @State private var model: DraftModel
+    /// Every plan there is to switch between, this one included.
+    let planCount: Int
     /// Opens the plan switcher.
     let onSwitch: () -> Void
     /// The plan was deleted: the Planner picks another.
     let onDeleted: () -> Void
 
-    init(id: String, repository: PlannerRepository, onSwitch: @escaping () -> Void, onDeleted: @escaping () -> Void) {
+    init(id: String, repository: PlannerRepository, planCount: Int, onSwitch: @escaping () -> Void, onDeleted: @escaping () -> Void) {
         _model = State(initialValue: DraftModel(id: id, repository: repository))
+        self.planCount = planCount
         self.onSwitch = onSwitch
         self.onDeleted = onDeleted
     }
@@ -35,7 +38,7 @@ struct DraftView: View {
             case .failed(let copy):
                 ErrorStateView(copy: copy) { Task { await model.resource.retry() } }
             case .loaded(let loaded):
-                DraftContent(draft: loaded.value, model: model, onSwitch: onSwitch, onDeleted: onDeleted)
+                DraftContent(draft: loaded.value, model: model, planCount: planCount, onSwitch: onSwitch, onDeleted: onDeleted)
             }
         }
         .task {
@@ -51,6 +54,7 @@ private struct DraftContent: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     let draft: PlannerDraft
     let model: DraftModel
+    let planCount: Int
     let onSwitch: () -> Void
     let onDeleted: () -> Void
     /// The player whose menu is open.
@@ -93,7 +97,7 @@ private struct DraftContent: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: ToolkitSpace.lg) {
-                PlanHeader(draft: draft, model: model, onSwitch: onSwitch, onSource: { showingPlanSource = true }) {
+                PlanHeader(draft: draft, model: model, planCount: planCount, onSwitch: onSwitch, onSource: { showingPlanSource = true }) {
                     draftMenu
                 }
                 PlanWeekCard(draft: draft, model: model, onMoney: { editingMoney = true })
@@ -343,6 +347,7 @@ private struct DraftContent: View {
 private struct PlanHeader<MenuContent: View>: View {
     let draft: PlannerDraft
     let model: DraftModel
+    let planCount: Int
     let onSwitch: () -> Void
     let onSource: () -> Void
     @ViewBuilder let menu: () -> MenuContent
@@ -366,7 +371,7 @@ private struct PlanHeader<MenuContent: View>: View {
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("Plan: \(draft.name)")
+                .accessibilityLabel(planCount > 1 ? "Plan: \(draft.name), one of \(planCount)" : "Plan: \(draft.name)")
                 .accessibilityHint("Switch plan, start a new one, or open your FPL team")
                 Spacer(minLength: ToolkitSpace.sm)
                 if model.isApplying {
@@ -391,6 +396,16 @@ private struct PlanHeader<MenuContent: View>: View {
                         .contentShape(Rectangle())
                 }
                 .accessibilityLabel("Plan options")
+            }
+            // Without this, an account's other plans are easy to miss (Dan, 31 Dec).
+            if planCount > 1 {
+                Button("Switch between \(planCount) plans", action: onSwitch)
+                    .buttonStyle(.plain)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(ToolkitColor.accent)
+                    .frame(minHeight: 44)
+                    // The plan's name already opens the switcher, and says so.
+                    .accessibilityHidden(true)
             }
             Button(action: onSource) {
                 HStack(spacing: 4) {

@@ -68,8 +68,9 @@ struct TodayView: View {
                         async let teamReload: Void = team?.load(bypassCache: true) ?? ()
                         async let draftsReload: Void = drafts?.load(bypassCache: true) ?? ()
                         async let rivalsReload: Void = appModel.rivals.load()
+                        async let leaguesReload: Void = appModel.leagues.load()
                         await resource.load(bypassCache: true)
-                        _ = await (liveReload, teamReload, draftsReload, rivalsReload)
+                        _ = await (liveReload, teamReload, draftsReload, rivalsReload, leaguesReload)
                     }
                 }
             }

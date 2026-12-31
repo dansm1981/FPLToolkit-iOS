@@ -178,8 +178,8 @@ final class AppModel {
         connect(entryId: entryId)
     }
 
-    /// Plans, shortlist and Blackjack leagues are now the account's (or, signed out, this iPhone's
-    /// again). The watch list, mini-leagues and alerts belong to the iPhone and stay.
+    /// Plans, shortlist, mini-leagues and Blackjack leagues are now the account's (or, signed out, this
+    /// iPhone's again, which keeps its copy of the mini-leagues). The watch list and alerts stay.
     private func accountChanged(signedIn: Bool) async {
         shortlist.reset()
         defaults.set(signedIn, forKey: Keys.usedAccount)
@@ -196,6 +196,8 @@ final class AppModel {
             // Its shortlist joins this iPhone's stars, as on any other launch.
             starListsMerged = false
             await mergeStarLists()
+            // The server joins the account's mini-leagues with this iPhone's.
+            await leagues.load()
         }
     }
 
