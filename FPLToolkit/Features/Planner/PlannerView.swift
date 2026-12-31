@@ -97,7 +97,7 @@ struct PlannerView: View {
     @ViewBuilder
     private func workspace(_ drafts: [PlannerDraftSummary]) -> some View {
         if let id = currentId(drafts) {
-            DraftView(id: id, repository: appModel.plannerRepository,
+            DraftView(id: id, repository: appModel.plannerRepository, planCount: drafts.count,
                       onSwitch: { showingSwitch = true },
                       onDeleted: { Task { await afterDelete() } })
                 .id(id)

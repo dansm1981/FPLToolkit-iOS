@@ -84,7 +84,7 @@ The same accounts as the website (`docs/mobile-account-api.md` in happy-backend-
 - The app sends proof once (`API/AccountDTOs.swift`) and the server links this device to the account. The app keeps no session, token or password.
 - Google opens in the system's sign-in window (`GoogleSignIn`), without Google's library. Its client ID comes from bootstrap.
 - Apple needs the Sign in with Apple capability on the App ID (`Config/FPLToolkit.entitlements`).
-- Plans, shortlist and the games' leagues belong to the account. The watch list, mini-leagues and alerts stay with the iPhone.
+- Plans, shortlist, mini-leagues and the games' leagues belong to the account. The watch list, rivals and alerts stay with the iPhone.
 
 ## Push notifications
 
