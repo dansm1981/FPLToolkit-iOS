@@ -34,6 +34,11 @@ struct BlackjackLeagueView: View {
     }
 
     private var repository: BlackjackRepository { appModel.blackjack.repository }
+    /// None for the example, whose people are made up.
+    private var leagueId: String? {
+        if case .league(let id) = source { id } else { nil }
+    }
+    private var mask: NameMask { NameMask(names: leagueId.map(appModel.blockedNames.names) ?? []) }
 
     var body: some View {
         ScrollView {
@@ -51,6 +56,7 @@ struct BlackjackLeagueView: View {
             .padding(.horizontal, ToolkitSpace.page)
             .padding(.bottom, ToolkitSpace.section)
         }
+        .environment(\.nameMask, mask)
         .toolkitScreen()
         .navigationTitle(league?.name ?? "Football Blackjack")
         .navigationBarTitleDisplayMode(.inline)
@@ -108,7 +114,7 @@ struct BlackjackLeagueView: View {
             VStack(alignment: .leading, spacing: 3) {
                 GameNote(league.subtitle)
                 if let headline = league.headline {
-                    Text(headline.text)
+                    Text(mask(headline.text))
                         .font(.title3.weight(.bold))
                         .foregroundStyle(ToolkitColor.primaryText)
                     if let detail = headline.detail { GameNote(detail) }
@@ -170,7 +176,7 @@ struct BlackjackLeagueView: View {
         case .hands:
             BlackjackHandsSection(league: league, acting: acting, onPick: { picking = PickTarget(handNo: $0) }, onAct: act)
         case .table:
-            BlackjackTableSection(played: league.played, message: league.tableMessage)
+            BlackjackTableSection(leagueId: leagueId, played: league.played, message: league.tableMessage)
         case .week:
             BlackjackWeekSection(mine: league.week, everyone: league.weekEveryone)
         case .rules:
@@ -441,7 +447,7 @@ private struct BlackjackRulesSection: View {
         let rules = league.rules
         VStack(alignment: .leading, spacing: ToolkitSpace.lg) {
             GameNote(rules.summary)
-            GameRulesList(game: .blackjack, sentences: rules.sentences, assisted: rules.assisted, description: rules.description,
+            GameRulesList(game: .blackjack, league: league.id, sentences: rules.sentences, assisted: rules.assisted, description: rules.description,
                                prizeNote: rules.prizeNote, prizeDisclaimer: rules.prizeDisclaimer)
             SectionLabel(text: "What each status means")
             ToolkitCard {

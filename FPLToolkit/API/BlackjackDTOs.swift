@@ -178,6 +178,8 @@ enum Blackjack {
         struct Row: Decodable, Sendable, Identifiable {
             let id: String
             let name: String
+            /// Whose hand it is; `name` can add which hand.
+            let person: String?
             let title: String
             let mine: Bool
             let rank: Int?

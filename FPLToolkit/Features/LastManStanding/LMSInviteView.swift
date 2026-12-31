@@ -72,7 +72,7 @@ struct LMSInviteView: View {
         }
         SectionLabel(text: "The rules")
         GameNote(invite.rules)
-        GameRulesList(game: .lastManStanding, sentences: invite.sentences, description: invite.description,
+        GameRulesList(game: .lastManStanding, league: invite.name, sentences: invite.sentences, description: invite.description,
                            prizeNote: invite.prizeNote, prizeDisclaimer: invite.prizeDisclaimer)
     }
 

@@ -14,6 +14,13 @@ enum Game {
         }
     }
 
+    var title: String {
+        switch self {
+        case .blackjack: "Football Blackjack"
+        case .lastManStanding: "Last Man Standing"
+        }
+    }
+
     /// Beside each rule; decorative.
     var symbol: String {
         switch self {
@@ -67,11 +74,12 @@ struct GameSignInCard: View {
 
 /// A line the server wants you to see, in its tone.
 struct GameNotice: View {
+    @Environment(\.nameMask) private var mask
     let tone: GameTone
     let text: String
 
     var body: some View {
-        Text(text)
+        Text(mask(text))
             .font(.footnote)
             .foregroundStyle(tone.foreground)
             .fixedSize(horizontal: false, vertical: true)
@@ -83,13 +91,14 @@ struct GameNotice: View {
 }
 
 struct GameMessageCard: View {
+    @Environment(\.nameMask) private var mask
     let title: String
     var text: String?
 
     var body: some View {
         ToolkitCard {
             VStack(alignment: .leading, spacing: ToolkitSpace.xs) {
-                Text(title)
+                Text(mask(title))
                     .font(.headline)
                     .foregroundStyle(ToolkitColor.primaryText)
                 if let text { GameNote(text) }
@@ -101,11 +110,12 @@ struct GameMessageCard: View {
 
 /// Quiet supporting text.
 struct GameNote: View {
+    @Environment(\.nameMask) private var mask
     let text: String
     init(_ text: String) { self.text = text }
 
     var body: some View {
-        Text(text)
+        Text(mask(text))
             .font(.subheadline)
             .foregroundStyle(ToolkitColor.secondaryText)
             .fixedSize(horizontal: false, vertical: true)
@@ -115,6 +125,8 @@ struct GameNote: View {
 /// The rules as sentences, with anything the organiser added.
 struct GameRulesList: View {
     let game: Game
+    /// For a report: the league's id, or its name on an invite.
+    let league: String
     let sentences: [String]
     var assisted: String?
     let description: String?
@@ -142,6 +154,7 @@ struct GameRulesList: View {
                         .foregroundStyle(ToolkitColor.secondaryText)
                         .fixedSize(horizontal: false, vertical: true)
                 }
+                GameReportButton(title: "Report this league", game: game, league: league)
             }
         }
     }

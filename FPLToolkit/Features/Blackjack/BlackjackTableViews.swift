@@ -2,6 +2,8 @@ import SwiftUI
 
 /// Everyone's hands, once entries have closed. In the server's order; tap one for its players.
 struct BlackjackTableSection: View {
+    /// None for the example, whose people are made up.
+    let leagueId: String?
     @Environment(\.dynamicTypeSize) private var typeSize
     /// One width for every band's label, so the bars start level at any text size.
     @ScaledMetric(relativeTo: .subheadline) private var bandLabelWidth: CGFloat = 52
@@ -43,9 +45,14 @@ struct BlackjackTableSection: View {
                 .buttonStyle(.plain)
                 .accessibilityHint(isOpen ? "Hides the players" : "Shows the players")
                 if isOpen {
-                    BlackjackHandDetail(row: row)
-                        .padding(.horizontal, 15)
-                        .padding(.bottom, ToolkitSpace.md)
+                    VStack(alignment: .leading, spacing: ToolkitSpace.sm) {
+                        BlackjackHandDetail(row: row)
+                        if let leagueId, !row.mine {
+                            GamePersonActions(game: .blackjack, leagueId: leagueId, name: row.person ?? row.name)
+                        }
+                    }
+                    .padding(.horizontal, 15)
+                    .padding(.bottom, ToolkitSpace.md)
                 }
             }
         }
@@ -125,6 +132,7 @@ struct BlackjackTableSection: View {
 }
 
 private struct BlackjackTableRow: View {
+    @Environment(\.nameMask) private var mask
     @Environment(\.dynamicTypeSize) private var typeSize
     let row: Blackjack.Played.Row
     let isOpen: Bool
@@ -137,7 +145,7 @@ private struct BlackjackTableRow: View {
                 .frame(minWidth: 24, alignment: .leading)
                 .accessibilityLabel(row.rankLabel)
             NameFigureRow {
-                Text(row.name)
+                Text(row.mine ? row.name : mask(row.name))
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(row.mine ? ToolkitColor.accent : ToolkitColor.primaryText)
             } details: {

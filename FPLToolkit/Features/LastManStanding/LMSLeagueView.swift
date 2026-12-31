@@ -48,6 +48,7 @@ struct LMSLeagueView: View {
             .padding(.horizontal, ToolkitSpace.page)
             .padding(.bottom, ToolkitSpace.section)
         }
+        .environment(\.nameMask, NameMask(names: appModel.blockedNames.names(in: leagueId)))
         .toolkitScreen()
         .navigationTitle(league?.name ?? "Last Man Standing")
         .navigationBarTitleDisplayMode(.inline)
@@ -129,13 +130,13 @@ struct LMSLeagueView: View {
     private func content(_ league: LMS.League) -> some View {
         switch tab {
         case .round: round(league)
-        case .standings: LMSStandingsSection(standings: league.standings)
+        case .standings: LMSStandingsSection(leagueId: leagueId, standings: league.standings)
         case .history:
             LMSHistorySection(league: league) {
                 competition = $0
                 tab = .standings
             }
-        case .rules: LMSRulesSection(rules: league.rules)
+        case .rules: LMSRulesSection(leagueId: leagueId, rules: league.rules)
         }
     }
 
