@@ -399,13 +399,17 @@ private struct PlanHeader<MenuContent: View>: View {
             }
             // Without this, an account's other plans are easy to miss (Dan, 31 Dec).
             if planCount > 1 {
-                Button("Switch between \(planCount) plans", action: onSwitch)
-                    .buttonStyle(.plain)
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(ToolkitColor.accent)
-                    .frame(minHeight: 44)
-                    // The plan's name already opens the switcher, and says so.
-                    .accessibilityHidden(true)
+                Button(action: onSwitch) {
+                    Text("Switch between \(planCount) plans")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(ToolkitColor.accent)
+                        .multilineTextAlignment(.leading)
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                // The plan's name already opens the switcher, and says so.
+                .accessibilityHidden(true)
             }
             Button(action: onSource) {
                 HStack(spacing: 4) {
