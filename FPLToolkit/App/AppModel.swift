@@ -40,6 +40,8 @@ final class AppModel {
     let rivals: RivalsStore
     /// Football Blackjack leagues (Research → Games).
     let blackjack: BlackjackStore
+    /// Last Man Standing leagues (the last row of Settings).
+    let lms: LMSStore
     /// The FPL Toolkit account this iPhone is signed in to, if any.
     @ObservationIgnored private(set) lazy var account: AccountStore = AccountStore(
         repository: AccountRepository(session: deviceSession)
@@ -74,6 +76,7 @@ final class AppModel {
         self.leagues = LeaguesStore(repository: LeaguesRepository(session: session))
         self.rivals = RivalsStore(repository: RivalsRepository(session: session))
         self.blackjack = BlackjackStore(repository: BlackjackRepository(session: session), defaults: defaults)
+        self.lms = LMSStore(repository: LMSRepository(session: session), defaults: defaults)
         self.cache = cache
         self.defaults = defaults
         let stored = defaults.integer(forKey: Keys.entryId)
@@ -107,6 +110,11 @@ final class AppModel {
         #endif
         // Its leagues belong to an account, so there has to be a way to have one.
         return (signInOptions != nil || account.isSignedIn) && bootstrap?.value.config.features.blackjack == true
+    }
+
+    /// Last Man Standing, on the same terms.
+    var showsLastManStanding: Bool {
+        (signInOptions != nil || account.isSignedIn) && bootstrap?.value.config.features.lms == true
     }
 
     /// How to sign in, once the server opens it; nil hides every way in.
@@ -178,7 +186,7 @@ final class AppModel {
         connect(entryId: entryId)
     }
 
-    /// Plans, shortlist and Blackjack leagues are now the account's (or, signed out, this iPhone's
+    /// Plans, shortlist and the games' leagues are now the account's (or, signed out, this iPhone's
     /// again). The watch list, mini-leagues and alerts belong to the iPhone and stay.
     private func accountChanged(signedIn: Bool) async {
         shortlist.reset()
@@ -186,8 +194,10 @@ final class AppModel {
         if signedIn {
             // An invite opened before signing in is what they signed in for: keep it.
             await blackjack.load()
+            if showsLastManStanding { await lms.load() }
         } else {
             blackjack.reset()
+            lms.reset()
             LastDraft.forget()
         }
         cache.removeAll()
@@ -208,6 +218,7 @@ final class AppModel {
         LastDraft.forget()
         shortlist.reset()
         blackjack.reset()
+        lms.reset()
         leagues.reset()
         rivals.reset()
         MatchdayWatch.forget()

@@ -1,0 +1,25 @@
+{
+  "data": {
+    "invite": "Ch7Ku9bRS_tnKzgR.MUcdl2tRl6FWkfQK7jVm3WIFCiYakUtmBgRPDleWv0qmmaehIEaUHjwvTW4mhPvbyfOBtHuALGB62Qo06gtlmgy_TwDsiXqUcPbY_6_9e9ap6W8P",
+    "name": "Gosforth Friday Club",
+    "subtitle": "Run by Alex · Last Man Standing, free to play",
+    "leagueId": null,
+    "open": true,
+    "deadline": "Starts GW2. Save your first pick before Fri 21 Aug, 21:00 BST.",
+    "rules": "1 life · Automatic pick · Replay if everyone goes out",
+    "sentences": [
+      "Everyone has one life. A draw or defeat puts you out.",
+      "Miss a pick from round two and you get the first eligible unused club alphabetically.",
+      "If the remaining players all go out together, they replay the round with the lives they had."
+    ],
+    "description": null,
+    "prizeNote": null,
+    "prizeDisclaimer": "FPL Toolkit is free. We don’t collect money, verify prizes or pay winners. The organiser is responsible for any prize arrangements.",
+    "suggestedAlias": null
+  },
+  "meta": {
+    "apiVersion": "1",
+    "generatedAt": "2026-12-31T10:49:23.623Z",
+    "freshness": []
+  }
+}

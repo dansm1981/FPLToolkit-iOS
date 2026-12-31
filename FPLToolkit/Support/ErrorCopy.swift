@@ -54,6 +54,8 @@ struct ErrorCopy: Equatable {
             self.init(title: "That didn't go through", message: message, canRetry: false)
         case .server(.handConflict, let message, _):
             self.init(title: "This hand has changed", message: message, canRetry: true)
+        case .server(.pickConflict, let message, _):
+            self.init(title: "Your pick has changed", message: message, canRetry: true)
         case .server(_, let message, let retryable):
             self.init(title: "Something went wrong", message: message, canRetry: retryable)
         case .offline:

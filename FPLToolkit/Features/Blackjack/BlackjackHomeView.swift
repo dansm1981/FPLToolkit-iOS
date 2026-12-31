@@ -25,7 +25,7 @@ struct BlackjackHomeView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: ToolkitSpace.lg) {
-                BlackjackNote("Pick four Premier League players for the season. All four must score, the highest total up to 21 goals wins, and 22 is bust.")
+                GameNote("Pick four Premier League players for the season. All four must score, the highest total up to 21 goals wins, and 22 is bust.")
                 if let pending = store.pending {
                     CardGroup {
                         LinkRow(title: "Finish joining \(pending.league)", detail: "You opened this invite but haven't joined.",
@@ -69,12 +69,12 @@ struct BlackjackHomeView: View {
         if let leagues = store.leagues {
             if let error = store.error { ErrorBanner(copy: ErrorCopy(error)) }
             if leagues.active.isEmpty && leagues.past.isEmpty {
-                BlackjackMessageCard(title: "No leagues yet", text: "Join one with a code from a friend, or create your own.")
+                GameMessageCard(title: "No leagues yet", text: "Join one with a code from a friend, or create your own.")
             }
             group("Your leagues", leagues.active)
             group("Past leagues", leagues.past)
         } else if let error = store.error {
-            BlackjackFailureView(error: error) { Task { await store.load() } }
+            GameFailureView(game: .blackjack, error: error) { Task { await store.load() } }
         } else {
             SkeletonCards(caption: "Loading your leagues…", count: 1)
         }
@@ -101,7 +101,7 @@ struct BlackjackHomeView: View {
             SectionLabel(text: "Join a league")
             ToolkitCard {
                 VStack(alignment: .leading, spacing: ToolkitSpace.md) {
-                    BlackjackField(label: "Invite code or link", prompt: "ABCD-EFGH", text: $inviteText)
+                    GameField(label: "Invite code or link", prompt: "ABCD-EFGH", text: $inviteText)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
                         .submitLabel(.go)

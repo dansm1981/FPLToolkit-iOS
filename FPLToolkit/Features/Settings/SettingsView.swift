@@ -1,7 +1,8 @@
 import SwiftUI
 
 /// Settings: the connected team, Data & sources, "Change team", and About (the unofficial
-/// disclosure and who makes the app).
+/// disclosure and who makes the app). Last Man Standing is at the bottom (Dan, 31 Dec): only some
+/// people play it.
 struct SettingsView: View {
     @Environment(AppModel.self) private var appModel
     @Environment(\.dismiss) private var dismiss
@@ -92,6 +93,17 @@ struct SettingsView: View {
                     LabeledContent("Version", value: Self.version)
                 }
                 .listRowBackground(ToolkitColor.surface)
+
+                if appModel.showsLastManStanding {
+                    Section("Games") {
+                        NavigationLink {
+                            LMSHomeView()
+                        } label: {
+                            Label("Last Man Standing", systemImage: "figure.stand")
+                        }
+                    }
+                    .listRowBackground(ToolkitColor.surface)
+                }
 
                 if BuildChannel.isBeta, entryId != nil {
                     Section("Developer") {

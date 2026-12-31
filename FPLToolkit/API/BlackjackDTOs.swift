@@ -391,27 +391,7 @@ enum Blackjack {
 
     // MARK: Shared
 
-    enum Tone: String, FallbackDecodable {
-        case good, warn, bad, info
-        static let fallback = Self.info
-
-        var foreground: Color {
-            switch self {
-            case .good: ToolkitColor.positive
-            case .warn: ToolkitColor.warning
-            case .bad: ToolkitColor.error
-            case .info: ToolkitColor.information
-            }
-        }
-        var fill: Color {
-            switch self {
-            case .good: ToolkitColor.positiveFill
-            case .warn: ToolkitColor.warningFill
-            case .bad: ToolkitColor.errorFill
-            case .info: ToolkitColor.informationFill
-            }
-        }
-    }
+    typealias Tone = GameTone
 
     /// The colour an organiser picks for their league.
     enum Accent: String, FallbackDecodable, CaseIterable, Identifiable {

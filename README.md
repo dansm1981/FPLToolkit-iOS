@@ -46,7 +46,7 @@ FPLToolkit/
                   WatchRepository + WatchStore (the device's watch list, shared by Watch and player sheets)
   Design/         ToolkitTheme (colours from Assets.xcassets, spacing, buttons, pills)
   Components/     InsightCard, "What we checked", skeletons, saved-data banner, error state
-  Features/       Account (signing in, sign out and delete in Settings), Blackjack (Football Blackjack leagues), Onboarding (S01–S03, S24), Today (S05/S06/S23/S27), Team (S07), Player (S08/S09/S29),
+  Features/       Account (signing in, sign out and delete in Settings), Blackjack (Football Blackjack leagues), LastManStanding (its leagues and picks, from the last row of Settings), Games (what the two share), Onboarding (S01–S03, S24), Today (S05/S06/S23/S27), Team (S07), Player (S08/S09/S29),
                   Watch (S10), Settings (disclosure, change team, reset app data)
   Support/        Formatting, Team ID input parsing, error copy, preview fixtures
 FPLToolkitTests/  decoding of every fixture, cache, input parsing, error copy (Swift Testing)
@@ -84,7 +84,7 @@ The same accounts as the website (`docs/mobile-account-api.md` in happy-backend-
 - The app sends proof once (`API/AccountDTOs.swift`) and the server links this device to the account. The app keeps no session, token or password.
 - Google opens in the system's sign-in window (`GoogleSignIn`), without Google's library. Its client ID comes from bootstrap.
 - Apple needs the Sign in with Apple capability on the App ID (`Config/FPLToolkit.entitlements`).
-- Plans, shortlist and Blackjack leagues belong to the account. The watch list, mini-leagues and alerts stay with the iPhone.
+- Plans, shortlist and the games' leagues belong to the account. The watch list, mini-leagues and alerts stay with the iPhone.
 
 ## Push notifications
 
@@ -113,6 +113,7 @@ Built and waiting for the paid Apple Developer team (see `docs/mobile/push-launc
 | `watch-squad.json`, `watch-squad-and-manual.json`, `watch-squad-off.json` | the watch list following the squad; with manual picks (one also in the squad); with the squad switched off (manual watch kept) |
 | `players-search-pal.json` | `GET /players/search?q=pal` (from happy-backend-pal#4, before it was merged) |
 | `blackjack-*.json` | Football Blackjack (happy-backend-pal#126), from its API tests rather than the live site: made-up leagues, players and invite codes. Regenerate with `BJ_FIXTURES=<this folder> npx vitest run src/lib/mobile/blackjack.test.ts` there |
+| `lms-*.json` | Last Man Standing, from its API tests in happy-backend-pal: a made-up league. Regenerate with `LMS_FIXTURES=<this folder> npx vitest run src/lib/mobile/lms.test.ts` there |
 | `alerts-empty.json`, `error-unauthorized.json` | the alert history before pushes exist; a wrong device secret (401) |
 | `review-status.json` | team review and Ask for one plan; written by hand to the server's shapes, with made-up players |
 

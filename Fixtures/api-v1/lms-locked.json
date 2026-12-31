@@ -1,0 +1,205 @@
+{
+  "data": {
+    "id": "5c300b9b-2fe3-4f8f-9e68-688aaadbc738",
+    "competitionId": "8e484df8-20ce-4197-af71-e30604b9860c",
+    "name": "Gosforth Friday Club",
+    "subtitle": "Round 1 · GW2 · 2 of 2 still in",
+    "standing": "1 life left",
+    "deadline": null,
+    "past": false,
+    "roundLabel": "Round 1",
+    "refreshAfter": 60,
+    "notices": [],
+    "updates": [],
+    "message": null,
+    "enter": null,
+    "picking": null,
+    "selection": {
+      "name": "Arsenal",
+      "line": "Home v Bournemouth, Sat 22 Aug, 16:00 BST",
+      "result": "Arsenal v Bournemouth",
+      "why": "Your saved pick."
+    },
+    "matches": {
+      "title": "GW2 matches",
+      "note": "Numbers in brackets show how many players picked that club.",
+      "rows": [
+        {
+          "id": 11,
+          "home": "Aston Villa",
+          "away": "Sunderland",
+          "score": "21:00",
+          "note": null
+        },
+        {
+          "id": 12,
+          "home": "Arsenal (1)",
+          "away": "Bournemouth",
+          "score": "16:00",
+          "note": null
+        },
+        {
+          "id": 13,
+          "home": "Spurs",
+          "away": "Brentford",
+          "score": "16:00",
+          "note": null
+        },
+        {
+          "id": 14,
+          "home": "Nott'm Forest",
+          "away": "Brighton",
+          "score": "16:00",
+          "note": null
+        },
+        {
+          "id": 15,
+          "home": "Newcastle (1)",
+          "away": "Chelsea",
+          "score": "16:00",
+          "note": null
+        },
+        {
+          "id": 16,
+          "home": "Man Utd",
+          "away": "Coventry",
+          "score": "16:00",
+          "note": null
+        },
+        {
+          "id": 17,
+          "home": "Man City",
+          "away": "Crystal Palace",
+          "score": "16:00",
+          "note": null
+        },
+        {
+          "id": 18,
+          "home": "Liverpool",
+          "away": "Everton",
+          "score": "16:00",
+          "note": null
+        },
+        {
+          "id": 19,
+          "home": "Leeds",
+          "away": "Fulham",
+          "score": "16:00",
+          "note": null
+        },
+        {
+          "id": 20,
+          "home": "Ipswich",
+          "away": "Hull",
+          "score": "16:00",
+          "note": null
+        }
+      ],
+      "footnote": null
+    },
+    "standings": {
+      "note": "Picks shown are from round 1, GW2. Open a player to see every round.",
+      "rows": [
+        {
+          "entryId": "eb6f1fa2-d67d-4292-96a7-18fa92fe7c79",
+          "name": "Alex",
+          "mine": false,
+          "in": true,
+          "out": false,
+          "status": "Still in · 1 life",
+          "pick": "Newcastle v Chelsea"
+        },
+        {
+          "entryId": "1e4b9ca8-7705-4cd2-9c19-aef9f88d9553",
+          "name": "Jo",
+          "mine": true,
+          "in": true,
+          "out": false,
+          "status": "Still in · 1 life",
+          "pick": "Arsenal v Bournemouth"
+        },
+        {
+          "entryId": "3389174c-b6e2-40a5-a141-d2e0801d068c",
+          "name": "Sam",
+          "mine": false,
+          "in": false,
+          "out": false,
+          "status": "Didn’t enter",
+          "pick": null
+        }
+      ]
+    },
+    "myEntryId": "1e4b9ca8-7705-4cd2-9c19-aef9f88d9553",
+    "rounds": [
+      {
+        "id": "6ca17e49-1d9e-4d30-b638-de37fb1e6245",
+        "title": "Round 1 · GW2",
+        "text": "In play"
+      }
+    ],
+    "allUpdates": [],
+    "competitions": [],
+    "rules": {
+      "summary": "1 life · Automatic pick · Replay if everyone goes out",
+      "sentences": [
+        "Everyone has one life. A draw or defeat puts you out.",
+        "Miss a pick from round two and you get the first eligible unused club alphabetically.",
+        "If the remaining players all go out together, they replay the round with the lives they had."
+      ],
+      "description": null,
+      "prizeNote": null,
+      "prizeDisclaimer": "FPL Toolkit is free. We don’t collect money, verify prizes or pay winners. The organiser is responsible for any prize arrangements.",
+      "groups": [
+        {
+          "title": "Picking a team",
+          "items": [
+            "Pick one Premier League club to win its match in each round. Different players can pick the same club.",
+            "You can use each club once per cycle. When you’ve used every club in the season’s list, a new cycle starts.",
+            "Save a first pick before the first deadline to enter. A competition needs two players ready, or that start is cancelled.",
+            "Change your pick as often as you like before the deadline. A club you drop before then doesn’t count as used.",
+            "If a club plays twice in the gameweek, choose which match counts."
+          ]
+        },
+        {
+          "title": "Deadlines",
+          "items": [
+            "Everyone’s picks close at the first kick-off of the gameweek, even if their own match is later. This isn’t the FPL deadline.",
+            "If a match moves earlier the deadline moves with it. A published deadline never moves later.",
+            "Picks stay hidden until they close, then everyone’s appear together.",
+            "From the second round you get at least 12 hours to pick. Gameweeks need eight or more scheduled matches to count."
+          ]
+        },
+        {
+          "title": "Results and lives",
+          "items": [
+            "The full-time score decides it. A win keeps your lives. A draw, including 0–0, or a defeat costs one. No lives left means you’re out.",
+            "The last player left wins, even if their final pick lost and cost a life.",
+            "Players who missed a pick in a strict league can’t come back in a replay or share a win.",
+            "If only one player in a strict league made a pick, they win by forfeit.",
+            "If the season ends first, everyone still in shares the win."
+          ]
+        },
+        {
+          "title": "Postponed matches",
+          "items": [
+            "Called off before the deadline: choose again. If you don’t, you get the first eligible unused club alphabetically, in strict leagues too.",
+            "Called off after the deadline: you go through without losing a life, and the club counts as used.",
+            "No unused club with a match: you get a bye and lose nothing.",
+            "A postponed match or a bye can’t decide the winner on its own. That round is replayed.",
+            "If the whole round is called off, it doesn’t count and every life and club is restored."
+          ]
+        }
+      ]
+    },
+    "emails": {
+      "on": false,
+      "hint": "One email two hours before a deadline if you haven’t picked, and alerts if your match is called off."
+    },
+    "manage": null
+  },
+  "meta": {
+    "apiVersion": "1",
+    "generatedAt": "2026-12-31T10:49:24.212Z",
+    "freshness": []
+  }
+}

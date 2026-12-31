@@ -1,0 +1,21 @@
+{
+  "data": {
+    "active": [
+      {
+        "id": "be72d696-cbef-4ed8-b88f-cdfd3355b5cb",
+        "name": "Gosforth Friday Club",
+        "detail": "Player",
+        "line": "Round 1 · 3 joined",
+        "entry": "You’re in with 1 life",
+        "deadline": "Picks close Fri 21 Aug, 21:00 BST (3 days left)",
+        "needsPick": true
+      }
+    ],
+    "past": []
+  },
+  "meta": {
+    "apiVersion": "1",
+    "generatedAt": "2026-12-31T10:49:23.746Z",
+    "freshness": []
+  }
+}
