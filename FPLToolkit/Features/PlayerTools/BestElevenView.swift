@@ -201,7 +201,7 @@ struct BestElevenView: View {
                 _ = try await appModel.plannerRepository.apply(action, to: id)
                 appModel.planEdits += 1
             } catch let error as APIError {
-                saveError = ErrorCopy(error)
+                saveError = ErrorCopy(saving: error)
                 return
             } catch { return }
         }

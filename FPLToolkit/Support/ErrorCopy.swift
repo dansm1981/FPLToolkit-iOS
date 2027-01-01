@@ -82,6 +82,18 @@ struct ErrorCopy: Equatable {
         }
     }
 
+    /// A change to a plan that didn't go through: nothing was being loaded, and no Team ID is in doubt.
+    init(saving error: APIError) {
+        switch error {
+        case .server(.dataUnavailable, _, _), .server(.internal, _, _), .server(.upstreamUnavailable, _, _), .server(.rateLimited, _, _):
+            self.init(title: "We couldn't save that just now",
+                      message: "Something went wrong on our side. Try again in a few minutes.",
+                      canRetry: true)
+        default:
+            self.init(error)
+        }
+    }
+
     static let invalidInput = ErrorCopy(
         title: "That doesn't look like an FPL Team ID",
         message: "Enter the number from your FPL Points page, or paste your team's link.",

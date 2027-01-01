@@ -180,7 +180,10 @@ struct PlayerScreenerView: View {
             // The price is already beside the club.
             FigurePlayerRow(playerId: row.playerId, player: player, main: figure(data.query.sort),
                             others: data.query.cols.filter { $0 != data.query.sort && $0 != "price" }.map(figure))
-            PlayerQuickActions(playerId: row.playerId, name: player?.webName ?? "player", outcome: $outcome)
+            // One above the other: side by side they leave too little room for a name and its figure.
+            VStack(spacing: 0) {
+                PlayerQuickActions(playerId: row.playerId, name: player?.webName ?? "player", outcome: $outcome)
+            }
         }
     }
 }

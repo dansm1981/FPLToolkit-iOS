@@ -30,4 +30,15 @@ struct ErrorCopyTests {
         #expect(down.message.contains("doesn't mean your ID is wrong"))
         #expect(Set([invalid.title, notFound.title, down.title]).count == 3)
     }
+
+    @Test func aFailedSaveDoesntTalkOfLoading() {
+        for code in [APIErrorCode.internal, .dataUnavailable, .upstreamUnavailable, .rateLimited] {
+            let copy = ErrorCopy(saving: .server(code: code, message: "", retryable: true))
+            #expect(copy.title == "We couldn't save that just now")
+            #expect(copy.canRetry)
+        }
+        // The server's reason still shows when it refuses the change.
+        #expect(ErrorCopy(saving: .server(code: .invalidAction, message: "No projections yet.", retryable: false)).message == "No projections yet.")
+        #expect(ErrorCopy(saving: .offline) == ErrorCopy(.offline))
+    }
 }

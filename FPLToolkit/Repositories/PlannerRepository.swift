@@ -263,7 +263,7 @@ final class DraftModel {
             try await work()
             return true
         } catch let error as APIError {
-            actionError = ErrorCopy(error)
+            actionError = ErrorCopy(saving: error)
             return false
         } catch {
             return false
