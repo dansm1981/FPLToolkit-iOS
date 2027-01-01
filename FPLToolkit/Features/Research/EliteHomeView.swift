@@ -31,6 +31,8 @@ struct EliteHomeView: View {
                     .padding(.top, ToolkitSpace.sm)
                 card("Elite overview", systemImage: "crown", figure: stat("Median GW points"),
                      detail: "What the top 100 managers own, buy, sell and captain, week by week.") { EliteOverviewView() }
+                card("Elite 100 teams", systemImage: "list.number", figure: nil,
+                     detail: "Every team in the top 100: its squad, transfers, captain and chip, week by week.") { EliteTeamsView() }
                 card("Elite ownership", systemImage: "chart.bar.xaxis", figure: stat("Most owned"),
                      detail: "Every player the cohort owns, starts and captains, against the wider game.") { EliteOwnershipView() }
                 card("Elite transfers", systemImage: "arrow.left.arrow.right.circle", figure: stat("Most bought"),

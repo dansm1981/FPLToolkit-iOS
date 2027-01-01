@@ -313,6 +313,12 @@ struct EliteRepository: Sendable {
     func chips(gw: Int?) -> CachedEndpoint<ElitePage<EliteChips>> { page("chips", gw: gw) }
     func structure(gw: Int?) -> CachedEndpoint<ElitePage<EliteStructure>> { page("structure", gw: gw) }
 
+    /// The Elite 100's own teams, and one of them (docs/mobile-player-tools-api.md).
+    var teams: CachedEndpoint<EliteTeams> { .init(client: client, cache: cache, path: "elite/teams") }
+    func team(_ entryId: Int) -> CachedEndpoint<EliteTeam> {
+        .init(client: client, cache: cache, path: "elite/teams/\(entryId)")
+    }
+
     /// The template race for one position, or all.
     func race(gw: Int?, position: Position?) -> CachedEndpoint<ElitePage<EliteRace>> {
         page("race", gw: gw, position.map { [URLQueryItem(name: "position", value: $0.rawValue)] } ?? [])

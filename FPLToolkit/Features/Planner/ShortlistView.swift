@@ -46,7 +46,7 @@ struct ShortlistView: View {
             .padding(.vertical, ToolkitSpace.sm)
             switch mode {
             case .shortlist: shortlist
-            case .all: PlayerFinder(advanced: false)
+            case .all: PlayerFinder()
             }
         }
         .background(ToolkitColor.canvas.ignoresSafeArea())

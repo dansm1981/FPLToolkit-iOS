@@ -117,6 +117,10 @@ struct MarketPlayerRow: View {
     var badge: String?
     /// The whole row for VoiceOver; the visible words when nil.
     var spoken: String?
+    /// For rows with many chips, a wide figure or buttons beside them: the chips run under the
+    /// figure too, and at the large sizes a name that won't fit beside the figure goes above it
+    /// rather than breaking inside a word.
+    var roomy = false
 
     private var yours: Bool { appModel.squadIds.contains(playerId) }
 
@@ -129,24 +133,58 @@ struct MarketPlayerRow: View {
                     // The large sizes (Dan's phone, 1 Oct): the figure stays beside the name and the
                     // details take the full width under it, rather than a column a word or two wide.
                     VStack(alignment: .leading, spacing: 4) {
+                        if roomy {
+                            ViewThatFits(in: .horizontal) {
+                                HStack(alignment: .center, spacing: 10) {
+                                    photo
+                                    nameLine.fixedSize()
+                                    Spacer(minLength: ToolkitSpace.sm)
+                                    figure.fixedSize()
+                                }
+                                VStack(alignment: .leading, spacing: 4) {
+                                    HStack(alignment: .center, spacing: 10) {
+                                        photo
+                                        nameLine
+                                    }
+                                    figureLine
+                                        .padding(.leading, textInset)
+                                }
+                            }
+                        } else {
+                            HStack(alignment: .center, spacing: 10) {
+                                photo
+                                nameLine
+                                    .layoutPriority(1)
+                                Spacer(minLength: ToolkitSpace.sm)
+                                figure
+                                    .fixedSize()
+                            }
+                        }
+                        detailsBlock()
+                            .fixedSize(horizontal: false, vertical: true)
+                            .padding(.leading, textInset)
+                    }
+                } else if roomy {
+                    VStack(alignment: .leading, spacing: 4) {
                         HStack(alignment: .center, spacing: 10) {
                             photo
-                            nameLine
-                                .layoutPriority(1)
+                            VStack(alignment: .leading, spacing: 2) {
+                                nameLine
+                                detailsBlock(withChips: false)
+                            }
+                            .fixedSize(horizontal: false, vertical: true)
                             Spacer(minLength: ToolkitSpace.sm)
                             figure
-                                .fixedSize()
                         }
-                        detailsBlock
-                            .fixedSize(horizontal: false, vertical: true)
-                            .padding(.leading, (32 * min(photoUnit, 1.5)).rounded() + 10)
+                        chipsBlock
+                            .padding(.leading, textInset)
                     }
                 } else {
                     HStack(alignment: .center, spacing: 10) {
                         photo
                         VStack(alignment: .leading, spacing: 2) {
                             nameLine
-                            detailsBlock
+                            detailsBlock()
                         }
                         .fixedSize(horizontal: false, vertical: true)
                         .multilineTextAlignment(.leading)
@@ -164,6 +202,9 @@ struct MarketPlayerRow: View {
         .buttonStyle(.plain)
         .accessibilityHint("Opens the player")
     }
+
+    /// Where the name starts, for the lines under it.
+    private var textInset: CGFloat { (32 * min(photoUnit, 1.5)).rounded() + 10 }
 
     private var photo: some View {
         PlayerPhoto(path: player?.photo, clubId: player?.clubId, size: 32)
@@ -183,7 +224,7 @@ struct MarketPlayerRow: View {
         }
     }
 
-    private var detailsBlock: some View {
+    private func detailsBlock(withChips: Bool = true) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             ClubLabel(clubId: player?.clubId, text: detailLine, logoSize: 12)
                 .font(.caption)
@@ -193,12 +234,7 @@ struct MarketPlayerRow: View {
                     .font(.caption)
                     .foregroundStyle(ToolkitColor.secondaryText)
             }
-            if !chips.isEmpty {
-                FlowLayout(spacing: 4, lineSpacing: 4) {
-                    ForEach(chips, id: \.self) { RowChipView(chip: $0) }
-                }
-                .padding(.top, 1)
-            }
+            if withChips { chipsBlock }
             if let badge {
                 Text(badge)
                     .font(.caption.weight(.semibold))
@@ -206,6 +242,25 @@ struct MarketPlayerRow: View {
             }
         }
         .multilineTextAlignment(.leading)
+    }
+
+    @ViewBuilder private var chipsBlock: some View {
+        if !chips.isEmpty {
+            FlowLayout(spacing: 4, lineSpacing: 4) {
+                ForEach(chips, id: \.self) { RowChipView(chip: $0) }
+            }
+            .padding(.top, 1)
+        }
+    }
+
+    /// The figure on a line of its own, under the name.
+    private var figureLine: some View {
+        FlowLayout(spacing: 6, lineSpacing: 3) {
+            Text(trailing)
+                .font(.headline.monospacedDigit())
+                .foregroundStyle(trailingColor)
+            if let trailingChip { RowChipView(chip: trailingChip) }
+        }
     }
 
     private var figure: some View {

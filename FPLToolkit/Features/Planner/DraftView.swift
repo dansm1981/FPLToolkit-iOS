@@ -76,6 +76,7 @@ private struct DraftContent: View {
     @State private var showingTimeline = false
     @State private var showingShortlist = false
     @State private var showingReview = false
+    @State private var showingBestEleven = false
     @AppStorage("planner.layout") private var layout: PlanLayout = .pitch
     @AppStorage(FixtureView.modelKey) private var fixtureModel = FixtureView.Model.xfdr
     @AppStorage(FixtureView.lensKey) private var fixtureLens = FixtureView.Lens.position
@@ -154,6 +155,11 @@ private struct DraftContent: View {
                 CardGroup {
                     LinkRow(title: "Review my team", detail: "Captain, lineup and transfers for the next deadline, and your own questions",
                             systemImage: "sparkles") { showingReview = true }
+                    if draft.isEditable {
+                        RowDivider()
+                        LinkRow(title: "Best eleven", detail: "The line-up, bench order and captain with the most projected points",
+                                systemImage: "wand.and.stars") { showingBestEleven = true }
+                    }
                 }
                 Footnotes(draft: draft, fixtures: FixtureView(model: fixtureModel, lens: fixtureLens))
             }
@@ -169,6 +175,9 @@ private struct DraftContent: View {
         }
         .navigationDestination(isPresented: $showingReview) {
             TeamReviewView(draftId: draft.id, draftName: draft.name, session: appModel.deviceSession)
+        }
+        .navigationDestination(isPresented: $showingBestEleven) {
+            BestElevenView(entryId: appModel.entryId, model: model)
         }
         .navigationDestination(isPresented: $showingShortlist) {
             ShortlistView(draftModel: model)
@@ -203,6 +212,7 @@ private struct DraftContent: View {
         }
         // A new fixture model or lens: the server re-rates this gameweek.
         .task { await appModel.shortlist.loadIfNeeded() }
+        .onChange(of: appModel.planEdits) { Task { await model.reload() } }
         .onChange(of: fixtureModel) { Task { await model.reload() } }
         .onChange(of: fixtureLens) { Task { await model.reload() } }
         .confirmationDialog("Reset to your FPL squad?", isPresented: $confirmingReset, titleVisibility: .visible) {

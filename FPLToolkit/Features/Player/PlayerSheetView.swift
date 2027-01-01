@@ -46,6 +46,7 @@ struct PlayerDetailView: View {
     @State private var resource: Resource<PlayerSheet>?
     @State private var workload: Resource<WorkloadPage>?
     @State private var tab: PlayerDetailTab = .overview
+    @State private var comparing = false
 
     var body: some View {
         Group {
@@ -84,9 +85,12 @@ struct PlayerDetailView: View {
         .toolbar {
             if let sheet = resource?.loaded?.value {
                 ToolbarItem(placement: .topBarTrailing) {
-                    PlayerMoreMenu(player: sheet.player.summary, web: URL(string: sheet.links.web))
+                    PlayerMoreMenu(player: sheet.player.summary, web: URL(string: sheet.links.web)) { comparing = true }
                 }
             }
+        }
+        .navigationDestination(isPresented: $comparing) {
+            PlayerCompareView(entryId: appModel.entryId, including: playerId)
         }
         .task {
             if resource == nil {
@@ -103,11 +107,12 @@ struct PlayerDetailView: View {
     }
 }
 
-/// "⋯": the shortlist star and the website page.
+/// "⋯": the shortlist star, the comparison and the website page.
 private struct PlayerMoreMenu: View {
     @Environment(AppModel.self) private var appModel
     let player: PlayerSummary
     let web: URL?
+    let onCompare: () -> Void
 
     var body: some View {
         Menu {
@@ -117,6 +122,9 @@ private struct PlayerMoreMenu: View {
             } label: {
                 Label(starred ? "Remove from shortlist" : "Add \(player.webName) to shortlist",
                       systemImage: starred ? "star.slash" : "star")
+            }
+            Button(action: onCompare) {
+                Label("Compare with other players", systemImage: "rectangle.split.3x1")
             }
             if let web {
                 Link(destination: web) {

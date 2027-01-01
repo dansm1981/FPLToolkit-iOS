@@ -115,6 +115,7 @@ Built and waiting for the paid Apple Developer team (see `docs/mobile/push-launc
 | `players-search-pal.json` | `GET /players/search?q=pal` (from happy-backend-pal#4, before it was merged) |
 | `blackjack-*.json` | Football Blackjack (happy-backend-pal#126), from its API tests rather than the live site: made-up leagues, players and invite codes. Regenerate with `BJ_FIXTURES=<this folder> npx vitest run src/lib/mobile/blackjack.test.ts` there |
 | `lms-*.json` | Last Man Standing, from its API tests in happy-backend-pal: a made-up league. Regenerate with `LMS_FIXTURES=<this folder> npx vitest run src/lib/mobile/lms.test.ts` there |
+| `best-eleven-*.json`, `free-hit.json`, `players-explorer*.json`, `players-screener.json`, `players-compare.json`, `elite-team*.json` | Best eleven, Free Hit teams, Player insights, the screener, Compare players and the Elite 100's teams (happy-backend-pal#140), from its API tests: an invented league. Regenerate with `APP_TOOLS_FIXTURES=<this folder> npx vitest run src/lib/mobile/app-tools.test.ts` there |
 | `alerts-empty.json`, `error-unauthorized.json` | the alert history before pushes exist; a wrong device secret (401) |
 | `review-status.json` | team review and Ask for one plan; written by hand to the server's shapes, with made-up players |
 

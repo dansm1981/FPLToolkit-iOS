@@ -54,6 +54,7 @@ struct ProjectionsView: View {
                 if let run = latest?.run {
                     statusLine(run)
                 }
+                teamTools
                 controls
                 ResearchTableView(table: table, caption: "Loading projections…", retry: reload) { data in
                     if data.run == nil {
@@ -122,6 +123,31 @@ struct ProjectionsView: View {
         .buttonStyle(.plain)
         .accessibilityLabel(ProjectionText.status(run))
         .accessibilityHint("Shows what this run is based on and how to read the numbers")
+    }
+
+    /// What the projections say about a whole team: the website keeps both on this page.
+    private var teamTools: some View {
+        FlowLayout(spacing: 8, lineSpacing: 8) {
+            tool("Best eleven", systemImage: "wand.and.stars", hint: "The line-up with the most projected points") {
+                BestElevenView(entryId: appModel.entryId)
+            }
+            tool("Free Hit teams", systemImage: "bolt", hint: "Three squads for next gameweek within a budget") { FreeHitView() }
+        }
+    }
+
+    private func tool<Destination: View>(_ title: String, systemImage: String, hint: String,
+                                         @ViewBuilder destination: @escaping () -> Destination) -> some View {
+        NavigationLink(destination: destination) {
+            Label(title, systemImage: systemImage)
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(ToolkitColor.link)
+                .padding(.horizontal, 14)
+                .frame(minHeight: 44)
+                .background(ToolkitColor.surface, in: RoundedRectangle(cornerRadius: 12))
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityHint(hint)
     }
 
     @ViewBuilder private var controls: some View {
