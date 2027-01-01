@@ -213,7 +213,7 @@ struct EliteTeamView: View {
         return MarketPlayerRow(
             playerId: pick.playerId, player: player, details: [],
             chips: role.map { [RowChip(text: $0, tone: .accent)] } ?? [],
-            trailing: EliteFormat.price(player) ?? "")
+            trailing: EliteFormat.price(player) ?? "", roomy: true)
     }
 
     private func week(_ week: EliteTeam.Week) -> some View {

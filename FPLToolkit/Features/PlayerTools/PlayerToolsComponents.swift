@@ -247,6 +247,7 @@ struct FigurePlayerRow: View {
             chips: chips.map { RowChip(text: "\($0.label) \($0.display)") },
             trailing: main.display, trailingChip: RowChip(text: main.label),
             spoken: ([player?.webName ?? "Player", "\(main.label) \(main.display)"] + others.map { "\($0.label) \($0.display)" })
-                .joined(separator: ", "))
+                .joined(separator: ", "),
+            roomy: true)
     }
 }

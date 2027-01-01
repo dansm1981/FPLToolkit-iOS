@@ -25,7 +25,8 @@ struct PlayerCompareView: View {
 
     var body: some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: ToolkitSpace.lg, pinnedViews: .sectionHeaders) {
+            // At the large sizes every figure names its players, and six names would hide the figures.
+            LazyVStack(alignment: .leading, spacing: ToolkitSpace.lg, pinnedViews: typeSize.stacksRows ? [] : .sectionHeaders) {
                 addButton
                 if ids.isEmpty {
                     RivalNote(text: "Add two or more players to see every figure side by side, from price and points to DEFCON, fixtures and projections.")
@@ -73,15 +74,16 @@ struct PlayerCompareView: View {
     private var shown: PlayerComparison? { (table.current?.loaded ?? table.previous)?.value }
 
     private var addButton: some View {
-        Button { adding = true } label: {
-            Label(ids.count >= Self.maxPlayers ? "Six players chosen" : "Add player", systemImage: "plus.circle")
+        let full = ids.count >= Self.maxPlayers
+        return Button { adding = true } label: {
+            Label(full ? "Six players chosen" : "Add player", systemImage: full ? "checkmark.circle" : "plus.circle")
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(ToolkitColor.link)
+                .foregroundStyle(full ? ToolkitColor.secondaryText : ToolkitColor.link)
                 .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                 .contentShape(Rectangle())
         }
-        .disabled(ids.count >= Self.maxPlayers)
-        .accessibilityHint("Adds a player to the comparison, up to six")
+        .disabled(full)
+        .accessibilityHint(full ? "Remove one to add another" : "Adds a player to the comparison, up to six")
     }
 
     private func name(_ id: Int, _ data: PlayerComparison) -> String { data.player(id)?.webName ?? "Player \(id)" }
@@ -172,8 +174,9 @@ struct PlayerCompareView: View {
 
     private func figureRow(_ row: PlayerComparison.Row, _ data: PlayerComparison) -> some View {
         let pairs = Array(zip(data.playerIds, row.values))
-        // Words (clubs, opponents) don't fit a sixth of the screen.
-        let listed = typeSize.stacksRows || row.values.contains { $0.display.count > (pairs.count > 4 ? 7 : 10) }
+        // Words (clubs, opponents) and six-figure counts don't fit a sixth of the screen; the best has a dot too.
+        let listed = typeSize.stacksRows
+            || row.values.contains { $0.display.count + ($0.best ? 2 : 0) > (pairs.count > 4 ? 7 : 10) }
         return VStack(alignment: .leading, spacing: 4) {
             Text(row.label)
                 .font(.caption)

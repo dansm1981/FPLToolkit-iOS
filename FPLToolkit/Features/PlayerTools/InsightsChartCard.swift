@@ -43,10 +43,10 @@ struct InsightsChartCard: View {
             ForEach(chart.points) { point in
                 PointMark(x: .value(chart.xLabel, point.x), y: .value(chart.yLabel, point.y))
                     .symbolSize(point == selected ? 140 : 34)
-                    .foregroundStyle(point == selected ? ToolkitColor.accent : ToolkitColor.link.opacity(0.65))
+                    .foregroundStyle(point == selected ? ToolkitColor.primaryText : ToolkitColor.link.opacity(0.65))
             }
         }
-        .chartXScale(domain: .automatic(includesZero: chart.key != "price"))
+        .chartXScale(domain: xDomain)
         .chartXAxisLabel(chart.xLabel)
         .chartYAxisLabel(chart.yLabel)
         .frame(height: 280)
@@ -62,8 +62,17 @@ struct InsightsChartCard: View {
                     }
             }
         }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Chart of \(chart.label) for \(chart.points.count) players. The figures are in the list below.")
+        // Charts adds its own summary of the axes, which says nothing useful about 200 dots.
+        .accessibilityRepresentation {
+            Text("Chart of \(chart.label) for \(chart.points.count) players. The figures are in the list below.")
+        }
+    }
+
+    /// Prices start near £4m, so that chart starts there; the others start at nought.
+    private var xDomain: ClosedRange<Double> {
+        let xs = chart.points.map(\.x)
+        let low = chart.key == "price" ? ((xs.min() ?? 0) - 0.3).rounded(.down) : min(0, xs.min() ?? 0)
+        return low...max(low + 1, ((xs.max() ?? 1) + 0.2).rounded(.up))
     }
 
     /// The point closest to a tap, if one is within a fingertip.
