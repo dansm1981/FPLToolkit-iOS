@@ -19,6 +19,9 @@ final class AppModel {
     /// The published squad's players, set when Today or Team loads it, so any player list can
     /// mark "in your team" (Dan, 29 Sep). Empty without a team.
     var squadIds: Set<Int> = []
+    /// Goes up when a plan is changed from outside the Planner ("+" on a player list, Best eleven),
+    /// so an open plan loads again.
+    var planEdits = 0
     let router = Router()
     let push = PushManager()
 
@@ -28,6 +31,7 @@ final class AppModel {
     let researchRepository: ResearchRepository
     let marketRepository: MarketRepository
     let playersResearchRepository: PlayersResearchRepository
+    let playerToolsRepository: PlayerToolsRepository
     let eliteRepository: EliteRepository
     let liveRepository: LiveRepository
     let deviceSession: DeviceSession
@@ -68,6 +72,7 @@ final class AppModel {
         self.researchRepository = ResearchRepository(client: client, cache: cache)
         self.marketRepository = MarketRepository(client: client, cache: cache)
         self.playersResearchRepository = PlayersResearchRepository(client: client, cache: cache)
+        self.playerToolsRepository = PlayerToolsRepository(client: client, cache: cache)
         self.eliteRepository = EliteRepository(client: client, cache: cache)
         self.liveRepository = LiveRepository(client: client, cache: cache)
         let session = DeviceSession(client: client)

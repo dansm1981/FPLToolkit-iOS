@@ -191,11 +191,13 @@ struct PlannerAction: Encodable, Sendable {
     static func remove(_ playerId: Int, gw: Int) -> Self { .init(type: "remove", gw: gw, playerId: playerId) }
     static func captain(_ playerId: Int, gw: Int) -> Self { .init(type: "captain", gw: gw, playerId: playerId) }
     static func vice(_ playerId: Int, gw: Int) -> Self { .init(type: "vice", gw: gw, playerId: playerId) }
+    /// The eleven, bench order and armbands that project the most points.
+    static func bestEleven(gw: Int) -> Self { .init(type: "bestEleven", gw: gw) }
     static func chip(_ key: String, gw: Int) -> Self { .init(type: "chip", gw: gw, chip: key) }
     static func restore(_ draft: PlannerDraft) -> Self { restore(draft.restorePicks, gw: draft.gw) }
     static func restore(_ picks: [RestorePick], gw: Int) -> Self { .init(type: "restore", gw: gw, picks: picks) }
     /// Edits to the squad itself: the ones undo and redo cover.
-    var isSquadEdit: Bool { ["pick", "swap", "remove", "captain", "vice"].contains(type) }
+    var isSquadEdit: Bool { ["pick", "swap", "remove", "captain", "vice", "bestEleven"].contains(type) }
     static let reset = Self(type: "reset")
 }
 

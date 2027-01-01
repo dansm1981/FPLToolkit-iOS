@@ -36,8 +36,16 @@ struct ResearchView: View {
 
             Section {
                 row("Player insights", systemImage: "person.text.rectangle",
-                    detail: "Every player, filtered by club, position, price and availability, sorted by any stat.") {
+                    detail: "Every player over any run of gameweeks, with your choice of filters, figures and charts.") {
                     PlayerInsightsView()
+                }
+                row("Player screener", systemImage: "line.3.horizontal.decrease.circle",
+                    detail: "Set thresholds on any figure and see who passes, or start from a ready-made screen.") {
+                    PlayerScreenerView(entryId: entryId)
+                }
+                row("Compare players", systemImage: "rectangle.split.3x1",
+                    detail: "Up to six players side by side, with the best of every figure marked.") {
+                    PlayerCompareView(entryId: entryId)
                 }
                 row("Expected stats", systemImage: "scope",
                     detail: "The xG table, and players by xG and xA, over the season or the last 5 or 10.") {
