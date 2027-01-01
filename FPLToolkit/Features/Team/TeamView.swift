@@ -10,6 +10,10 @@ enum TeamLayout: String, CaseIterable, Identifiable {
 enum SquadMetric: String, CaseIterable, Identifiable {
     case fixtures = "Fixtures", price = "Price", odds = "Odds"
     var id: String { rawValue }
+
+    /// What the menu offers. Without odds, a remembered Odds choice reads as Fixtures.
+    static func offered(odds: Bool) -> [Self] { allCases.filter { odds || $0 != .odds } }
+    func shown(odds: Bool) -> Self { self == .odds && !odds ? .fixtures : self }
 }
 
 /// S07–S09, S19 (design pack pp.9–12): the published squad, read-only. The team itself is the
@@ -50,9 +54,9 @@ struct TeamSection: View {
                         SavedDataBanner(resource: resource)
                         TeamOverview(
                             team: loaded.value,
-                            odds: odds?.loaded?.value,
+                            odds: appModel.showsMatchOdds ? odds?.loaded?.value : nil,
                             layout: $layout,
-                            metric: $metric,
+                            metric: Binding(get: { metric.shown(odds: appModel.showsMatchOdds) }, set: { metric = $0 }),
                             onPlayer: { id in
                                 pushedPlayer = PlayerRef(id: id, context: loaded.value.snapshot.map { "In your GW\($0.gw) squad" })
                             },
@@ -277,7 +281,7 @@ struct TeamOverview: View {
         Menu {
             if tiles {
             Section("Show on tiles") {
-                ForEach(SquadMetric.allCases) { option in
+                ForEach(SquadMetric.offered(odds: appModel.showsMatchOdds)) { option in
                     Button {
                         metric = option
                     } label: {
@@ -305,7 +309,7 @@ struct TeamOverview: View {
                 Button { onSheet(tiles && metric == .odds ? .odds : .fdr) } label: {
                     Label(tiles && metric == .odds ? "About betting-market estimates" : "About fixture difficulty", systemImage: "info.circle")
                 }
-                if !tiles {
+                if !tiles, appModel.showsMatchOdds {
                     Button { onSheet(.odds) } label: {
                         Label("About betting-market estimates", systemImage: "info.circle")
                     }
@@ -327,7 +331,7 @@ struct TeamOverview: View {
             .contentShape(Rectangle())
         }
         .accessibilityLabel(tiles ? "Show on tiles: \(menuTitle)" : "Fixture difficulty: \(fixtureView.summary)")
-        .accessibilityHint(tiles ? "Choose fixtures, price or odds, and the fixture difficulty" : "Choose the fixture difficulty")
+        .accessibilityHint(tiles ? (appModel.showsMatchOdds ? "Choose fixtures, price or odds, and the fixture difficulty" : "Choose fixtures or price, and the fixture difficulty") : "Choose the fixture difficulty")
     }
 
     private var menuTitle: String {
@@ -452,7 +456,7 @@ struct TeamOverview: View {
             rows(TeamSquad.rows(snapshot, team: team).flatMap { $0 })
             SectionHeader(title: "Bench")
             rows(TeamSquad.bench(snapshot))
-            Text("Odds are betting-market estimates for GW\(nextGw.map(String.init) ?? "–"); rise and fall are FPL's progress towards a price change, shown for players close to one.")
+            Text(TeamText.listNote(odds: appModel.showsMatchOdds, nextGw: nextGw))
                 .font(.footnote)
                 .foregroundStyle(ToolkitColor.secondaryText)
                 .fixedSize(horizontal: false, vertical: true)
@@ -589,6 +593,11 @@ enum TeamText {
     ]
 
     static let fdrMessage = "xFDR is FPLToolkit's fixture difficulty: lower is easier, from 1 to 5. Each player gets the variant for their position: xFDR · Defence (clean-sheet difficulty) for goalkeepers and defenders, and xFDR · Attack for midfielders and forwards. FPL's official FDR is a separate rating; it's never made by rounding xFDR."
+
+    static func listNote(odds: Bool, nextGw: Int?) -> String {
+        let price = "ise and fall are FPL's progress towards a price change, shown for players close to one."
+        return odds ? "Odds are betting-market estimates for GW\(nextGw.map(String.init) ?? "–"); r\(price)" : "R\(price)"
+    }
 
     static func oddsMessage(_ odds: Odds?) -> String {
         var text = "Chances from bookmakers' odds, with their margin removed: a clean sheet for goalkeepers and defenders, and scoring for midfielders and forwards. A dash means there's no market for that player, not a 0% chance."

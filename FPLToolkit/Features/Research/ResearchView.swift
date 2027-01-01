@@ -15,9 +15,11 @@ struct ResearchView: View {
                     detail: "Every club's run of fixtures, easiest first, over the next 1\u{00A0}to\u{00A0}24 gameweeks.") {
                     FixtureTickerView(entryId: entryId)
                 }
-                row("Match odds", systemImage: "percent",
-                    detail: "Every match next gameweek: win, draw and clean-sheet chances, and the likeliest scorers.") {
-                    MatchOddsView()
+                if appModel.showsMatchOdds {
+                    row("Match odds", systemImage: "percent",
+                        detail: "Every match next gameweek: win, draw and clean-sheet chances, and the likeliest scorers.") {
+                        MatchOddsView()
+                    }
                 }
                 row("Rotation planner", systemImage: "arrow.triangle.2.circlepath",
                     detail: "Pair 2 to 6 players whose fixtures alternate, and see who to start each week.") {

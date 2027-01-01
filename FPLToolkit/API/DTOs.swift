@@ -122,6 +122,8 @@ struct Bootstrap: Decodable, Sendable {
             var blackjack: Bool?
             /// Last Man Standing is open to everyone; nil from older servers.
             var lms: Bool?
+            /// Bookmaker chances are on show; hidden otherwise, and with older servers.
+            var matchOdds: Bool?
         }
         let minSupportedAppVersion: String
         let webBaseUrl: String

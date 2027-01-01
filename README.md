@@ -59,6 +59,7 @@ FPLToolkitTests/  decoding of every fixture, cache, input parsing, error copy (S
   - `-apiBaseURL http://127.0.0.1:9/` points at an unreachable host to see the offline states. Debug builds only.
   - `-forcePushFeatures YES` shows the notification screens (alert offer, permission prompt, settings, alert history) before the server switches push types on. Debug builds only.
   - `-forceBlackjack YES` shows Football Blackjack (Research → Games) before the server offers sign-in. Signed out, only the example league and opening an invite work. Debug builds only.
+  - `-forceMatchOdds YES` shows Match odds (Research) and the squad's odds while the server has them hidden (`config.features.matchOdds`). Debug builds only.
   - `-forceSignIn YES` shows the sign-in screens before the server offers them. It still refuses. Debug builds only.
 - **Deep links:** `fpltoolkit://today`, `team`, `watch`, `watch/alerts`, `player/{id}` (contract §5). Try one in the simulator with `xcrun simctl openurl booted fpltoolkit://player/154`.
 

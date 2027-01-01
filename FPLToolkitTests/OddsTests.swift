@@ -34,6 +34,22 @@ struct OddsTests {
         #expect(OddsChance(kind: .scorer, value: 0.30, previous: 0.36, scoreOrAssist: nil).movement == "↓6")
     }
 
+    @MainActor @Test func hidesOddsUnlessTheServerShowsThem() throws {
+        func shown(_ extra: String) throws -> Bool? {
+            let json = #"{"priceAlerts":true,"availabilityAlerts":true,"deadlineReminders":true\#(extra)}"#
+            return try APIClient.decode(Bootstrap.Config.Features.self, from: Data(json.utf8)).matchOdds
+        }
+        #expect(try shown("") == nil)
+        #expect(try shown(#","matchOdds":true"#) == true)
+        #expect(SquadMetric.offered(odds: false) == [.fixtures, .price])
+        #expect(SquadMetric.offered(odds: true) == [.fixtures, .price, .odds])
+        // A remembered Odds choice reads as Fixtures, and comes back with the odds.
+        #expect(SquadMetric.odds.shown(odds: false) == .fixtures && SquadMetric.odds.shown(odds: true) == .odds)
+        #expect(SquadMetric.price.shown(odds: false) == .price)
+        #expect(TeamText.listNote(odds: false, nextGw: 20).hasPrefix("Rise and fall are"))
+        #expect(TeamText.listNote(odds: true, nextGw: 20).hasPrefix("Odds are betting-market estimates for GW20; rise and fall"))
+    }
+
     private func summary(id: Int, club: Int, position: String) throws -> PlayerSummary {
         let json = #"{"id":\#(id),"webName":"P","photo":null,"clubId":\#(club),"position":"\#(position)","price":5.0,"availability":{"code":"a","level":"ok","chanceNext":null,"news":null},"selectedByPct":1.0,"nextFixture":null}"#
         return try APIClient.decode(PlayerSummary.self, from: Data(json.utf8))
