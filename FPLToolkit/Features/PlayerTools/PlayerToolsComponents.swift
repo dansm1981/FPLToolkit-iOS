@@ -123,12 +123,12 @@ struct FigureSortMenu: View {
         Menu {
             ForEach(FigureChoice.grouped(choices), id: \.group) { group in
                 Menu(group.group) {
-                    Picker(group.group, selection: Binding(get: { sort }, set: onSort)) {
+                    Picker(group.group, selection: Binding(get: { sort }, set: { onSort($0) })) {
                         ForEach(group.choices) { Text($0.label).tag($0.key) }
                     }
                 }
             }
-            Picker("Order", selection: Binding(get: { ascending }, set: onOrder)) {
+            Picker("Order", selection: Binding(get: { ascending }, set: { onOrder($0) })) {
                 Text("Highest first").tag(false)
                 Text("Lowest first").tag(true)
             }

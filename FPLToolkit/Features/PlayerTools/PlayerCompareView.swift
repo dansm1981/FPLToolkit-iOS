@@ -3,7 +3,7 @@ import SwiftUI
 /// The website's player comparison (/compare/players): up to six players, every figure, the best of
 /// each marked. The players are kept on this device. The server formats and judges the figures.
 struct PlayerCompareView: View {
-    static let maxPlayers = 6
+    nonisolated static let maxPlayers = 6
 
     @Environment(AppModel.self) private var appModel
     @Environment(\.dynamicTypeSize) private var typeSize
